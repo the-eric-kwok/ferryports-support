@@ -54,10 +54,10 @@
 <p>自宅の Linux 端末に <code>homeuser</code> でログインし、<code>http://192.168.1.50:8080</code> を開けるか確認します。転送専用の鍵を作成します。後述の systemd で自動ログインするため、パスフレーズは空にします。</p>
 <pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
 <p><code>nas_reverse.pub</code> の内容を VPS の <code>nas-reverse</code> の <code>~/.ssh/authorized_keys</code> に追記します。自宅の端末で同じ <code>homeuser</code> を使って次のコマンドを実行します。初回は VPS 管理画面で指紋を照合してから承認すると、鍵が <code>known_hosts</code> に記録されます。</p>
-<pre><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+<pre><!--email_off--><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
   -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
   -R 127.0.0.1:18081:192.168.1.50:8080 \
-  nas-reverse@vps.example.net</code></pre>
+  nas-reverse@vps.example.net</code><!--/email_off--></pre>
 <p>コマンドを実行したまま、VPS の管理セッションで次を実行します。NAS の画面またはログイン画面へのリダイレクトが返ったら次に進みます。</p>
 <pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
 

@@ -40,7 +40,7 @@
 <h1>SSH 점프 호스트를 거쳐 내부 호스트에 로그인하기</h1>
 <p>FerryPorts로 점프 호스트에 연결한 다음 iPhone의 SSH 클라이언트에서 내부 호스트에 로그인하세요. 점프 호스트에서 대상 포트에 접근할 수 있으면 iPhone을 내부망에 직접 연결할 필요가 없습니다.</p>
 <h2 id="step-1">1. 점프 호스트에 연결하기</h2>
-<p>예시에서는 점프 호스트에 <code>relay@jump.example.net</code>, 내부 호스트에 <code>alice@10.0.0.20</code> 계정을 사용합니다. 실제 주소와 계정으로 바꾸고 점프 호스트 계정에 대상 주소로의 로컬 TCP 포워딩 권한이 있는지 확인하세요.</p>
+<p>예시에서는 점프 호스트에 <!--email_off--><code>relay@jump.example.net</code><!--/email_off-->, 내부 호스트에 <!--email_off--><code>alice@10.0.0.20</code><!--/email_off--> 계정을 사용합니다. 실제 주소와 계정으로 바꾸고 점프 호스트 계정에 대상 주소로의 로컬 TCP 포워딩 권한이 있는지 확인하세요.</p>
 <ol>
 <li>FerryPorts에서 ‘구성 추가’를 탭하고 SSH를 선택하세요. 구성 이름은 <code>Jump</code>, 호스트는 <code>jump.example.net</code>, 포트는 <code>22</code>, 사용자 이름은 <code>relay</code>로 입력하세요. 점프 호스트의 암호 또는 키를 사용하세요.</li>
 <li>신뢰할 수 있는 경로로 관리자에게 받은 점프 호스트 키 지문과 일치할 때만 ‘신뢰’를 탭하세요.</li>
@@ -57,7 +57,7 @@
 <p>포워딩을 활성화하고 구성을 저장한 다음 연결하세요. FerryPorts 연결을 유지한 채 SSH 클라이언트로 전환하세요.</p>
 <h2 id="step-3">3. 내부 호스트에 로그인하기</h2>
 <p>같은 iPhone의 SSH 클라이언트에서 연결을 추가하세요. 호스트는 <code>127.0.0.1</code>, 포트는 <code>2222</code>, 사용자 이름은 <code>alice</code>입니다. 내부 호스트의 암호 또는 키를 사용하세요. 명령줄을 지원하는 경우 아래 명령을 실행해도 됩니다.</p>
-<pre><code>ssh -p 2222 alice@127.0.0.1</code></pre>
+<pre><!--email_off--><code>ssh -p 2222 alice@127.0.0.1</code><!--/email_off--></pre>
 <p>처음 로그인할 때는 내부 호스트의 지문을 별도로 확인하세요. 로그인 후 <code>hostname</code> 명령으로 호스트 이름을 확인하세요. FerryPorts가 포워딩을 처리하므로 클라이언트에서 ProxyJump를 설정할 필요가 없습니다.</p>
 <h2 id="troubleshooting">점프 호스트에 연결했는데 로그인할 수 없나요?</h2>
 <p>로컬 포트가 사용 중이면 포워딩과 클라이언트의 <code>2222</code>를 같은 빈 포트로 변경하세요. 연결 시간이 초과되거나 연결이 거부되면 점프 호스트에서 <code>10.0.0.20:22</code>에 접근할 수 있는지, 포워딩이 허용되는지 확인하세요. 암호를 요청하면 내부 호스트의 <code>alice</code> 계정 정보를 확인하세요.</p>

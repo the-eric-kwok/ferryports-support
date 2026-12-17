@@ -54,10 +54,10 @@
 <p>在家中 Linux 裝置以 <code>homeuser</code> 登入，先確認能開啟 <code>http://192.168.1.50:8080</code>。為反向轉送產生專用金鑰組。後面的 systemd 範例需要自動登入，產生時請將通關密語留空。</p>
 <pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
 <p>將 <code>nas_reverse.pub</code> 的內容附加到 VPS 上 <code>nas-reverse</code> 帳號的 <code>~/.ssh/authorized_keys</code>。回到家中裝置以相同的 <code>homeuser</code> 執行以下指令。初次連線時先透過 VPS 管理主控台核對主機指紋，確認一致後再接受，SSH 會將它記入 <code>known_hosts</code>。</p>
-<pre><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+<pre><!--email_off--><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
   -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
   -R 127.0.0.1:18081:192.168.1.50:8080 \
-  nas-reverse@vps.example.net</code></pre>
+  nas-reverse@vps.example.net</code><!--/email_off--></pre>
 <p>保持指令執行，在 VPS 管理連線中執行下列指令。收到 NAS 網頁或登入重新導向回應後再繼續。</p>
 <pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
 

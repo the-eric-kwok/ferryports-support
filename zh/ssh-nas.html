@@ -55,10 +55,10 @@
 <p>在家中 Linux 设备上以 <code>homeuser</code> 登录，先确认能打开 <code>http://192.168.1.50:8080</code>。为反向转发生成一对专用密钥。后面的 systemd 示例需要无人值守登录，生成时将密钥口令留空。</p>
 <pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
 <p>把 <code>nas_reverse.pub</code> 的内容追加到 VPS 上 <code>nas-reverse</code> 账号的 <code>~/.ssh/authorized_keys</code>。回到家中设备，用同一个 <code>homeuser</code> 执行下面的命令。首次连接时，先通过 VPS 管理控制台核对主机指纹，确认一致后再接受，SSH 会将它记入 <code>known_hosts</code>。</p>
-<pre><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+<pre><!--email_off--><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
   -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
   -R 127.0.0.1:18081:192.168.1.50:8080 \
-  nas-reverse@vps.example.net</code></pre>
+  nas-reverse@vps.example.net</code><!--/email_off--></pre>
 <p>保持这条命令运行。在 VPS 管理会话中执行下面的命令，如果收到 NAS 返回的网页或跳转到登录页的响应，就可以继续。</p>
 <pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
 

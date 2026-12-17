@@ -54,10 +54,10 @@
 <p>Sign in as <code>homeuser</code> on the home Linux device. Check that <code>http://192.168.1.50:8080</code> opens there. Generate a dedicated key pair for the tunnel. Leave the passphrase empty for unattended login with the systemd example below.</p>
 <pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
 <p>Append the contents of <code>nas_reverse.pub</code> to <code>~/.ssh/authorized_keys</code> for <code>nas-reverse</code> on the VPS. Back home, run the following as the same <code>homeuser</code>. On first connection, compare the fingerprint with the VPS admin console before accepting it. SSH records the key in <code>known_hosts</code>.</p>
-<pre><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+<pre><!--email_off--><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
   -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
   -R 127.0.0.1:18081:192.168.1.50:8080 \
-  nas-reverse@vps.example.net</code></pre>
+  nas-reverse@vps.example.net</code><!--/email_off--></pre>
 <p>Leave the command running. Run the following in your VPS admin session. Continue once you receive the NAS page or a redirect to its login screen.</p>
 <pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
 

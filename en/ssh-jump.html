@@ -40,7 +40,7 @@
 <h1>Log in to a private host through an SSH jump host</h1>
 <p>Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your iPhone. Only the jump host needs to reach the private service.</p>
 <h2 id="step-1">1. Connect to the jump host</h2>
-<p>This example uses two logins. <code>relay@jump.example.net</code> is the jump host and <code>alice@10.0.0.20</code> is the private host. Substitute your accounts and addresses. Check that your jump account allows local TCP forwarding to the destination.</p>
+<p>This example uses two logins. <!--email_off--><code>relay@jump.example.net</code><!--/email_off--> is the jump host and <!--email_off--><code>alice@10.0.0.20</code><!--/email_off--> is the private host. Substitute your accounts and addresses. Check that your jump account allows local TCP forwarding to the destination.</p>
 <ol>
 <li>In FerryPorts, tap Add Configuration and select SSH. Name it <code>Jump</code>. Enter <code>jump.example.net</code> for the host, <code>22</code> for the port and <code>relay</code> for the username. Use the jump account’s password or key.</li>
 <li>Verify the jump host’s fingerprint with your administrator over a trusted channel before tapping Trust.</li>
@@ -57,7 +57,7 @@
 <p>Enable the forward, save and start the configuration. Keep FerryPorts connected while you switch to your SSH client.</p>
 <h2 id="step-3">3. Sign in to the private host</h2>
 <p>In an SSH client on the same iPhone, add a connection to host <code>127.0.0.1</code> on port <code>2222</code> with username <code>alice</code>. Use the private host’s password or key. If your client has a command line, you can run this instead.</p>
-<pre><code>ssh -p 2222 alice@127.0.0.1</code></pre>
+<pre><!--email_off--><code>ssh -p 2222 alice@127.0.0.1</code><!--/email_off--></pre>
 <p>Verify the private host’s own fingerprint on first login. Run <code>hostname</code> after signing in to check the machine name. FerryPorts handles forwarding, so leave ProxyJump unset in the client.</p>
 <h2 id="troubleshooting">Why can’t I sign in even though FerryPorts is connected?</h2>
 <p>If the local port is busy, replace <code>2222</code> in both the forward and the client with the same free port. For timeouts or refused connections, check that the jump host can reach <code>10.0.0.20:22</code> and permits forwarding. At a password prompt, use the credentials for <code>alice</code> on the private host.</p>
