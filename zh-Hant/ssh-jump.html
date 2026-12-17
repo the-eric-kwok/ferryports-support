@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用 FerryPorts 連接跳板機，再用 iPhone 上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。">
+<title>透過 SSH 跳板機登入內網主機 · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-jump.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="透過 SSH 跳板機登入內網主機 · FerryPorts">
+<meta property="og:description" content="用 FerryPorts 連接跳板機，再用 iPhone 上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-jump.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-jump.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-jump.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-jump.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-jump.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">跳至主要內容</a>
+<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy.html">隱私政策</a><a href="../zh-Hant/support.html">支援</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="選擇語言 · 繁體中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hant">繁體中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="選擇語言">
+<li><a href="../en/ssh-jump.html" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-jump.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><span lang="zh-Hant" aria-current="true">繁體中文<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../ja/ssh-jump.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-jump.html" lang="ko" hreflang="ko">한국어</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#ssh-jump">返回使用支援</a></p>
+<h1>透過 SSH 跳板機登入內網主機</h1>
+<p>用 FerryPorts 連接跳板機，再用 iPhone 上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。</p>
+<h2 id="step-1">1. 連接跳板機</h2>
+<p>假設你有兩組登入資訊。跳板機為 <code>relay@jump.example.net</code>，內網主機為 <code>alice@10.0.0.20</code>。請換成自己的位址和帳號，並確認跳板機允許你的帳號對目標位址進行本機 TCP 轉送。</p>
+<ol>
+<li>在 FerryPorts 點「新增設定」，選擇 SSH，名稱可填 <code>Jump</code>。主機填 <code>jump.example.net</code>，連接埠填 <code>22</code>，使用者名稱填 <code>relay</code>，選擇跳板機帳號的密碼或金鑰。</li>
+<li>透過管理員提供的可信管道核對跳板機的主機金鑰指紋，一致後再信任。</li>
+</ol>
+<h2 id="step-2">2. 將內網主機的 SSH 連接埠轉送到 iPhone</h2>
+<p>點「新增轉送」，依下表填寫。目標主機請填跳板機能存取的內網位址。若填 <code>127.0.0.1</code>，會連回跳板機本身。</p>
+<table>
+<tr><th scope="row">轉送名稱</th><td><code>private-ssh</code></td></tr>
+<tr><th scope="row">本機位址</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">本機連接埠</th><td><code>2222</code></td></tr>
+<tr><th scope="row">目標主機</th><td><code>10.0.0.20</code></td></tr>
+<tr><th scope="row">目標連接埠</th><td><code>22</code></td></tr>
+</table>
+<p>啟用這條轉送，儲存並啟動設定。保持 FerryPorts 連線，接下來在 SSH 用戶端操作。</p>
+<h2 id="step-3">3. 登入內網主機</h2>
+<p>在同一部 iPhone 的 SSH 用戶端新增連線。主機填 <code>127.0.0.1</code>，連接埠填 <code>2222</code>，使用者名稱填 <code>alice</code>，使用內網主機的密碼或金鑰。支援命令列的用戶端也可以執行以下指令。</p>
+<pre><code>ssh -p 2222 alice@127.0.0.1</code></pre>
+<p>首次登入時，請另外核對內網主機的指紋。登入後執行 <code>hostname</code>，確認顯示的是目標主機名稱。FerryPorts 負責轉送，用戶端無需再設定 ProxyJump。</p>
+<h2 id="troubleshooting">已連上跳板機，為何仍無法登入？</h2>
+<p>若本機連接埠已被佔用，請將轉送和用戶端的 <code>2222</code> 一併改為可用的連接埠。若連線逾時或遭拒，請確認跳板機能存取 <code>10.0.0.20:22</code>，並檢查轉送權限。若已提示輸入密碼，請檢查內網帳號 <code>alice</code> 的憑證。</p>
+<h2 id="web">只想開啟內網網頁嗎？</h2>
+<p>假設內網主機也提供 HTTP 服務 <code>10.0.0.20:8080</code>。在同一設定中新增一條轉送，本機位址填 <code>127.0.0.1</code>，本機連接埠填 <code>18080</code>，目標主機填 <code>10.0.0.20</code>，目標連接埠填 <code>8080</code>。儲存並啟用後，在 Safari 開啟 <code>http://127.0.0.1:18080</code>。</p>
+<div class="related"><a href="support.html#connection-troubleshooting">連線疑難排解</a> · <a href="support.html#ssh-jump">如何透過 SSH 跳板機登入內網主機？</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support.html#contact">聯絡與回饋</a></footer>
+</body>
+</html>

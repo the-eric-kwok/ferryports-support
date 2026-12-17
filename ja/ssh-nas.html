@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="自宅の端末から公開 VPS に SSH のリモートポート転送を確立し、iPhone の FerryPorts を同じ VPS に接続します。自宅のルーターで着信用のポート転送を設定する必要はありません。ここでは VPS を vps.example.net:22、NAS の HTTP 管理画面を 192.168.1.50:8080 とします。実際の値に置き換えてください。">
+<title>SSH のリモートポート転送で自宅の NAS に接続する · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-nas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="SSH のリモートポート転送で自宅の NAS に接続する · FerryPorts">
+<meta property="og:description" content="自宅の端末から公開 VPS に SSH のリモートポート転送を確立し、iPhone の FerryPorts を同じ VPS に接続します。自宅のルーターで着信用のポート転送を設定する必要はありません。ここでは VPS を vps.example.net:22、NAS の HTTP 管理画面を 192.168.1.50:8080 とします。実際の値に置き換えてください。">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-nas.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-nas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-nas.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-nas.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へスキップ</a>
+<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy.html">プライバシーポリシー</a><a href="../ja/support.html">サポート</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="言語を選択 · 日本語" aria-expanded="false" aria-controls="language-options" hidden><span lang="ja">日本語</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="言語を選択">
+<li><a href="../en/ssh-nas.html" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><span lang="ja" aria-current="true">日本語<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../ko/ssh-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#nas-tutorials">サポートに戻る</a></p>
+<h1>SSH のリモートポート転送で自宅の NAS に接続する</h1>
+<p>自宅の端末から公開 VPS に SSH のリモートポート転送を確立し、iPhone の FerryPorts を同じ VPS に接続します。自宅のルーターで着信用のポート転送を設定する必要はありません。ここでは VPS を <code>vps.example.net:22</code>、NAS の HTTP 管理画面を <code>192.168.1.50:8080</code> とします。実際の値に置き換えてください。</p>
+<details>
+<summary>直接接続できる SSH サーバーがある場合</summary>
+<p>iPhone から NAS にアクセスできる SSH サーバーに直接接続できる場合は<a href="#step-3">手順 3</a> に進みます。そのサーバーのログイン情報を使い、転送先を NAS の <code>192.168.1.50</code>、ポートを <code>8080</code> にします。リモート転送と systemd の設定は不要です。</p>
+</details>
+
+<h2 id="step-1">1. VPS に SSH ユーザーを 2 人作成する</h2>
+<p>VPS に一般ユーザーを 2 人作成します。自宅の端末は <code>nas-reverse</code> で NAS の Web 画面を VPS の <code>127.0.0.1:18081</code> に転送し、iPhone は <code>nas-iphone</code> でそのポートに接続します。鍵は後の手順で端末ごとに作成します。</p>
+<p><a href="../examples/nas-reverse-sshd.conf" download>VPS 用 sshd 設定例をダウンロード</a></p>
+<p>ダウンロードした 2 つの <code>Match User</code> ブロックを <code>/etc/ssh/sshd_config</code> の末尾に追加します。前者は自宅の端末の待ち受け先、後者は iPhone の転送先を制限します。この例で開放するのは <code>22/TCP</code> だけです。<code>18081</code> は VPS のループバックでのみ待ち受けます。</p>
+<p>管理セッションを開いたまま <code>sudo sshd -t</code> で検証し、成功したら SSH を再読み込みします。Debian や Ubuntu では通常 <code>sudo systemctl reload ssh</code> を使います。</p>
+
+<h2 id="step-2">2. 自宅からリモート転送を開始する</h2>
+<p>自宅の Linux 端末に <code>homeuser</code> でログインし、<code>http://192.168.1.50:8080</code> を開けるか確認します。転送専用の鍵を作成します。後述の systemd で自動ログインするため、パスフレーズは空にします。</p>
+<pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
+<p><code>nas_reverse.pub</code> の内容を VPS の <code>nas-reverse</code> の <code>~/.ssh/authorized_keys</code> に追記します。自宅の端末で同じ <code>homeuser</code> を使って次のコマンドを実行します。初回は VPS 管理画面で指紋を照合してから承認すると、鍵が <code>known_hosts</code> に記録されます。</p>
+<pre><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+  -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -R 127.0.0.1:18081:192.168.1.50:8080 \
+  nas-reverse@vps.example.net</code></pre>
+<p>コマンドを実行したまま、VPS の管理セッションで次を実行します。NAS の画面またはログイン画面へのリダイレクトが返ったら次に進みます。</p>
+<pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
+
+<h2 id="step-3">3. iPhone にローカル転送を追加する</h2>
+<ol>
+<li>FerryPorts で「設定を追加」をタップし、SSH を選びます。ホストは <code>vps.example.net</code>、ポートは <code>22</code>、ユーザー名は <code>nas-iphone</code> です。設定名には <code>Home NAS</code> などを入力します。</li>
+<li>「公開鍵」を選び、「新しい鍵を生成」、「公開鍵をコピー」の順にタップします。VPS の <code>nas-iphone</code> の <code>~/.ssh/authorized_keys</code> にその公開鍵を追記します。</li>
+<li>「ホスト鍵を取得」をタップして VPS 管理画面の指紋と照合し、一致したら「信頼」をタップします。</li>
+<li>「転送を追加」をタップします。ローカルアドレスは iPhone 自身、転送先ホストは VPS 自身を指します。どちらも <code>127.0.0.1</code> でポートが異なります。</li>
+</ol>
+<table>
+<tr><th scope="row">転送名</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">ローカルアドレス</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">ローカルポート</th><td><code>18080</code></td></tr>
+<tr><th scope="row">転送先ホスト</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">転送先ポート</th><td><code>18081</code></td></tr>
+</table>
+
+<h2 id="step-4">4. Safari で接続を確認する</h2>
+<p>保存して有効にします。同じ iPhone の Safari で <code>http://127.0.0.1:18080</code> を開き、NAS の画面かログイン画面が表示されれば転送成功です。</p>
+<p>VPS から開けても Safari から開けない場合はローカルポートが <code>18080</code>、転送先ポートが <code>18081</code> か確認します。</p>
+
+<h2 id="step-5">5. 自宅の端末で自動起動と再接続を設定する</h2>
+<p>自宅の端末で <code>ssh -NT</code> の実行中に <kbd>Ctrl</kbd>+<kbd>C</kbd> を押して <code>18081</code> を解放し、systemd に引き継ぎます。</p>
+<p><a href="../examples/nas-reverse-ssh.service" download>systemd サービスの設定例をダウンロード</a></p>
+<p>自宅の Linux 端末で、設定例を <code>/etc/systemd/system/nas-reverse-ssh.service</code> として保存します。<code>User</code>、秘密鍵と <code>known_hosts</code> のパス、VPS と NAS のアドレスとポートを実際の値に置き換えます。無人で起動する場合は、サービスが入力なしで専用鍵を読み取れるようにします。例ではパスフレーズなしの秘密鍵を使い、パーミッションを <code>600</code> にします。</p>
+<pre><code>sudo systemd-analyze verify /etc/systemd/system/nas-reverse-ssh.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now nas-reverse-ssh.service
+sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
+<p>VPS が応答しない状態が約 30 秒続くと自宅の SSH が終了し、5 秒後に systemd が再起動します。VPS では <code>ClientAliveInterval</code> と <code>ClientAliveCountMax</code> で古い接続を整理します。</p>
+<p>回線が復旧したらログを確認して VPS で手順 2 の <code>curl</code> を再実行し、Safari を再読み込みします。<code>remote port forwarding failed</code> が出たら古い接続が <code>18081</code> を使っていないか、<code>PermitListen</code> が <code>-R</code> の待ち受け先と一致するか確認します。</p>
+<div class="related"><a href="support.html#connection-troubleshooting">接続の問題</a> · <a href="frp-nas.html">frp STCP で自宅の NAS に接続する</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support.html#contact">お問い合わせとフィードバック</a></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="家中设备用 SSH 反向转发连接公网 VPS，iPhone 再用 FerryPorts 连接同一台 VPS。家里无需设置入站端口映射。示例假设 VPS 是 vps.example.net:22，NAS 的 HTTP 网页是 192.168.1.50:8080。请换成你的实际地址。">
+<title>用 SSH 反向转发访问家中 NAS · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-nas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="用 SSH 反向转发访问家中 NAS · FerryPorts">
+<meta property="og:description" content="家中设备用 SSH 反向转发连接公网 VPS，iPhone 再用 FerryPorts 连接同一台 VPS。家里无需设置入站端口映射。示例假设 VPS 是 vps.example.net:22，NAS 的 HTTP 网页是 192.168.1.50:8080。请换成你的实际地址。">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-nas.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-nas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-nas.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-nas.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">跳至正文</a>
+<nav aria-label="主导航"><a class="brand" href="../zh/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh/privacy.html">隐私政策</a><a href="../zh/support.html">支持</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="选择语言 · 简体中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hans">简体中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="选择语言">
+<li><a href="../en/ssh-nas.html" lang="en" hreflang="en">English</a></li>
+<li><span lang="zh-Hans" aria-current="true">简体中文<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../zh-Hant/ssh-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-nas.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#nas-tutorials">返回使用支持</a></p>
+<h1>用 SSH 反向转发访问家中 NAS</h1>
+<p>家里没有公网 IP 时，可以让家中的常开设备主动连接一台公网 VPS。iPhone 也连到这台 VPS，就能通过它打开 NAS 网页。家里的路由器无需开放端口。</p>
+<p>下面以 Linux 和 OpenSSH 为例。请把 VPS 地址 <code>vps.example.net:22</code>、NAS 地址 <code>192.168.1.50:8080</code> 和家中设备的用户名 <code>homeuser</code> 换成实际值。</p>
+<details>
+<summary>已有能直连的 SSH 服务器？</summary>
+<p>如果 iPhone 可以直连一台能访问 NAS 的 SSH 服务器，可直接按<a href="#step-3">第 3 步</a>配置。使用那台服务器的登录信息，目标主机和端口改填 NAS 的 <code>192.168.1.50</code> 和 <code>8080</code>，跳过反向转发和 systemd 设置。</p>
+</details>
+
+<h2 id="step-1">1. 在 VPS 上设置两个 SSH 账号</h2>
+<p>在 VPS 上创建两个普通账号。家里的常开设备用 <code>nas-reverse</code> 把 NAS 网页转发到 VPS 的 <code>127.0.0.1:18081</code>。iPhone 用 <code>nas-iphone</code> 连接这个端口。两台设备分别生成密钥，公钥在接下来的步骤中登记。</p>
+<p><a href="../examples/nas-reverse-sshd.conf" download>下载 VPS 的 sshd 配置示例</a></p>
+<p>将下载文件里的两段 <code>Match User</code> 规则追加到 <code>/etc/ssh/sshd_config</code> 末尾。第一段限制家中设备能监听的地址和端口，第二段限制手机能连接的目标。防火墙只需为本例放行 <code>22/TCP</code>，<code>18081</code> 只在 VPS 本机监听。</p>
+<p>保留当前管理会话，运行 <code>sudo sshd -t</code>。校验通过后再重载 SSH 服务，Debian／Ubuntu 通常使用 <code>sudo systemctl reload ssh</code>。</p>
+
+<h2 id="step-2">2. 从家里建立反向转发</h2>
+<p>在家中 Linux 设备上以 <code>homeuser</code> 登录，先确认能打开 <code>http://192.168.1.50:8080</code>。为反向转发生成一对专用密钥。后面的 systemd 示例需要无人值守登录，生成时将密钥口令留空。</p>
+<pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
+<p>把 <code>nas_reverse.pub</code> 的内容追加到 VPS 上 <code>nas-reverse</code> 账号的 <code>~/.ssh/authorized_keys</code>。回到家中设备，用同一个 <code>homeuser</code> 执行下面的命令。首次连接时，先通过 VPS 管理控制台核对主机指纹，确认一致后再接受，SSH 会将它记入 <code>known_hosts</code>。</p>
+<pre><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+  -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -R 127.0.0.1:18081:192.168.1.50:8080 \
+  nas-reverse@vps.example.net</code></pre>
+<p>保持这条命令运行。在 VPS 管理会话中执行下面的命令，如果收到 NAS 返回的网页或跳转到登录页的响应，就可以继续。</p>
+<pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
+
+<h2 id="step-3">3. 在 iPhone 上添加本地转发</h2>
+<ol>
+<li>在 FerryPorts 点「添加配置」，选择 SSH。主机填 <code>vps.example.net</code>，端口填 <code>22</code>，用户名填 <code>nas-iphone</code>，配置名称可填 <code>Home NAS</code>。</li>
+<li>认证方式选「公钥」。点「生成新密钥」，再点「复制公钥」。将复制的公钥追加到 VPS 上 <code>nas-iphone</code> 账号的 <code>~/.ssh/authorized_keys</code>。</li>
+<li>点「获取主机密钥」，对照 VPS 管理控制台显示的指纹，确认一致后点「信任」。</li>
+<li>点「添加转发」。本地地址指 iPhone 自己，目标主机指 VPS 自己，所以两边都填 <code>127.0.0.1</code>，端口不同。</li>
+</ol>
+<table>
+<tr><th scope="row">转发名称</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">本地地址</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">本机端口</th><td><code>18080</code></td></tr>
+<tr><th scope="row">目标主机</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">目标端口</th><td><code>18081</code></td></tr>
+</table>
+
+<h2 id="step-4">4. 用 Safari 验证连接</h2>
+<p>保存并启用配置。在同一台 iPhone 上打开 Safari，访问 <code>http://127.0.0.1:18080</code>。看到家里的 NAS 网页或登录界面，就说明转发成功。</p>
+<p>如果 VPS 能返回 NAS 网页，但手机打不开，请确认本机端口是 <code>18080</code>，目标端口是 <code>18081</code>。</p>
+
+<h2 id="step-5">5. 让 SSH 隧道开机自启、断线重连</h2>
+<p>回到家中设备，在运行 <code>ssh -NT</code> 的终端按 <kbd>Ctrl</kbd>+<kbd>C</kbd>，释放 <code>18081</code>。接下来由 systemd 接管这条连接。</p>
+<p><a href="../examples/nas-reverse-ssh.service" download>下载 systemd 服务示例</a></p>
+<p>在家中的 Linux 设备上，将示例保存为 <code>/etc/systemd/system/nas-reverse-ssh.service</code>。将 <code>User</code> 和两处 <code>/home/homeuser</code> 改为第 2 步使用的账号和家目录。确认私钥权限为 <code>600</code>，VPS 和 NAS 的地址、端口与试连命令一致。</p>
+<pre><code>sudo systemd-analyze verify /etc/systemd/system/nas-reverse-ssh.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now nas-reverse-ssh.service
+sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
+<p>VPS 持续无响应时，家中的 SSH 进程约 30 秒后退出，systemd 等 5 秒再启动它。VPS 上的 <code>ClientAliveInterval</code> 和 <code>ClientAliveCountMax</code> 用于清理失联的旧会话。</p>
+<p>网络恢复后，查看服务日志，在 VPS 重跑第 2 步的 <code>curl</code>，再刷新 Safari。若日志出现 <code>remote port forwarding failed</code>，检查旧隧道是否还占用 <code>18081</code>，以及 <code>PermitListen</code> 是否与 <code>-R</code> 的监听地址和端口一致。</p>
+<div class="related"><a href="support.html#connection-troubleshooting">连接排查</a> · <a href="frp-nas.html">用 frp STCP 访问家中 NAS</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh/support.html#contact">联系与反馈</a></footer>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="frpc at home and FerryPorts on the iPhone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses vps.example.net:7000 for the VPS and 192.168.1.50:8080 for the NAS.">
+<title>Reach your home NAS with frp STCP · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="Reach your home NAS with frp STCP · FerryPorts">
+<meta property="og:description" content="frpc at home and FerryPorts on the iPhone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses vps.example.net:7000 for the VPS and 192.168.1.50:8080 for the NAS.">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/frp-nas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/frp-nas.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/frp-nas.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/frp-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<nav aria-label="Main navigation"><a class="brand" href="../en/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../en/privacy.html">Privacy Policy</a><a href="../en/support.html">Support</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="Choose language · English" aria-expanded="false" aria-controls="language-options" hidden><span lang="en">English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="Choose language">
+<li><span lang="en" aria-current="true">English<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../zh/frp-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/frp-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/frp-nas.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/frp-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#nas-tutorials">Back to support</a></p>
+<h1>Reach your home NAS with frp STCP</h1>
+<p>frpc at home and FerryPorts on the iPhone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses <code>vps.example.net:7000</code> for the VPS and <code>192.168.1.50:8080</code> for the NAS.</p>
+<p>Download <code>frps</code> for the VPS and <code>frpc</code> for the home device from <a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a>. Run each command in the corresponding program directory. Substitute your own domain and NAS address.</p>
+
+<h2 id="step-1">1. Start frps on the VPS</h2>
+<p>On the VPS, save this as <code>frps.toml</code>. Replace <code>REPLACE_WITH_FRPS_TOKEN</code> with a long random token. Allow <code>7000/TCP</code> in both the cloud security group and VPS firewall.</p>
+<pre><code>bindPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.tls.force = true</code></pre>
+<p>After validation succeeds, start frps. Confirm it is listening on <code>7000</code> and leave it running.</p>
+<pre><code>./frps verify -c ./frps.toml
+./frps -c ./frps.toml</code></pre>
+
+<h2 id="step-2">2. Register the NAS as an STCP service at home</h2>
+<p>Open <code>http://192.168.1.50:8080</code> on your always-on home device. Once the NAS page loads, save the following as <code>frpc.toml</code>.</p>
+<p>Use the token from step 1 for <code>auth.token</code> to log in to frps. Choose a different random <code>secretKey</code> to share only between the home proxy and the iPhone visitor.</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[proxies]]
+name = "nas-web"
+type = "stcp"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+localIP = "192.168.1.50"
+localPort = 8080</code></pre>
+<pre><code>./frpc verify -c ./frpc.toml
+./frpc -c ./frpc.toml</code></pre>
+<p>Keep frpc running. Check the logs for successful registration of <code>nas-web</code> before configuring your phone.</p>
+
+<h2 id="step-3">3. Add an STCP visitor on iPhone</h2>
+<p>Tap Add Configuration in FerryPorts, choose frp and enter a name such as <code>Home NAS</code>. Use the settings below to configure the server and add an enabled STCP visitor.</p>
+<h3>frps Server</h3>
+<table>
+<tr><th scope="row">Address</th><td><code>vps.example.net</code></td></tr>
+<tr><th scope="row">Port</th><td><code>7000</code></td></tr>
+<tr><th scope="row">Authentication</th><td>Token</td></tr>
+<tr><th scope="row">Token</th><td>Token from step 1</td></tr>
+<tr><th scope="row">Transport Protocol</th><td>TCP</td></tr>
+<tr><th scope="row">TLS</th><td>On</td></tr>
+</table>
+<h3>Add Visitor</h3>
+<table>
+<tr><th scope="row">Name</th><td><code>nas-visitor</code></td></tr>
+<tr><th scope="row">Enabled</th><td>On</td></tr>
+<tr><th scope="row">Type</th><td>STCP</td></tr>
+<tr><th scope="row">serverName</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">secretKey</th><td>Secret from step 2</td></tr>
+<tr><th scope="row">bindAddr</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">bindPort</th><td><code>18080</code></td></tr>
+</table>
+<details>
+<summary>Alternatively, use Advanced → Edit TOML Configuration</summary>
+<p>Replace the domain, token and secret with the values from the first two steps. You only need to use one setup method.</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[visitors]]
+name = "nas-visitor"
+type = "stcp"
+serverName = "nas-web"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+bindAddr = "127.0.0.1"
+bindPort = 18080</code></pre>
+</details>
+
+<h2 id="step-4">4. Test in Safari</h2>
+<p>Save and enable the configuration. In Safari on the same iPhone, open <code>http://127.0.0.1:18080</code>. The NAS web interface or login page confirms the forward works.</p>
+<ul>
+<li>If the iPhone cannot log in to frps, check the VPS address, <code>7000/TCP</code>, the token, and frps logs.</li>
+<li>If the app is connected but Safari cannot load the page, check that frpc is running at home, <code>nas-web</code> is registered, and the visitor’s <code>serverName</code> and <code>secretKey</code> match the proxy.</li>
+<li>Both guides use <code>18080</code>. To run both configurations at once, choose a different free local port for one and use its new port in Safari.</li>
+</ul>
+
+<h2 id="step-5">5. Set up automatic startup and certificate verification</h2>
+<p>After testing, follow the <a href="https://gofrp.org/en/docs/setup/systemd/">systemd deployment</a> instructions to start frps on the VPS and frpc at home automatically at boot.</p>
+<p>This example enables TLS encryption. To verify the identity of frps, configure a server certificate on the VPS and its CA in both the home frpc and FerryPorts. <a href="https://gofrp.org/en/docs/features/common/network/network-tls/">TLS certificate configuration</a></p>
+<p><a href="https://gofrp.org/en/docs/examples/stcp/">Official STCP example</a></p>
+<div class="related"><a href="support.html#connection-troubleshooting">Troubleshooting</a> · <a href="ssh-nas.html">Reach your home NAS with SSH reverse forwarding</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../en/support.html#contact">Contact & feedback</a></footer>
+</body>
+</html>

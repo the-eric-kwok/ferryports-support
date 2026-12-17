@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FerryPorts로 점프 호스트에 연결한 다음 iPhone의 SSH 클라이언트에서 내부 호스트에 로그인하세요. 점프 호스트에서 대상 포트에 접근할 수 있으면 iPhone을 내부망에 직접 연결할 필요가 없습니다.">
+<title>SSH 점프 호스트를 거쳐 내부 호스트에 로그인하기 · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-jump.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="SSH 점프 호스트를 거쳐 내부 호스트에 로그인하기 · FerryPorts">
+<meta property="og:description" content="FerryPorts로 점프 호스트에 연결한 다음 iPhone의 SSH 클라이언트에서 내부 호스트에 로그인하세요. 점프 호스트에서 대상 포트에 접근할 수 있으면 iPhone을 내부망에 직접 연결할 필요가 없습니다.">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-jump.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-jump.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-jump.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-jump.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-jump.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<nav aria-label="주 탐색"><a class="brand" href="../ko/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy.html">개인정보 처리방침</a><a href="../ko/support.html">지원</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="언어 선택 · 한국어" aria-expanded="false" aria-controls="language-options" hidden><span lang="ko">한국어</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="언어 선택">
+<li><a href="../en/ssh-jump.html" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-jump.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-jump.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-jump.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><span lang="ko" aria-current="true">한국어<span aria-hidden="true"> ✓</span></span></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#ssh-jump">지원 페이지로 돌아가기</a></p>
+<h1>SSH 점프 호스트를 거쳐 내부 호스트에 로그인하기</h1>
+<p>FerryPorts로 점프 호스트에 연결한 다음 iPhone의 SSH 클라이언트에서 내부 호스트에 로그인하세요. 점프 호스트에서 대상 포트에 접근할 수 있으면 iPhone을 내부망에 직접 연결할 필요가 없습니다.</p>
+<h2 id="step-1">1. 점프 호스트에 연결하기</h2>
+<p>예시에서는 점프 호스트에 <code>relay@jump.example.net</code>, 내부 호스트에 <code>alice@10.0.0.20</code> 계정을 사용합니다. 실제 주소와 계정으로 바꾸고 점프 호스트 계정에 대상 주소로의 로컬 TCP 포워딩 권한이 있는지 확인하세요.</p>
+<ol>
+<li>FerryPorts에서 ‘구성 추가’를 탭하고 SSH를 선택하세요. 구성 이름은 <code>Jump</code>, 호스트는 <code>jump.example.net</code>, 포트는 <code>22</code>, 사용자 이름은 <code>relay</code>로 입력하세요. 점프 호스트의 암호 또는 키를 사용하세요.</li>
+<li>신뢰할 수 있는 경로로 관리자에게 받은 점프 호스트 키 지문과 일치할 때만 ‘신뢰’를 탭하세요.</li>
+</ol>
+<h2 id="step-2">2. 내부 호스트의 SSH 포트를 iPhone으로 포워딩하기</h2>
+<p>‘포워딩 추가’를 탭하고 아래 표대로 입력하세요. 대상 호스트에는 점프 호스트에서 접근할 수 있는 내부 주소를 입력하세요. <code>127.0.0.1</code>을 입력하면 점프 호스트 자체에 연결됩니다.</p>
+<table>
+<tr><th scope="row">포워딩 이름</th><td><code>private-ssh</code></td></tr>
+<tr><th scope="row">로컬 주소</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">로컬 포트</th><td><code>2222</code></td></tr>
+<tr><th scope="row">대상 호스트</th><td><code>10.0.0.20</code></td></tr>
+<tr><th scope="row">대상 포트</th><td><code>22</code></td></tr>
+</table>
+<p>포워딩을 활성화하고 구성을 저장한 다음 연결하세요. FerryPorts 연결을 유지한 채 SSH 클라이언트로 전환하세요.</p>
+<h2 id="step-3">3. 내부 호스트에 로그인하기</h2>
+<p>같은 iPhone의 SSH 클라이언트에서 연결을 추가하세요. 호스트는 <code>127.0.0.1</code>, 포트는 <code>2222</code>, 사용자 이름은 <code>alice</code>입니다. 내부 호스트의 암호 또는 키를 사용하세요. 명령줄을 지원하는 경우 아래 명령을 실행해도 됩니다.</p>
+<pre><code>ssh -p 2222 alice@127.0.0.1</code></pre>
+<p>처음 로그인할 때는 내부 호스트의 지문을 별도로 확인하세요. 로그인 후 <code>hostname</code> 명령으로 호스트 이름을 확인하세요. FerryPorts가 포워딩을 처리하므로 클라이언트에서 ProxyJump를 설정할 필요가 없습니다.</p>
+<h2 id="troubleshooting">점프 호스트에 연결했는데 로그인할 수 없나요?</h2>
+<p>로컬 포트가 사용 중이면 포워딩과 클라이언트의 <code>2222</code>를 같은 빈 포트로 변경하세요. 연결 시간이 초과되거나 연결이 거부되면 점프 호스트에서 <code>10.0.0.20:22</code>에 접근할 수 있는지, 포워딩이 허용되는지 확인하세요. 암호를 요청하면 내부 호스트의 <code>alice</code> 계정 정보를 확인하세요.</p>
+<h2 id="web">내부 웹 페이지만 열려면 어떻게 하나요?</h2>
+<p>HTTP 서비스 주소가 <code>10.0.0.20:8080</code>이면 같은 구성에 포워딩을 추가하세요. 로컬 주소는 <code>127.0.0.1</code>, 로컬 포트는 <code>18080</code>, 대상 호스트는 <code>10.0.0.20</code>, 대상 포트는 <code>8080</code>로 설정하세요. 저장하고 활성화한 다음 Safari에서 <code>http://127.0.0.1:18080</code>을 여세요.</p>
+<div class="related"><a href="support.html#connection-troubleshooting">연결 문제 해결</a> · <a href="support.html#ssh-jump">SSH 점프 호스트를 거쳐 내부 호스트에 로그인하려면 어떻게 하나요?</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support.html#contact">문의 및 피드백</a></footer>
+</body>
+</html>

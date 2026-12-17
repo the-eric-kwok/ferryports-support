@@ -35,24 +35,104 @@
 </ul>
 </div>
 </nav>
-<main id="content" tabindex="-1">
-<p class="eyebrow">HELP & SUPPORT</p>
+<main id="content" class="support" tabindex="-1">
 <h1>Support</h1>
-<h2>Getting started</h2>
-<p>Prepare an authorized frps server and configuration, create a profile in FerryPorts, save it, and enable the connection. Review status and logs in profile details. Grant location access only if you want location labels for connection records.</p>
-<h2>Connection troubleshooting</h2>
-<p>If a connection fails, check the server address, port, credentials, server availability, and network access. Temporary failures may trigger limited retries. Use Retry Now after correcting a configuration. Background connectivity depends on iOS, permissions, and network conditions.</p>
-<h2>What if the connection drops when the app goes into the background?</h2>
+<ul class="help-links">
+<li><a href="#start">Add a connection</a></li>
+<li><a href="#ssh-jump">SSH jump host</a></li>
+<li><a href="#nas-tutorials">Home NAS</a></li>
+<li><a href="#connection-troubleshooting">Troubleshooting</a></li>
+<li><a href="#keys">Certificates and keys</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<h2 id="start">How do I connect to an existing server?</h2>
+<p>Tap Add Configuration in FerryPorts, enter a name and choose the protocol your server uses.</p>
+<ul>
+<li><strong>frp</strong>　Enter the frps address, port and authentication details. Add and enable at least one visitor.</li>
+<li><strong>SSH</strong>　Enter the SSH login details, verify the host key fingerprint and add an enabled local port forward.</li>
+</ul>
+<p>Save and enable the configuration. Open its details to check the status and logs.</p>
+<h2 id="ssh-jump">How do I log in to a private host through an SSH jump host?</h2>
+<p>Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your iPhone. Only the jump host needs to reach the private service.</p>
+<p><a href="ssh-jump.html">See the jump host setup</a></p>
+
+<h2 id="nas-tutorials">How can I reach my NAS without a public IP at home?</h2>
+<p>You need a VPS with a public IP and an always-on device that can reach your NAS. Both the home device and your iPhone connect out to the VPS, so you can leave inbound ports closed on your home router. Choose one guide.</p>
+<ul class="guide-links">
+<li><a href="frp-nas.html">frp STCP guide</a>We recommend frp for frequent access. Once connected, frpc at home handles reconnection automatically with no separate restart policy for network drops.</li>
+<li><a href="ssh-nas.html">SSH reverse forwarding guide</a>For occasional access, use SSH if you already have it at home and on the VPS and prefer to avoid installing more software. Recovery can take longer and you’ll need to configure systemd to restart the SSH tunnel at home.</li>
+</ul>
+<details class="faq-recovery">
+<summary>How long does recovery take after an outage or a switch between Wi‑Fi and cellular?</summary>
+<dl>
+<dt>Home internet outage</dt>
+<dd>After its first successful login, frpc tries to log back in and register the proxy again when it detects a disconnect. With the SSH guide’s settings, the home SSH process exits after about 30 seconds of silence from the VPS. systemd waits another 5 seconds before restarting it.</dd>
+<dt>Network change on iPhone</dt>
+<dd>If the home connection stays up, only the iPhone needs to reconnect. The built-in frpc reconnects when it detects a drop. FerryPorts also retries SSH, increasing the delay after repeated failures. Detection alone can take 45–60 seconds if SSH has to rely on keepalives.</dd>
+</dl>
+<p>Recovery also depends on when the network returns and when iOS lets the app run. Refresh the page after reconnection. Resuming an interrupted download depends on the NAS and the client.</p>
+</details>
+
+<h2 id="connection-troubleshooting">What if my connection fails?</h2>
+<p>Open the configuration details and check the status and latest error. Find your protocol and symptom below. After making corrections, tap Retry Now.</p>
+<fieldset class="protocol-help">
+<legend>Choose a protocol to troubleshoot</legend>
+<input class="protocol-choice" type="radio" name="help-protocol" id="help-frp" aria-controls="help-frp-content" checked>
+<input class="protocol-choice" type="radio" name="help-protocol" id="help-ssh" aria-controls="help-ssh-content">
+<div class="protocol-segments">
+<label for="help-frp">frp</label>
+<label for="help-ssh">SSH</label>
+</div>
+<div id="help-frp-content">
+<dl>
+<dt>Cannot reach frps</dt>
+<dd>Check the address, port and firewall. Make sure frps is running. If authentication fails, compare the token or other authentication settings on both ends.</dd>
+<dt>Connected but the STCP service won’t open</dt>
+<dd>Check that frpc at home registered the proxy. The visitor’s <code>serverName</code> must match the proxy’s <code>name</code>, and both must use the same <code>secretKey</code>.</dd>
+</dl>
+</div>
+<div id="help-ssh-content">
+<dl>
+<dt>Host key changed</dt>
+<dd>Verify the new fingerprint through the server console or with the administrator before updating the saved key.</dd>
+<dt>Login failed</dt>
+<dd>Check the SSH address, port and username. For public key authentication, check the user’s <code>authorized_keys</code> for the matching public key.</dd>
+<dt>Connected but the page won’t open</dt>
+<dd>Check for a local port conflict. Make sure the SSH server allows local TCP forwarding and can reach the target host and port.</dd>
+</dl>
+</div>
+</fieldset>
+<details>
+<summary>Why can’t I reach a server on my local network?</summary>
+<p>Check that your iPhone and server are on the same network. If you denied access, enable FerryPorts in Settings → Privacy &amp; Security → Local Network and try again.</p>
+</details>
+<details>
+<summary>What if the connection drops in the background?</summary>
 <p>We recommend allowing background location access for FerryPorts. Open iOS Settings → Privacy &amp; Security (Privacy on older iOS versions) → Location Services → FerryPorts, then select Always. If Always is not available yet, grant location access when prompted in the app, then check Settings again.</p>
 <p>Background location labels active connection records with approximate locations and may help connections stay active longer in the background. The app’s ability to remain running still depends on iOS scheduling and network conditions. Avoid force quitting the app from the app switcher. If a connection drops, return to the app, review its status and logs, and use Retry Now.</p>
-<h2>How do I import client certificates and private keys?</h2>
+</details>
+
+<h2 id="keys">Certificates and keys</h2>
+<details>
+<summary>How do I import and use TLS certificates and private keys for frp?</summary>
 <p>Open More → Certificates and Keys → Import Files to select PEM certificates, unencrypted private keys, and CA files. You can also share or open files from Files in FerryPorts. If iOS does not offer FerryPorts for a <code>.key</code> file, rename it to <code>.pem</code> or use the in-app importer.</p>
 <p>Each file is limited to 1 MiB. PKCS#12 and encrypted private keys are not supported. On a trusted computer, use <code>openssl pkey -in encrypted.key -out private.pem</code> to remove the password before importing.</p>
-<p>Tap a certificate or key and select a profile in Apply to… to replace its corresponding TLS setting. Certificates, private keys and CA files configure certFile, keyFile and trustedCaFile respectively; combined files configure both certificate and key. Swipe left to rename or delete. Renaming preserves the extension and updates profile references. Restart affected profiles after replacing a file.</p>
+<p>Tap a certificate or key and select a profile in Apply to… to replace its corresponding TLS setting. Certificates, private keys and CA files configure <code>certFile</code>, <code>keyFile</code> and <code>trustedCaFile</code> respectively. Combined files configure both certificate and key.</p>
+</details>
+<details>
+<summary>How do I manage certificates and where are private keys stored?</summary>
+<p>Swipe left to rename or delete. Renaming preserves the extension and updates profile references. Restart affected profiles after replacing a file.</p>
 <p>Private keys are stored as plaintext PEM inside the app container, protected by iOS Data Protection after first unlock and excluded from iCloud and Finder backups. There is no application-level encryption or export feature. You manage the original external files. Before deletion, the app warns about profiles that reference the file.</p>
-<h2>Feedback and privacy questions</h2>
+</details>
+<details>
+<summary>How do I revoke access after sharing an SSH configuration?</summary>
+<p>Shared TOML includes SSH credentials. If you shared a private key, remove its public key from the user’s <code>authorized_keys</code> on the server. If you shared a password, change it on the server.</p>
+</details>
+
+<h2 id="contact">Feedback and privacy questions</h2>
 <p>Send feedback through <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> or email <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a>. GitHub Issues are public; email goes directly to the author and is not displayed publicly. Include your app and iOS versions, reproduction steps, and sanitized errors. Never post credentials, full configurations, private keys, personal locations, or sensitive logs. For privacy questions, please contact the author by email. See our <a href="../en/privacy.html">Privacy Policy</a> for storage and deletion information.</p>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../en/support.html">Contact & feedback</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">Contact & feedback</a></footer>
 </body>
 </html>

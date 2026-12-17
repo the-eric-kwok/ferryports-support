@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="집의 frpc와 iPhone의 FerryPorts가 공인 VPS의 frps에 각각 접속합니다. STCP는 공유 키로 접속을 제한하므로 NAS의 웹 포트를 공개할 필요가 없습니다. 예시의 VPS는 vps.example.net:7000, NAS는 192.168.1.50:8080입니다.">
+<title>frp STCP로 집의 NAS에 접속하기 · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/ko/frp-nas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="frp STCP로 집의 NAS에 접속하기 · FerryPorts">
+<meta property="og:description" content="집의 frpc와 iPhone의 FerryPorts가 공인 VPS의 frps에 각각 접속합니다. STCP는 공유 키로 접속을 제한하므로 NAS의 웹 포트를 공개할 필요가 없습니다. 예시의 VPS는 vps.example.net:7000, NAS는 192.168.1.50:8080입니다.">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/ko/frp-nas.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/frp-nas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/frp-nas.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/frp-nas.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/frp-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<nav aria-label="주 탐색"><a class="brand" href="../ko/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy.html">개인정보 처리방침</a><a href="../ko/support.html">지원</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="언어 선택 · 한국어" aria-expanded="false" aria-controls="language-options" hidden><span lang="ko">한국어</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="언어 선택">
+<li><a href="../en/frp-nas.html" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/frp-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/frp-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/frp-nas.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><span lang="ko" aria-current="true">한국어<span aria-hidden="true"> ✓</span></span></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#nas-tutorials">지원 페이지로 돌아가기</a></p>
+<h1>frp STCP로 집의 NAS에 접속하기</h1>
+<p>집의 frpc와 iPhone의 FerryPorts가 공인 VPS의 frps에 각각 접속합니다. STCP는 공유 키로 접속을 제한하므로 NAS의 웹 포트를 공개할 필요가 없습니다. 예시의 VPS는 <code>vps.example.net:7000</code>, NAS는 <code>192.168.1.50:8080</code>입니다.</p>
+<p><a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a>에서 VPS용 <code>frps</code>와 집의 기기용 <code>frpc</code>를 받으세요. 각 프로그램의 디렉터리에서 명령을 실행하세요. 도메인과 NAS 주소는 실제 값으로 바꾸세요.</p>
+
+<h2 id="step-1">1. VPS에서 frps 시작하기</h2>
+<p>VPS에서 아래 내용을 <code>frps.toml</code>로 저장하세요. <code>REPLACE_WITH_FRPS_TOKEN</code>을 충분히 긴 임의의 토큰으로 바꾸고 클라우드 보안 그룹과 VPS 방화벽에서 <code>7000/TCP</code>를 허용하세요.</p>
+<pre><code>bindPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.tls.force = true</code></pre>
+<p>검사에 성공하면 frps를 시작하세요. <code>7000</code>에서 수신 중인지 확인하고 계속 실행해 두세요.</p>
+<pre><code>./frps verify -c ./frps.toml
+./frps -c ./frps.toml</code></pre>
+
+<h2 id="step-2">2. 집의 NAS를 STCP 서비스로 등록하기</h2>
+<p>집의 상시 가동 기기에서 <code>http://192.168.1.50:8080</code>을 열어 NAS 웹 페이지가 표시되면 아래 내용을 <code>frpc.toml</code>로 저장하세요.</p>
+<p><code>auth.token</code>은 frps 로그인에 사용하는 1단계 토큰입니다. <code>secretKey</code>는 집 프록시와 iPhone의 Visitor만 공유하는 별도의 임의 키로 설정하세요.</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[proxies]]
+name = "nas-web"
+type = "stcp"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+localIP = "192.168.1.50"
+localPort = 8080</code></pre>
+<pre><code>./frpc verify -c ./frpc.toml
+./frpc -c ./frpc.toml</code></pre>
+<p>frpc를 계속 실행해 두세요. 로그에서 <code>nas-web</code> 등록에 성공했는지 확인한 다음 iPhone을 설정하세요.</p>
+
+<h2 id="step-3">3. iPhone에 STCP Visitor 추가하기</h2>
+<p>FerryPorts에서 ‘구성 추가’를 탭하고 frp를 선택한 뒤 <code>Home NAS</code> 등의 이름을 입력하세요. 아래 표에 따라 서버를 설정하고 STCP Visitor를 추가해 활성화하세요.</p>
+<h3>frps 서버</h3>
+<table>
+<tr><th scope="row">주소</th><td><code>vps.example.net</code></td></tr>
+<tr><th scope="row">포트</th><td><code>7000</code></td></tr>
+<tr><th scope="row">인증</th><td>Token</td></tr>
+<tr><th scope="row">Token</th><td>1단계 토큰</td></tr>
+<tr><th scope="row">전송 프로토콜</th><td>TCP</td></tr>
+<tr><th scope="row">TLS</th><td>켜짐</td></tr>
+</table>
+<h3>Visitor 추가</h3>
+<table>
+<tr><th scope="row">이름</th><td><code>nas-visitor</code></td></tr>
+<tr><th scope="row">활성화됨</th><td>켜짐</td></tr>
+<tr><th scope="row">유형</th><td>STCP</td></tr>
+<tr><th scope="row">serverName</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">secretKey</th><td>2단계 키</td></tr>
+<tr><th scope="row">bindAddr</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">bindPort</th><td><code>18080</code></td></tr>
+</table>
+<details>
+<summary>‘고급 → TOML 구성 편집’을 사용하려면</summary>
+<p>도메인, 토큰, 키를 앞의 두 단계에서 사용한 값으로 바꾸세요. 한 가지 입력 방식만 사용하면 됩니다.</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[visitors]]
+name = "nas-visitor"
+type = "stcp"
+serverName = "nas-web"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+bindAddr = "127.0.0.1"
+bindPort = 18080</code></pre>
+</details>
+
+<h2 id="step-4">4. Safari에서 연결 확인하기</h2>
+<p>저장하고 활성화하세요. 같은 iPhone의 Safari에서 <code>http://127.0.0.1:18080</code>을 열어 NAS 웹 페이지나 로그인 화면이 표시되면 성공입니다.</p>
+<ul>
+<li>iPhone이 frps에 로그인하지 못하면 VPS 주소, <code>7000/TCP</code>, 토큰, frps 로그를 확인하세요.</li>
+<li>연결된 상태인데 Safari에서 열리지 않으면 집에서 frpc가 실행 중인지, <code>nas-web</code>이 등록되었는지, <code>serverName</code>과 <code>secretKey</code>가 프록시와 같은지 확인하세요.</li>
+<li>두 방법 모두 <code>18080</code>을 사용합니다. 동시에 실행하려면 한쪽의 로컬 포트를 다른 빈 포트로 바꾸고 Safari에도 해당 포트를 입력하세요.</li>
+</ul>
+
+<h2 id="step-5">5. 자동 시작 및 인증서 검증 설정하기</h2>
+<p>확인한 후 <a href="https://gofrp.org/en/docs/setup/systemd/">systemd 배포</a> 안내에 따라 VPS의 frps와 집의 frpc를 부팅 시 자동으로 시작하도록 설정할 수 있습니다.</p>
+<p>예제는 TLS 암호화를 사용합니다. frps의 신원을 확인하려면 VPS에 서버 인증서를 설정하고 집의 frpc와 FerryPorts에 해당 CA를 설정하세요. <a href="https://gofrp.org/en/docs/features/common/network/network-tls/">TLS 인증서 설정</a></p>
+<p><a href="https://gofrp.org/en/docs/examples/stcp/">공식 STCP 예제</a></p>
+<div class="related"><a href="support.html#connection-troubleshooting">연결 문제 해결</a> · <a href="ssh-nas.html">SSH 역방향 포워딩으로 집의 NAS에 접속하기</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support.html#contact">문의 및 피드백</a></footer>
+</body>
+</html>

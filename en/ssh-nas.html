@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A device at home opens an SSH reverse tunnel to a public VPS. FerryPorts on your iPhone connects to the same VPS. You can leave inbound port forwarding on your home router disabled. This example uses vps.example.net:22 for the VPS and 192.168.1.50:8080 for the NAS web interface over HTTP. Replace them with your actual addresses.">
+<title>Reach your home NAS with SSH reverse forwarding · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="Reach your home NAS with SSH reverse forwarding · FerryPorts">
+<meta property="og:description" content="A device at home opens an SSH reverse tunnel to a public VPS. FerryPorts on your iPhone connects to the same VPS. You can leave inbound port forwarding on your home router disabled. This example uses vps.example.net:22 for the VPS and 192.168.1.50:8080 for the NAS web interface over HTTP. Replace them with your actual addresses.">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-nas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-nas.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-nas.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-nas.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<nav aria-label="Main navigation"><a class="brand" href="../en/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../en/privacy.html">Privacy Policy</a><a href="../en/support.html">Support</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="Choose language · English" aria-expanded="false" aria-controls="language-options" hidden><span lang="en">English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="Choose language">
+<li><span lang="en" aria-current="true">English<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../zh/ssh-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-nas.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#nas-tutorials">Back to support</a></p>
+<h1>Reach your home NAS with SSH reverse forwarding</h1>
+<p>A device at home opens an SSH reverse tunnel to a public VPS. FerryPorts on your iPhone connects to the same VPS. You can leave inbound port forwarding on your home router disabled. This example uses <code>vps.example.net:22</code> for the VPS and <code>192.168.1.50:8080</code> for the NAS web interface over HTTP. Replace them with your actual addresses.</p>
+<details>
+<summary>Already have a directly reachable SSH server?</summary>
+<p>If your iPhone can reach an SSH server that can access your NAS, go straight to <a href="#step-3">step 3</a>. Use that server’s login details and the NAS target <code>192.168.1.50</code> on port <code>8080</code>. Skip the reverse tunnel and systemd setup.</p>
+</details>
+
+<h2 id="step-1">1. Set up two SSH accounts on the VPS</h2>
+<p>Create two regular accounts on the VPS. The home device uses <code>nas-reverse</code> to forward the NAS web interface to <code>127.0.0.1:18081</code> on the VPS. Your iPhone uses <code>nas-iphone</code> to reach that port. Each device will generate its own key in the following steps.</p>
+<p><a href="../examples/nas-reverse-sshd.conf" download>Download the VPS sshd configuration example</a></p>
+<p>Append both <code>Match User</code> blocks from the download to <code>/etc/ssh/sshd_config</code>. The first limits where the home device can listen. The second restricts the iPhone’s forwarding destination. Allow inbound <code>22/TCP</code> for this setup. Port <code>18081</code> listens only on VPS loopback.</p>
+<p>Keep your admin session open and run <code>sudo sshd -t</code>. Reload SSH only after validation succeeds. On Debian or Ubuntu the usual command is <code>sudo systemctl reload ssh</code>.</p>
+
+<h2 id="step-2">2. Start the reverse tunnel at home</h2>
+<p>Sign in as <code>homeuser</code> on the home Linux device. Check that <code>http://192.168.1.50:8080</code> opens there. Generate a dedicated key pair for the tunnel. Leave the passphrase empty for unattended login with the systemd example below.</p>
+<pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
+<p>Append the contents of <code>nas_reverse.pub</code> to <code>~/.ssh/authorized_keys</code> for <code>nas-reverse</code> on the VPS. Back home, run the following as the same <code>homeuser</code>. On first connection, compare the fingerprint with the VPS admin console before accepting it. SSH records the key in <code>known_hosts</code>.</p>
+<pre><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+  -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -R 127.0.0.1:18081:192.168.1.50:8080 \
+  nas-reverse@vps.example.net</code></pre>
+<p>Leave the command running. Run the following in your VPS admin session. Continue once you receive the NAS page or a redirect to its login screen.</p>
+<pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
+
+<h2 id="step-3">3. Add a local forward on iPhone</h2>
+<ol>
+<li>Tap Add Configuration in FerryPorts and choose SSH. Enter host <code>vps.example.net</code>, port <code>22</code> and username <code>nas-iphone</code>. Name the configuration <code>Home NAS</code>.</li>
+<li>Select Public Key. Tap Generate New Key, then Copy Public Key. Append it to <code>~/.ssh/authorized_keys</code> for <code>nas-iphone</code> on the VPS.</li>
+<li>Tap Fetch Host Key. Compare the fingerprint with the VPS admin console and tap Trust if it matches.</li>
+<li>Tap Add Forward. The local address refers to your iPhone and the target host refers to the VPS. Both use <code>127.0.0.1</code> with different ports.</li>
+</ol>
+<table>
+<tr><th scope="row">Forward Name</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">Local Address</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Local Port</th><td><code>18080</code></td></tr>
+<tr><th scope="row">Target Host</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Target Port</th><td><code>18081</code></td></tr>
+</table>
+
+<h2 id="step-4">4. Test in Safari</h2>
+<p>Save and enable the configuration. In Safari on the same iPhone, open <code>http://127.0.0.1:18080</code>. The NAS web interface or login page confirms the forward works.</p>
+<p>If the VPS receives the NAS page but Safari fails, confirm the local port is <code>18080</code> and the target port is <code>18081</code>.</p>
+
+<h2 id="step-5">5. Start at boot and reconnect automatically</h2>
+<p>On the home device, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal running <code>ssh -NT</code> to release <code>18081</code> for systemd.</p>
+<p><a href="../examples/nas-reverse-ssh.service" download>Download the systemd service example</a></p>
+<p>On the home Linux device, save the example as <code>/etc/systemd/system/nas-reverse-ssh.service</code>. Replace <code>User</code>, the key and <code>known_hosts</code> paths, and the VPS and NAS addresses and ports. For unattended startup, the service needs access to a dedicated key it can use without prompting. The example uses a passphrase-free private key with mode <code>600</code>.</p>
+<pre><code>sudo systemd-analyze verify /etc/systemd/system/nas-reverse-ssh.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now nas-reverse-ssh.service
+sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
+<p>If the VPS stops responding, the home SSH process exits after about 30 seconds. systemd waits 5 seconds before restarting it. On the VPS, <code>ClientAliveInterval</code> and <code>ClientAliveCountMax</code> clear stale sessions.</p>
+<p>When connectivity returns, check the logs, repeat the <code>curl</code> test from step 2 on the VPS and refresh Safari. For <code>remote port forwarding failed</code>, check whether an older tunnel still holds <code>18081</code> and whether <code>PermitListen</code> matches the listen address and port in <code>-R</code>.</p>
+<div class="related"><a href="support.html#connection-troubleshooting">Troubleshooting</a> · <a href="frp-nas.html">Reach your home NAS with frp STCP</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../en/support.html#contact">Contact & feedback</a></footer>
+</body>
+</html>

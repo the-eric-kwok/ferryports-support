@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="家中的 frpc 和 iPhone 上的 FerryPorts 都主动连接公网 VPS 上的 frps。STCP 通过共享密钥控制访问，NAS 网页的端口无需暴露在公网。示例使用 VPS 的 vps.example.net:7000 和 NAS 的 192.168.1.50:8080。">
+<title>用 frp STCP 访问家中 NAS · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/zh/frp-nas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="用 frp STCP 访问家中 NAS · FerryPorts">
+<meta property="og:description" content="家中的 frpc 和 iPhone 上的 FerryPorts 都主动连接公网 VPS 上的 frps。STCP 通过共享密钥控制访问，NAS 网页的端口无需暴露在公网。示例使用 VPS 的 vps.example.net:7000 和 NAS 的 192.168.1.50:8080。">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/zh/frp-nas.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/frp-nas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/frp-nas.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/frp-nas.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/frp-nas.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/frp-nas.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">跳至正文</a>
+<nav aria-label="主导航"><a class="brand" href="../zh/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh/privacy.html">隐私政策</a><a href="../zh/support.html">支持</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="选择语言 · 简体中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hans">简体中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="选择语言">
+<li><a href="../en/frp-nas.html" lang="en" hreflang="en">English</a></li>
+<li><span lang="zh-Hans" aria-current="true">简体中文<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../zh-Hant/frp-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/frp-nas.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/frp-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#nas-tutorials">返回使用支持</a></p>
+<h1>用 frp STCP 访问家中 NAS</h1>
+<p>家中的 frpc 和 iPhone 上的 FerryPorts 都主动连接公网 VPS 上的 frps。STCP 通过共享密钥控制访问，NAS 网页的端口无需暴露在公网。示例使用 VPS 的 <code>vps.example.net:7000</code> 和 NAS 的 <code>192.168.1.50:8080</code>。</p>
+<p>从 <a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a> 发布包中取出 VPS 对应版本的 <code>frps</code> 和家中设备对应版本的 <code>frpc</code>。后续命令都在各自的程序目录里运行。将示例中的域名和 NAS 地址换成自己的。</p>
+
+<h2 id="step-1">1. 在 VPS 上启动 frps</h2>
+<p>在 VPS 上把下面的内容保存为 <code>frps.toml</code>，将 <code>REPLACE_WITH_FRPS_TOKEN</code> 换成长随机令牌。在云安全组和 VPS 防火墙中放行 <code>7000/TCP</code>。</p>
+<pre><code>bindPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.tls.force = true</code></pre>
+<p>校验通过后启动 frps。确认它开始监听 <code>7000</code>，保持进程运行。</p>
+<pre><code>./frps verify -c ./frps.toml
+./frps -c ./frps.toml</code></pre>
+
+<h2 id="step-2">2. 在家里把 NAS 注册为 STCP 服务</h2>
+<p>在家中常开设备上打开 <code>http://192.168.1.50:8080</code>，确认能看到 NAS 网页。把下面的内容保存为 <code>frpc.toml</code>。</p>
+<p><code>auth.token</code> 填第 1 步的令牌，用来登录 frps。<code>secretKey</code> 另设一段随机密钥，只有家中的代理和手机上的 Visitor 需要它。</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[proxies]]
+name = "nas-web"
+type = "stcp"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+localIP = "192.168.1.50"
+localPort = 8080</code></pre>
+<pre><code>./frpc verify -c ./frpc.toml
+./frpc -c ./frpc.toml</code></pre>
+<p>在日志中确认 <code>nas-web</code> 注册成功。让 frpc 继续运行，再配置手机。</p>
+
+<h2 id="step-3">3. 在 iPhone 上添加 STCP Visitor</h2>
+<p>在 FerryPorts 点「添加配置」，选择 frp，配置名称可填 <code>Home NAS</code>。先填写服务器信息，再点「添加 Visitor」。其中 <code>serverName</code> 要填家中代理的名称，Visitor 自己的名称可以另取。</p>
+<h3>frps 服务器</h3>
+<table>
+<tr><th scope="row">地址</th><td><code>vps.example.net</code></td></tr>
+<tr><th scope="row">端口</th><td><code>7000</code></td></tr>
+<tr><th scope="row">认证</th><td>Token</td></tr>
+<tr><th scope="row">Token</th><td>第 1 步的令牌</td></tr>
+<tr><th scope="row">传输协议</th><td>TCP</td></tr>
+<tr><th scope="row">TLS</th><td>已开启</td></tr>
+</table>
+<h3>添加 Visitor</h3>
+<table>
+<tr><th scope="row">名称</th><td><code>nas-visitor</code></td></tr>
+<tr><th scope="row">启用</th><td>已开启</td></tr>
+<tr><th scope="row">类型</th><td>STCP</td></tr>
+<tr><th scope="row">serverName</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">secretKey</th><td>第 2 步的密钥</td></tr>
+<tr><th scope="row">bindAddr</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">bindPort</th><td><code>18080</code></td></tr>
+</table>
+<details>
+<summary>也可以在「高级 → 编辑 TOML 配置」中填写</summary>
+<p>将域名、令牌和密钥替换为前两步使用的值。手动填写和编辑 TOML 任选一种。</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[visitors]]
+name = "nas-visitor"
+type = "stcp"
+serverName = "nas-web"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+bindAddr = "127.0.0.1"
+bindPort = 18080</code></pre>
+</details>
+
+<h2 id="step-4">4. 用 Safari 验证连接</h2>
+<p>保存并启用配置。在同一台 iPhone 上打开 Safari，访问 <code>http://127.0.0.1:18080</code>。看到家里的 NAS 网页或登录界面，就说明转发成功。</p>
+<ul>
+<li>手机无法登录 frps 时，核对 VPS 地址、<code>7000/TCP</code>、Token 和服务日志。</li>
+<li>显示已连接，但 Safari 打不开时，确认家中 frpc 仍在运行、<code>nas-web</code> 已注册，以及 <code>serverName</code> 和 <code>secretKey</code> 与代理一致。</li>
+<li>本教程和 SSH 教程都用 <code>18080</code>。如果同时启用两个配置，请给其中一个换用空闲的本机端口，Safari 也改用对应的端口。</li>
+</ul>
+
+<h2 id="step-5">5. 设置开机自启和证书验证</h2>
+<p>验证成功后，可参照 <a href="https://gofrp.org/en/docs/setup/systemd/">systemd 部署指南</a>，分别配置 VPS 上的 frps 和家中的 frpc，让它们开机自启。</p>
+<p>示例已启用 TLS 加密。要验证 frps 身份，请在 VPS 上设置服务端证书，并在家中 frpc 和 FerryPorts 中配置对应的 CA。 <a href="https://gofrp.org/en/docs/features/common/network/network-tls/">TLS 证书配置</a></p>
+<p><a href="https://gofrp.org/en/docs/examples/stcp/">STCP 官方示例</a></p>
+<div class="related"><a href="support.html#connection-troubleshooting">连接排查</a> · <a href="ssh-nas.html">用 SSH 反向转发访问家中 NAS</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh/support.html#contact">联系与反馈</a></footer>
+</body>
+</html>

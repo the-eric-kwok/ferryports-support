@@ -1,0 +1,26 @@
+[Unit]
+Description=SSH reverse tunnel for the home NAS
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=homeuser
+ExecStart=/usr/bin/ssh -NT -p 22 \
+    -i /home/homeuser/.ssh/nas_reverse \
+    -o IdentitiesOnly=yes \
+    -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes \
+    -o UserKnownHostsFile=/home/homeuser/.ssh/known_hosts \
+    -o ConnectTimeout=10 \
+    -o ExitOnForwardFailure=yes \
+    -o ServerAliveInterval=10 \
+    -o ServerAliveCountMax=2 \
+    -R 127.0.0.1:18081:192.168.1.50:8080 \
+    nas-reverse@vps.example.net
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

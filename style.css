@@ -68,6 +68,48 @@ footer a:hover { text-decoration: underline; }
 .privacy-detail summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .privacy-detail summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .detail-content { padding: 0 0 8px 18px; }
+.tutorial pre { padding: 12px 16px; border-radius: 8px; background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.support h1 { margin-bottom: 16px; }
+.help-links, .guide-links { padding: 0; list-style: none; }
+.help-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.help-links li, .guide-links li { padding: 0; margin: 0; }
+.guide-links li + li { margin-top: 16px; }
+.guide-links a { display: block; width: fit-content; margin-bottom: 4px; font-weight: 650; }
+.tutorial h3 { margin: 24px 0 8px; font-size: 1.1rem; line-height: 1.55; }
+.support h2, .support summary, .tutorial h2 { text-wrap: balance; }
+.support :target, .tutorial :target { scroll-margin-top: 24px; }
+.support details, .tutorial details { border-top: 1px solid var(--line); }
+.support summary, .tutorial summary { padding: 14px 0; cursor: pointer; color: var(--accent); font-weight: 650; }
+summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.support dl { margin: 0 0 24px; }
+.support dt { font-weight: 650; }
+.support dd { margin: 2px 0 16px; }
+.tutorial table { width: 100%; margin: 16px 0 24px; border-collapse: collapse; overflow-wrap: anywhere; }
+.tutorial th, .tutorial td { padding: 10px 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.tutorial th { background: var(--soft); width: 36%; }
+.tutorial .related { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; }
+.protocol-help { min-width: 0; margin: 0; padding: 0; border: 0; }
+.protocol-help legend, .protocol-choice {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.protocol-segments {
+  display: inline-grid; grid-template-columns: repeat(2, minmax(64px, 1fr)); gap: 4px;
+  margin-bottom: 16px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft);
+}
+.protocol-segments label {
+  display: grid; place-items: center; min-height: 36px; padding: 4px 16px;
+  border-radius: 8px; cursor: pointer; line-height: 1.2;
+}
+#help-frp:checked ~ .protocol-segments label[for="help-frp"],
+#help-ssh:checked ~ .protocol-segments label[for="help-ssh"] {
+  background: var(--accent); color: Canvas; font-weight: 650;
+}
+#help-frp:focus-visible ~ .protocol-segments label[for="help-frp"],
+#help-ssh:focus-visible ~ .protocol-segments label[for="help-ssh"] {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+#help-frp:not(:checked) ~ #help-frp-content,
+#help-ssh:not(:checked) ~ #help-ssh-content { display: none; }
 @media print {
   .privacy-detail::details-content { content-visibility: visible; }
 }

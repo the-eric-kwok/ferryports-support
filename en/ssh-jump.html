@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your iPhone. Only the jump host needs to reach the private service.">
+<title>Log in to a private host through an SSH jump host · FerryPorts</title>
+<link rel="canonical" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FerryPorts">
+<meta property="og:title" content="Log in to a private host through an SSH jump host · FerryPorts">
+<meta property="og:description" content="Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your iPhone. Only the jump host needs to reach the private service.">
+<meta property="og:url" content="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://the-eric-kwok.github.io/ferryports-support/zh/ssh-jump.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://the-eric-kwok.github.io/ferryports-support/zh-Hant/ssh-jump.html">
+<link rel="alternate" hreflang="ja" href="https://the-eric-kwok.github.io/ferryports-support/ja/ssh-jump.html">
+<link rel="alternate" hreflang="ko" href="https://the-eric-kwok.github.io/ferryports-support/ko/ssh-jump.html">
+<link rel="alternate" hreflang="x-default" href="https://the-eric-kwok.github.io/ferryports-support/en/ssh-jump.html">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<script src="../language-switcher.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<nav aria-label="Main navigation"><a class="brand" href="../en/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../en/privacy.html">Privacy Policy</a><a href="../en/support.html">Support</a>
+<div class="language-switcher">
+<button class="language-trigger" type="button" aria-label="Choose language · English" aria-expanded="false" aria-controls="language-options" hidden><span lang="en">English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul class="language-options" id="language-options" aria-label="Choose language">
+<li><span lang="en" aria-current="true">English<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../zh/ssh-jump.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-jump.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-jump.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-jump.html" lang="ko" hreflang="ko">한국어</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" class="tutorial" tabindex="-1">
+<p><a href="support.html#ssh-jump">Back to support</a></p>
+<h1>Log in to a private host through an SSH jump host</h1>
+<p>Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your iPhone. Only the jump host needs to reach the private service.</p>
+<h2 id="step-1">1. Connect to the jump host</h2>
+<p>This example uses two logins. <code>relay@jump.example.net</code> is the jump host and <code>alice@10.0.0.20</code> is the private host. Substitute your accounts and addresses. Check that your jump account allows local TCP forwarding to the destination.</p>
+<ol>
+<li>In FerryPorts, tap Add Configuration and select SSH. Name it <code>Jump</code>. Enter <code>jump.example.net</code> for the host, <code>22</code> for the port and <code>relay</code> for the username. Use the jump account’s password or key.</li>
+<li>Verify the jump host’s fingerprint with your administrator over a trusted channel before tapping Trust.</li>
+</ol>
+<h2 id="step-2">2. Forward the private SSH port to your iPhone</h2>
+<p>Tap Add Forward and enter the values below. Use the private address reachable from the jump host. Setting Target Host to <code>127.0.0.1</code> would point back to the jump host itself.</p>
+<table>
+<tr><th scope="row">Forward Name</th><td><code>private-ssh</code></td></tr>
+<tr><th scope="row">Local Address</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Local Port</th><td><code>2222</code></td></tr>
+<tr><th scope="row">Target Host</th><td><code>10.0.0.20</code></td></tr>
+<tr><th scope="row">Target Port</th><td><code>22</code></td></tr>
+</table>
+<p>Enable the forward, save and start the configuration. Keep FerryPorts connected while you switch to your SSH client.</p>
+<h2 id="step-3">3. Sign in to the private host</h2>
+<p>In an SSH client on the same iPhone, add a connection to host <code>127.0.0.1</code> on port <code>2222</code> with username <code>alice</code>. Use the private host’s password or key. If your client has a command line, you can run this instead.</p>
+<pre><code>ssh -p 2222 alice@127.0.0.1</code></pre>
+<p>Verify the private host’s own fingerprint on first login. Run <code>hostname</code> after signing in to check the machine name. FerryPorts handles forwarding, so leave ProxyJump unset in the client.</p>
+<h2 id="troubleshooting">Why can’t I sign in even though FerryPorts is connected?</h2>
+<p>If the local port is busy, replace <code>2222</code> in both the forward and the client with the same free port. For timeouts or refused connections, check that the jump host can reach <code>10.0.0.20:22</code> and permits forwarding. At a password prompt, use the credentials for <code>alice</code> on the private host.</p>
+<h2 id="web">What if I only need a private web page?</h2>
+<p>For an HTTP service at <code>10.0.0.20:8080</code>, add another forward in the same configuration. Set Local Address to <code>127.0.0.1</code>, Local Port to <code>18080</code>, Target Host to <code>10.0.0.20</code> and Target Port to <code>8080</code>. Save and enable the forward, then open <code>http://127.0.0.1:18080</code> in Safari.</p>
+<div class="related"><a href="support.html#connection-troubleshooting">Troubleshooting</a> · <a href="support.html#ssh-jump">How do I log in to a private host through an SSH jump host?</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../en/support.html#contact">Contact & feedback</a></footer>
+</body>
+</html>
