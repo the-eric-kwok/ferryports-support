@@ -5,7 +5,26 @@
     } catch { /* Storage may be disabled. */ }
   };
 
-  if (location.hostname === 'ferryports.app') {
+  const official = location.hostname === 'ferryports.app';
+  const url = new URL(location.href);
+  const fromApp = official && (url.searchParams.get('source') === 'app' || history.state?.fromApp);
+  if (fromApp) {
+    url.searchParams.delete('source', 'app');
+    history.replaceState({ ...history.state, fromApp: true }, '', url);
+
+    // Keep copied links clean. Only a normal in-page navigation carries the App context.
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href]');
+      if (!link || link.target || link.hasAttribute('download') || link.getAttribute('href').startsWith('#')) return;
+      const target = new URL(link.href);
+      if (target.origin !== location.origin || !/^\/(en|zh|zh-Hant|ja|ko)\//.test(target.pathname)) return;
+      event.preventDefault();
+      target.searchParams.set('source', 'app');
+      location.assign(target);
+    });
+  } else if (official) {
     let saved;
     try {
       saved = localStorage.getItem('fp_lang');
@@ -29,10 +48,11 @@
 
     options.addEventListener('click', event => {
       const link = event.target.closest('a[hreflang]');
-      if (!link || location.hostname !== 'ferryports.app') return;
+      if (!link || !official) return;
       const language = link.hreflang === 'zh-Hans' ? 'zh' : link.hreflang;
       link.search = location.search;
       link.hash = location.hash;
+      if (fromApp) return;
       try {
         localStorage.setItem('fp_lang', language);
       } catch { /* Keep the link usable in restricted browsers. */ }

@@ -16,13 +16,13 @@ function preferredLanguage(header) {
 }
 
 export function onRequest({ request, next }) {
-  const { pathname, search } = new URL(request.url);
+  const { pathname, search, searchParams } = new URL(request.url);
   const { headers } = request;
   const page = pathname.match(/^\/(en|zh|zh-Hant|ko|ja)\/(?:(index|support|privacy|frp|frp-nas|ssh-nas|ssh-jump)(?:\.html)?\/?)?$/);
   if (pathname !== '/' && !page) return next();
 
   // Keep internal navigation usable even if the browser blocks preference cookies.
-  if (page && headers.get('Sec-Fetch-Site') === 'same-origin') return next();
+  if (page && (searchParams.get('source') === 'app' || headers.get('Sec-Fetch-Site') === 'same-origin')) return next();
   const saved = headers.get('Cookie')?.match(/(?:^|;\s*)fp_lang=(en|zh|zh-Hant|ko|ja)(?:;|$)/)?.[1];
   const language = saved || preferredLanguage(headers.get('Accept-Language') || '');
   if (page && (!language || page[1] === language)) return next();
