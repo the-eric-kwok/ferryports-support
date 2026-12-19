@@ -123,11 +123,12 @@
 <details>
 <summary>How do I manage certificates and where are private keys stored?</summary>
 <p>Swipe left to rename or delete. Renaming preserves the extension and updates profile references. Restart affected profiles after replacing a file.</p>
-<p>Private keys are stored as plaintext PEM inside the app container, protected by iOS Data Protection after first unlock and excluded from iCloud and Finder backups. There is no application-level encryption or export feature. You manage the original external files. Before deletion, the app warns about profiles that reference the file.</p>
+<p>Imported private keys are stored in the Keychain on this device. They aren’t included in iCloud or Finder backups. Keep the original files because the app can’t export these keys.</p>
 </details>
 <details>
 <summary>How do I revoke access after sharing an SSH configuration?</summary>
-<p>Shared TOML includes SSH credentials. If you shared a private key, remove its public key from the user’s <code>authorized_keys</code> on the server. If you shared a password, change it on the server.</p>
+<p>Deleting the profile on your phone won’t stop someone else from signing in. Sharing an SSH profile also shares its password or private key.</p>
+<p>If you shared a private key, remove its public key from the user’s <code>authorized_keys</code> on the server. If you shared a password, change it on the server.</p>
 </details>
 
 <h2 id="contact">Feedback and privacy questions</h2>

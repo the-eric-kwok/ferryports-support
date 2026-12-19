@@ -123,11 +123,12 @@
 <details>
 <summary>如何更換或刪除憑證？私鑰存在哪裡？</summary>
 <p>向左滑動可重新命名或刪除；重新命名保留副檔名並同步 Profile 引用。以同名檔案替換後需重新啟動相關 Profile。</p>
-<p>私鑰以明文 PEM 儲存在 App 容器內，受首次解鎖後的 iOS 檔案保護，且不納入 iCloud／Finder 備份；未使用應用程式層級加密，也未提供匯出功能。外部原始檔案由你管理。刪除憑證前，App 會提示受影響的 Profile。</p>
+<p>匯入的私鑰儲存在這部裝置的系統鑰匙圈裡，不會納入 iCloud 或 Finder 備份。App 不支援匯出這些私鑰，請保管好原始檔案。</p>
 </details>
 <details>
 <summary>分享 SSH 設定後，如何撤銷存取權？</summary>
-<p>分享的 TOML 包含 SSH 憑證。若已分享私鑰，請從伺服器對應帳號的 <code>authorized_keys</code> 移除配對的公開金鑰。若已分享密碼，請變更該帳號的密碼。</p>
+<p>刪除手機上的設定，無法阻止對方繼續登入。分享 SSH 設定時，密碼或私鑰也會一併傳給對方。</p>
+<p>若已分享私鑰，請從伺服器對應帳號的 <code>authorized_keys</code> 移除配對的公開金鑰。若已分享密碼，請變更該帳號的密碼。</p>
 </details>
 
 <h2 id="contact">回饋與隱私權問題</h2>
