@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip-link" href="#content">跳至主要內容</a>
-<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy.html">隱私政策</a><a href="../zh-Hant/support.html">支援</a>
+<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy.html">隱私政策</a><a href="../zh-Hant/support.html?protocol=ssh">支援</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="選擇語言 · 繁體中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hant">繁體中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="選擇語言">
@@ -36,7 +36,7 @@
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support.html#ssh-jump">返回使用支援</a></p>
+<p><a href="support.html?protocol=ssh#ssh-jump">返回使用支援</a></p>
 <h1>透過 SSH 跳板機登入內網主機</h1>
 <p>用 FerryPorts 連接跳板機，再用 iPhone 上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。</p>
 <h2 id="step-1">1. 連接跳板機</h2>
@@ -63,8 +63,8 @@
 <p>若本機連接埠已被佔用，請將轉送和用戶端的 <code>2222</code> 一併改為可用的連接埠。若連線逾時或遭拒，請確認跳板機能存取 <code>10.0.0.20:22</code>，並檢查轉送權限。若已提示輸入密碼，請檢查內網帳號 <code>alice</code> 的憑證。</p>
 <h2 id="web">只想開啟內網網頁嗎？</h2>
 <p>假設內網主機也提供 HTTP 服務 <code>10.0.0.20:8080</code>。在同一設定中新增一條轉送，本機位址填 <code>127.0.0.1</code>，本機連接埠填 <code>18080</code>，目標主機填 <code>10.0.0.20</code>，目標連接埠填 <code>8080</code>。儲存並啟用後，在 Safari 開啟 <code>http://127.0.0.1:18080</code>。</p>
-<div class="related"><a href="support.html#connection-troubleshooting">連線疑難排解</a> · <a href="support.html#ssh-jump">如何透過 SSH 跳板機登入內網主機？</a></div>
+<div class="related"><a href="support.html?protocol=ssh#connection-troubleshooting">連線疑難排解</a> · <a href="support.html?protocol=ssh#ssh-jump">如何透過 SSH 跳板機登入內網主機？</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support.html#contact">聯絡與回饋</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support.html?protocol=ssh#contact">聯絡與回饋</a></footer>
 </body>
 </html>
