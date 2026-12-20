@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="在 iOS 上用 FerryPorts 配置 frpc，通过 STCP 访问家中 NAS。含 frps 部署、iPhone 表单与 TOML 示例、Safari 验证和连接排查。">
-<title>如何在 iPhone 上使用 FRP？用 FRP STCP 访问 NAS · FerryPorts</title>
+<title>如何在 iPhone 上使用 frp？用 frp STCP 访问 NAS · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/zh/frp-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="如何在 iPhone 上使用 FRP？用 FRP STCP 访问 NAS · FerryPorts">
+<meta property="og:title" content="如何在 iPhone 上使用 frp？用 frp STCP 访问 NAS · FerryPorts">
 <meta property="og:description" content="在 iOS 上用 FerryPorts 配置 frpc，通过 STCP 访问家中 NAS。含 frps 部署、iPhone 表单与 TOML 示例、Safari 验证和连接排查。">
 <meta property="og:url" content="https://ferryports.app/zh/frp-nas">
 <link rel="stylesheet" href="../style.css">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.app/zh/"},
     {"@type": "ListItem", "position": 2, "name": "使用支持", "item": "https://ferryports.app/zh/support"},
-    {"@type": "ListItem", "position": 3, "name": "如何在 iPhone 上使用 FRP？用 FRP STCP 访问 NAS"}
+    {"@type": "ListItem", "position": 3, "name": "如何在 iPhone 上使用 frp？用 frp STCP 访问 NAS"}
   ]
 }
 </script>
@@ -48,7 +48,7 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support#nas-tutorials">返回使用支持</a></p>
-<h1>如何在 iPhone 上使用 FRP？用 FRP STCP 访问 NAS</h1>
+<h1>如何在 iPhone 上使用 frp？用 frp STCP 访问 NAS</h1>
 <p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a> 是内置 frpc 的 iOS 版 frp 客户端。如果家中的 STCP 服务已注册，可直接跳到<a href="#step-3">第 3 步，在 iPhone 上配置 FerryPorts</a>。</p>
 <p>家中的 frpc 和 iPhone 上的 FerryPorts 都主动连接公网 VPS 上的 frps。STCP 通过共享密钥控制访问，NAS 网页的端口无需暴露在公网。示例使用 VPS 的 <code>vps.example.net:7000</code> 和 NAS 的 <code>192.168.1.50:8080</code>。</p>
 <p>从 <a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a> 发布包中取出 VPS 对应版本的 <code>frps</code> 和家中设备对应版本的 <code>frpc</code>。后续命令都在各自的程序目录里运行。将示例中的域名和 NAS 地址换成自己的。</p>

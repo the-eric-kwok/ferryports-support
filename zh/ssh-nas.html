@@ -90,7 +90,8 @@
 
 <h2 id="step-4">4. 用 Safari 验证连接</h2>
 <p>保存并启用配置。在同一台 iPhone 上打开 Safari，访问 <code>http://127.0.0.1:18080</code>。看到家里的 NAS 网页或登录界面，就说明转发成功。</p>
-<p>如果 VPS 能返回 NAS 网页，但手机打不开，请确认本机端口是 <code>18080</code>，目标端口是 <code>18081</code>。</p>
+<p>如果 Safari 打不开网页，先核对本机端口 <code>18080</code>。通过 VPS 反向转发时，目标填 <code>127.0.0.1:18081</code>。直连 SSH 服务器时，目标填 NAS 的内网地址和端口，例如 <code>192.168.1.50:8080</code>，无需执行第 5 步。</p>
+<p>如果其他配置已占用 <code>18080</code>，请换一个空闲的本机端口，并同步修改 Safari 中的网址。</p>
 
 <h2 id="step-5">5. 让 SSH 隧道开机自启、断线重连</h2>
 <p>回到家中设备，在运行 <code>ssh -NT</code> 的终端按 <kbd>Ctrl</kbd>+<kbd>C</kbd>，释放 <code>18081</code>。接下来由 systemd 接管这条连接。</p>

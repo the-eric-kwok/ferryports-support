@@ -89,7 +89,8 @@
 
 <h2 id="step-4">4. Test in Safari</h2>
 <p>Save and enable the configuration. In Safari on the same iPhone, open <code>http://127.0.0.1:18080</code>. The NAS web interface or login page confirms the forward works.</p>
-<p>If the VPS receives the NAS page but Safari fails, confirm the local port is <code>18080</code> and the target port is <code>18081</code>.</p>
+<p>If Safari can’t load the page, check the local port, <code>18080</code>. For a reverse tunnel through the VPS, the target is <code>127.0.0.1:18081</code>. If you connect directly to an SSH server that can reach the NAS, use the NAS address and port, such as <code>192.168.1.50:8080</code>, and skip step 5.</p>
+<p>If another configuration already uses <code>18080</code>, choose a free local port and update the URL in Safari to match.</p>
 
 <h2 id="step-5">5. Start at boot and reconnect automatically</h2>
 <p>On the home device, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal running <code>ssh -NT</code> to release <code>18081</code> for systemd.</p>
