@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="frpc at home and FerryPorts on the iPhone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses vps.example.net:7000 for the VPS and 192.168.1.50:8080 for the NAS.">
-<title>Reach your home NAS with frp STCP · FerryPorts</title>
+<meta name="description" content="Set up frp on iOS with FerryPorts. Deploy frps, register an STCP proxy at home, configure frpc on your iPhone using the form or TOML, and test in Safari.">
+<title>How do I use FRP on iPhone? Access your NAS with FRP STCP · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/en/frp-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="Reach your home NAS with frp STCP · FerryPorts">
-<meta property="og:description" content="frpc at home and FerryPorts on the iPhone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses vps.example.net:7000 for the VPS and 192.168.1.50:8080 for the NAS.">
+<meta property="og:title" content="How do I use FRP on iPhone? Access your NAS with FRP STCP · FerryPorts">
+<meta property="og:description" content="Set up frp on iOS with FerryPorts. Deploy frps, register an STCP proxy at home, configure frpc on your iPhone using the form or TOML, and test in Safari.">
 <meta property="og:url" content="https://ferryports.app/en/frp-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/frp-nas">
@@ -37,7 +37,8 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support.html#nas-tutorials">Back to support</a></p>
-<h1>Reach your home NAS with frp STCP</h1>
+<h1>How do I use FRP on iPhone? Access your NAS with FRP STCP</h1>
+<p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a> runs frpc on your iPhone. Already registered an STCP proxy at home? Skip to <a href="#step-3">step 3 to set up FerryPorts</a>.</p>
 <p>frpc at home and FerryPorts on the iPhone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses <code>vps.example.net:7000</code> for the VPS and <code>192.168.1.50:8080</code> for the NAS.</p>
 <p>Download <code>frps</code> for the VPS and <code>frpc</code> for the home device from <a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a>. Run each command in the corresponding program directory. Substitute your own domain and NAS address.</p>
 
@@ -92,6 +93,7 @@ localPort = 8080</code></pre>
 <tr><th scope="row">bindAddr</th><td><code>127.0.0.1</code></td></tr>
 <tr><th scope="row">bindPort</th><td><code>18080</code></td></tr>
 </table>
+<p>Set <code>serverName</code> to the <code>name</code> of the proxy at home, not the visitor’s own <code>name</code>. Match <code>secretKey</code> to the proxy’s shared secret. The separate <code>auth.token</code> authenticates your connection to frps.</p>
 <details>
 <summary>Alternatively, use Advanced → Edit TOML Configuration</summary>
 <p>Replace the domain, token and secret with the values from the first two steps. You only need to use one setup method.</p>
@@ -117,6 +119,7 @@ bindPort = 18080</code></pre>
 <li>If the iPhone cannot log in to frps, check the VPS address, <code>7000/TCP</code>, the token, and frps logs.</li>
 <li>If the app is connected but Safari cannot load the page, check that frpc is running at home, <code>nas-web</code> is registered, and the visitor’s <code>serverName</code> and <code>secretKey</code> match the proxy.</li>
 <li>Both guides use <code>18080</code>. To run both configurations at once, choose a different free local port for one and use its new port in Safari.</li>
+<li>Disconnected in the background? iOS may suspend the app. Return to FerryPorts to check the status and reconnect if needed.</li>
 </ul>
 
 <h2 id="step-5">5. Set up automatic startup and certificate verification</h2>

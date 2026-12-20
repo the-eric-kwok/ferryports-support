@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="了解 frp 的用途、frpc 与 frps 如何协作，以及 FerryPorts 在其中的角色，并访问 frp 官方 GitHub 项目。">
+<meta name="description" content="了解 frp 客户端 frpc 和服务端 frps 如何配合，以及如何在 iOS 上使用 FerryPorts 访问家中 NAS。">
 <title>什么是 frp？ · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/zh/frp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="什么是 frp？ · FerryPorts">
-<meta property="og:description" content="了解 frp 的用途、frpc 与 frps 如何协作，以及 FerryPorts 在其中的角色，并访问 frp 官方 GitHub 项目。">
+<meta property="og:description" content="了解 frp 客户端 frpc 和服务端 frps 如何配合，以及如何在 iOS 上使用 FerryPorts 访问家中 NAS。">
 <meta property="og:url" content="https://ferryports.app/zh/frp">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/frp">
@@ -53,8 +53,9 @@
 <li>通过 FTP、SMB 等协议访问 NAS 上的文件。例如，出差时读取家中 NAS 的文档，或把照片备份到 NAS。</li>
 </ul>
 <p>frp 项目支持 TCP、UDP、HTTP、HTTPS 等协议。具体配置取决于服务类型和访问方式。</p>
-<h2>FerryPorts 在其中做什么？</h2>
-<p>FerryPorts 是 iOS 上的 frp 客户端，可以管理连接配置、连接自己的 frps 服务器，以及查看运行状态和日志。</p>
+<h2>如何在 iOS 上使用 frp？</h2>
+<p><a href="../zh/index.html">FerryPorts</a> 内置了 frp 客户端 frpc。以访问家中 NAS 为例，你可以在 iPhone 上添加 STCP Visitor，连接家中设备已注册的服务。</p>
+<p><a href="frp-nas.html">如何在 iPhone 上使用 FRP？用 FRP STCP 访问 NAS</a></p>
 <p>你需要自行准备有权访问的 frps 服务器及配置。后台运行受 iOS、网络状态和权限限制。设置方法和应用支持的功能，请参阅 FerryPorts 支持指南。</p>
 <h2>进一步了解 frp</h2>
 <p>在官方项目中查看源代码、文档和使用示例。</p>

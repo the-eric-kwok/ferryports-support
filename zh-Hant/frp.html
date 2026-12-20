@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="了解 frp 的用途、frpc 與 frps 如何協作，以及 FerryPorts 在其中的角色，並造訪 frp 官方 GitHub 專案。">
+<meta name="description" content="了解 frp 用戶端 frpc 與伺服器端 frps 如何搭配運作，以及如何在 iOS 上使用 FerryPorts 存取家中 NAS。">
 <title>什麼是 frp？ · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/zh-Hant/frp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="什麼是 frp？ · FerryPorts">
-<meta property="og:description" content="了解 frp 的用途、frpc 與 frps 如何協作，以及 FerryPorts 在其中的角色，並造訪 frp 官方 GitHub 專案。">
+<meta property="og:description" content="了解 frp 用戶端 frpc 與伺服器端 frps 如何搭配運作，以及如何在 iOS 上使用 FerryPorts 存取家中 NAS。">
 <meta property="og:url" content="https://ferryports.app/zh-Hant/frp">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/frp">
@@ -53,8 +53,9 @@
 <li>透過 FTP、SMB 等協定存取 NAS 上的檔案。例如，出差時讀取家中 NAS 的文件，或將照片備份到 NAS。</li>
 </ul>
 <p>frp 專案支援 TCP、UDP、HTTP、HTTPS 等協定。具體設定取決於服務類型和存取方式。</p>
-<h2>FerryPorts 在其中扮演什麼角色？</h2>
-<p>FerryPorts 是 iOS 上的 frp 用戶端，可以管理連線設定、連線至自己的 frps 伺服器，以及查看執行狀態與日誌。</p>
+<h2>如何在 iOS 上使用 frp？</h2>
+<p><a href="../zh-Hant/index.html">FerryPorts</a> 內建 frp 用戶端 frpc。以存取家中 NAS 為例，你可以在 iPhone 上新增 STCP Visitor，連線至家中裝置已註冊的服務。</p>
+<p><a href="frp-nas.html">如何在 iPhone 上使用 FRP？用 FRP STCP 存取 NAS</a></p>
 <p>你需要自行準備有權存取的 frps 伺服器及設定。背景執行受 iOS、網路狀態和權限限制。設定方式和應用程式支援的功能，請參閱 FerryPorts 支援指南。</p>
 <h2>進一步了解 frp</h2>
 <p>在官方專案中查看原始碼、文件和使用範例。</p>
