@@ -116,15 +116,23 @@
 
 <h2 id="keys">证书与密钥</h2>
 <details>
-<summary>如何导入和使用 frp 的 TLS 证书与私钥？</summary>
-<p>在「更多 → 证书与密钥 → 导入文件」中选择 PEM 证书、未加密的私钥或 CA 文件，可多选。也可以从「文件」App 分享到 FerryPorts。如果系统无法打开 <code>.key</code> 文件，可改用应用内导入，或把扩展名改为 <code>.pem</code>。</p>
-<p>每个文件最大 1 MiB，暂不支持 PKCS#12 和加密私钥。如需移除私钥口令，可在可信电脑上运行 <code>openssl pkey -in encrypted.key -out private.pem</code>，再导入生成的文件。</p>
-<p>点按已导入的文件，在「应用到…」中选择配置。证书、私钥和 CA 文件会分别覆盖 <code>certFile</code>、<code>keyFile</code> 和 <code>trustedCaFile</code>。同时包含证书和私钥的文件会更新前两项。</p>
+<summary>如何导入和使用 TLS 证书与私钥？</summary>
+<p>在「更多 → 证书与密钥 → 导入文件」中选择 PEM 证书、私钥或 CA 文件，可多选。如果「文件」的分享列表中有 FerryPorts，也可以直接选择它。若系统提示安装描述文件、打开 Keynote 或找不到 FerryPorts，请从应用内导入，无需改名。</p>
+<p>每个文件最大 1 MiB。导入 .p12、.pfx 或带密码的 PEM 文件时，请输入文件密码。没有密码就直接点「解锁」。如果有多张证书，请核对名称和有效期，选择要用的那一张。</p>
+<p>点按已导入的文件，在「应用到…」中选择配置。证书、私钥和 CA 文件会分别覆盖 <code>certFile</code>、<code>keyFile</code> 和 <code>trustedCaFile</code>。</p>
+<p>证书和私钥在同一个文件里时，<code>certFile</code> 和 <code>keyFile</code> 使用同一路径。验证服务器用的 CA 证书需要单独导入。</p>
 </details>
 <details>
 <summary>如何更换或删除证书？私钥保存在哪里？</summary>
 <p>左滑文件可重命名或删除。重命名会保留扩展名并同步更新引用，删除前会提示哪些配置正在使用它。用同名文件替换后，请重启相关配置。</p>
-<p>导入的私钥保存在本机的系统钥匙串里，不包含在 iCloud 或 Finder 备份中。应用不支持导出这些私钥，请保管好原文件。</p>
+<p>私钥保存在本机的系统钥匙串里，不包含在 iCloud 或 Finder 备份中。换机前，左滑文件，点「导出」。在新设备上导入备份即可。纯证书可直接保存。</p>
+<p>导出私钥时需要验证身份。请记好为备份设置的密码，忘记后无法找回。如果关闭密码保护，拿到文件的人都能使用你的私钥。</p>
+</details>
+<details>
+<summary>如何备份或导入 SSH 私钥？</summary>
+<p>打开 SSH 配置的编辑页，选择公钥认证，再从文件导入或粘贴私钥。支持带密码的 OpenSSH、PKCS#8 和传统 RSA、EC PEM 私钥。文件不能超过 64 KiB。</p>
+<p>保存配置后，点「导出私钥」。换机时，在新设备上导入这份文件，核对公钥指纹后保存。</p>
+<p>导出私钥时需要验证身份。请记好为备份设置的密码，忘记后无法找回。如果关闭密码保护，拿到文件的人都能使用你的私钥。</p>
 </details>
 <details>
 <summary>分享 SSH 配置后，怎样撤销访问权限？</summary>

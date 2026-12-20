@@ -115,15 +115,23 @@
 
 <h2 id="keys">Certificates and keys</h2>
 <details>
-<summary>How do I import and use TLS certificates and private keys for frp?</summary>
-<p>Open More → Certificates and Keys → Import Files to select PEM certificates, unencrypted private keys, and CA files. You can also share or open files from Files in FerryPorts. If iOS does not offer FerryPorts for a <code>.key</code> file, rename it to <code>.pem</code> or use the in-app importer.</p>
-<p>Each file is limited to 1 MiB. PKCS#12 and encrypted private keys are not supported. On a trusted computer, use <code>openssl pkey -in encrypted.key -out private.pem</code> to remove the password before importing.</p>
-<p>Tap a certificate or key and select a profile in Apply to… to replace its corresponding TLS setting. Certificates, private keys and CA files configure <code>certFile</code>, <code>keyFile</code> and <code>trustedCaFile</code> respectively. Combined files configure both certificate and key.</p>
+<summary>How do I import and use TLS certificates and private keys?</summary>
+<p>Go to More → Certificates and Keys → Import Files to select one or more PEM certificates, private keys or CA files. You can also choose FerryPorts if it appears in the Files share sheet. If iOS prompts you to install a profile, opens Keynote or doesn’t list FerryPorts, import from within the app. You don’t need to rename the file.</p>
+<p>Each file can be up to 1 MiB. For .p12, .pfx or password-protected PEM files, enter the file password. If there is no password, tap Unlock with the field empty. If several certificates appear, check their names and dates before choosing one.</p>
+<p>Tap a certificate or key and select a profile in Apply to… to replace its corresponding TLS setting. Certificates, private keys and CA files configure <code>certFile</code>, <code>keyFile</code> and <code>trustedCaFile</code> respectively.</p>
+<p>When one file contains both the certificate and key, use the same path for <code>certFile</code> and <code>keyFile</code>. Import the CA certificate for verifying the server separately.</p>
 </details>
 <details>
 <summary>How do I manage certificates and where are private keys stored?</summary>
 <p>Swipe left to rename or delete. Renaming preserves the extension and updates profile references. Restart affected profiles after replacing a file.</p>
-<p>Imported private keys are stored in the Keychain on this device. They aren’t included in iCloud or Finder backups. Keep the original files because the app can’t export these keys.</p>
+<p>Private keys are stored in the Keychain on this device and excluded from iCloud and Finder backups. Before switching devices, swipe left on a file and tap Export. Import the backup on your new device. A certificate without a private key can be saved directly.</p>
+<p>Verify your identity to export a private key. Keep your backup password safe. It cannot be recovered. If you turn off password protection, anyone with the file can use your key.</p>
+</details>
+<details>
+<summary>How do I back up or import an SSH private key?</summary>
+<p>Edit the SSH profile, choose public key authentication and import a file or paste your key. You can use password-protected OpenSSH, PKCS#8 or traditional RSA or EC PEM keys. The limit is 64 KiB.</p>
+<p>Save the profile, then tap Export Private Key. On your new device, import the file and check the public key fingerprint before saving.</p>
+<p>Verify your identity to export a private key. Keep your backup password safe. It cannot be recovered. If you turn off password protection, anyone with the file can use your key.</p>
 </details>
 <details>
 <summary>How do I revoke access after sharing an SSH configuration?</summary>
