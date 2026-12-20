@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A device at home opens an SSH reverse tunnel to a public VPS. FerryPorts on your iPhone connects to the same VPS. You can leave inbound port forwarding on your home router disabled. This example uses vps.example.net:22 for the VPS and 192.168.1.50:8080 for the NAS web interface over HTTP. Replace them with your actual addresses.">
-<title>Reach your home NAS with SSH reverse forwarding · FerryPorts</title>
+<meta name="description" content="No public IP at home? Use OpenSSH to forward your NAS web service to a VPS, then connect with FerryPorts on your iPhone and test in Safari.">
+<title>Access your NAS from iPhone with SSH reverse port forwarding · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/en/ssh-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="Reach your home NAS with SSH reverse forwarding · FerryPorts">
-<meta property="og:description" content="A device at home opens an SSH reverse tunnel to a public VPS. FerryPorts on your iPhone connects to the same VPS. You can leave inbound port forwarding on your home router disabled. This example uses vps.example.net:22 for the VPS and 192.168.1.50:8080 for the NAS web interface over HTTP. Replace them with your actual addresses.">
+<meta property="og:title" content="Access your NAS from iPhone with SSH reverse port forwarding · FerryPorts">
+<meta property="og:description" content="No public IP at home? Use OpenSSH to forward your NAS web service to a VPS, then connect with FerryPorts on your iPhone and test in Safari.">
 <meta property="og:url" content="https://ferryports.app/en/ssh-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/ssh-nas">
@@ -19,25 +19,25 @@
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/ssh-nas">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/ssh-nas">
 <link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<nav aria-label="Main navigation"><a class="brand" href="../en/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../en/privacy.html">Privacy Policy</a><a href="../en/support.html?protocol=ssh">Support</a>
+<nav aria-label="Main navigation"><a class="brand" href="../en/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../en/privacy">Privacy Policy</a><a href="../en/support?protocol=ssh">Support</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="Choose language · English" aria-expanded="false" aria-controls="language-options" hidden><span lang="en">English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="Choose language">
 <li><span lang="en" aria-current="true">English<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../zh/ssh-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-<li><a href="../zh-Hant/ssh-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
-<li><a href="../ja/ssh-nas.html" lang="ja" hreflang="ja">日本語</a></li>
-<li><a href="../ko/ssh-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../zh/ssh-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-nas" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-nas" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-nas" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support.html?protocol=ssh#nas-tutorials">Back to support</a></p>
-<h1>Reach your home NAS with SSH reverse forwarding</h1>
+<p><a href="support?protocol=ssh#nas-tutorials">Back to support</a></p>
+<h1>Access your NAS from iPhone with SSH reverse port forwarding</h1>
 <p>A device at home opens an SSH reverse tunnel to a public VPS. FerryPorts on your iPhone connects to the same VPS. You can leave inbound port forwarding on your home router disabled. This example uses <code>vps.example.net:22</code> for the VPS and <code>192.168.1.50:8080</code> for the NAS web interface over HTTP. Replace them with your actual addresses.</p>
 <details>
 <summary>Already have a directly reachable SSH server?</summary>
@@ -90,8 +90,8 @@ sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>If the VPS stops responding, the home SSH process exits after about 30 seconds. systemd waits 5 seconds before restarting it. On the VPS, <code>ClientAliveInterval</code> and <code>ClientAliveCountMax</code> clear stale sessions.</p>
 <p>When connectivity returns, check the logs, repeat the <code>curl</code> test from step 2 on the VPS and refresh Safari. For <code>remote port forwarding failed</code>, check whether an older tunnel still holds <code>18081</code> and whether <code>PermitListen</code> matches the listen address and port in <code>-R</code>.</p>
-<div class="related"><a href="support.html?protocol=ssh#connection-troubleshooting">Troubleshooting</a> · <a href="frp-nas.html">Reach your home NAS with frp STCP</a></div>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">Troubleshooting</a> · <a href="frp-nas">Reach your home NAS with frp STCP</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../en/support.html?protocol=ssh#contact">Contact & feedback</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../en/support?protocol=ssh#contact">Contact & feedback</a></footer>
 </body>
 </html>

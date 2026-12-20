@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts support, connection troubleshooting, and privacy contact information.">
-<title>Support · FerryPorts</title>
+<meta name="description" content="Set up an frp visitor or SSH port forwarding on iPhone. Fix frps sign-in errors, pages that won’t load after connecting, and disconnects when switching networks.">
+<title>frp and SSH setup and troubleshooting · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/en/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="Support · FerryPorts">
-<meta property="og:description" content="FerryPorts support, connection troubleshooting, and privacy contact information.">
+<meta property="og:title" content="frp and SSH setup and troubleshooting · FerryPorts">
+<meta property="og:description" content="Set up an frp visitor or SSH port forwarding on iPhone. Fix frps sign-in errors, pages that won’t load after connecting, and disconnects when switching networks.">
 <meta property="og:url" content="https://ferryports.app/en/support">
 <link rel="stylesheet" href="../style.css?v=protocol1">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/support">
@@ -19,20 +19,20 @@
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/support">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/support">
 <link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 <script src="../support.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<nav class="support-nav" aria-label="Main navigation"><a class="brand" href="../en/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../en/privacy.html">Privacy Policy</a><a href="../en/support.html" aria-current="page">Support</a>
+<nav class="support-nav" aria-label="Main navigation"><a class="brand" href="../en/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../en/privacy">Privacy Policy</a><a href="../en/support" aria-current="page">Support</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="Choose language · English" aria-expanded="false" aria-controls="language-options" hidden><span lang="en">English</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="Choose language">
 <li><span lang="en" aria-current="true">English<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../zh/support.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-<li><a href="../zh-Hant/support.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
-<li><a href="../ja/support.html" lang="ja" hreflang="ja">日本語</a></li>
-<li><a href="../ko/support.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../zh/support" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/support" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/support" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/support" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 <fieldset class="protocol-help">
@@ -46,7 +46,7 @@
 </fieldset>
 </nav>
 <main id="content" class="support" tabindex="-1">
-<h1>Support</h1>
+<h1>frp and SSH setup and troubleshooting</h1>
 <ul class="help-links">
 <li><a href="#start">Add a connection</a></li>
 <li data-protocol="ssh"><a href="#ssh-jump">Jump host</a></li>
@@ -59,20 +59,20 @@
 <h2 id="start">How do I connect to an existing server?</h2>
 <p>Tap Add Configuration in FerryPorts, enter a name and choose the protocol your server uses.</p>
 <p data-protocol="frp">Enter the frps address, port and authentication details. Add and enable at least one visitor.</p>
-<p data-protocol="frp"><a href="frp-nas.html#step-3">Set up frp on your iPhone</a></p>
+<p data-protocol="frp"><a href="frp-nas#step-3">Set up frp on your iPhone</a></p>
 <p data-protocol="ssh">Enter your login details, verify the host key fingerprint and add an enabled local port forward.</p>
 <p>Save and enable the configuration. Open its details to check the status and logs.</p>
 <section data-protocol="ssh">
 <h2 id="ssh-jump">How do I log in to a private host through a jump host?</h2>
 <p>Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your iPhone. Only the jump host needs to reach the private service.</p>
-<p><a href="ssh-jump.html">See the jump host setup</a></p>
+<p><a href="ssh-jump">See the jump host setup</a></p>
 
 </section>
 <h2 id="nas-tutorials">How can I reach my NAS without a public IP at home?</h2>
 <p>You need a VPS with a public IP and an always-on device that can reach your NAS. Both the home device and your iPhone connect out to the VPS, so you can leave inbound ports closed on your home router.</p>
 <ul class="guide-links">
-<li data-protocol="frp"><a href="frp-nas.html">STCP guide</a>Install frps on the VPS and frpc on a device at home.</li>
-<li data-protocol="ssh"><a href="ssh-nas.html">Reverse forwarding guide</a>If both devices already have SSH, you can use it without installing extra forwarding software. The guide shows how to restart the tunnel automatically with systemd.</li>
+<li data-protocol="frp"><a href="frp-nas">STCP guide</a>Install frps on the VPS and frpc on a device at home.</li>
+<li data-protocol="ssh"><a href="ssh-nas">Reverse forwarding guide</a>If both devices already have SSH, you can use it without installing extra forwarding software. The guide shows how to restart the tunnel automatically with systemd.</li>
 </ul>
 <details class="faq-recovery">
 <summary>How long does recovery take after an outage or a switch between Wi‑Fi and cellular?</summary>
@@ -140,7 +140,7 @@
 </details>
 
 <h2 id="contact">Feedback and privacy questions</h2>
-<p>Send feedback through <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> or email <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a>. GitHub Issues are public; email goes directly to the author and is not displayed publicly. Include your app and iOS versions, reproduction steps, and sanitized errors. Never post credentials, full configurations, private keys, personal locations, or sensitive logs. For privacy questions, please contact the author by email. See our <a href="../en/privacy.html">Privacy Policy</a> for storage and deletion information.</p>
+<p>Send feedback through <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> or email <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a>. GitHub Issues are public; email goes directly to the author and is not displayed publicly. Include your app and iOS versions, reproduction steps, and sanitized errors. Never post credentials, full configurations, private keys, personal locations, or sensitive logs. For privacy questions, please contact the author by email. See our <a href="../en/privacy">Privacy Policy</a> for storage and deletion information.</p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">Contact & feedback</a></footer>
 </body>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts は iOS 向けの frp クライアントです。自分の frps サーバーへの接続、接続設定の管理、状態やログの確認ができます。App Store でダウンロードし、設定方法や接続トラブルの対処法をご覧ください。">
+<meta name="description" content="FerryPorts は frpc を内蔵した iOS 向け frp クライアントです。iPhone から自分の frps サーバーを経由して STCP で自宅の NAS に接続したり、SSH 踏み台を使って内部ホストに接続したりできます。">
 <title>FerryPorts · iOS 向け frp クライアント</title>
 <link rel="canonical" href="https://ferryports.app/ja/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="FerryPorts · iOS 向け frp クライアント">
-<meta property="og:description" content="FerryPorts は iOS 向けの frp クライアントです。自分の frps サーバーへの接続、接続設定の管理、状態やログの確認ができます。App Store でダウンロードし、設定方法や接続トラブルの対処法をご覧ください。">
+<meta property="og:description" content="FerryPorts は frpc を内蔵した iOS 向け frp クライアントです。iPhone から自分の frps サーバーを経由して STCP で自宅の NAS に接続したり、SSH 踏み台を使って内部ホストに接続したりできます。">
 <meta property="og:url" content="https://ferryports.app/ja/">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/">
@@ -19,19 +19,19 @@
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/">
 <link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">本文へスキップ</a>
-<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/index.html" aria-current="page"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy.html">プライバシーポリシー</a><a href="../ja/support.html">サポート</a>
+<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/" aria-current="page"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy">プライバシーポリシー</a><a href="../ja/support">サポート</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="言語を選択 · 日本語" aria-expanded="false" aria-controls="language-options" hidden><span lang="ja">日本語</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="言語を選択">
-<li><a href="../en/index.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-<li><a href="../zh-Hant/index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../en/" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
 <li><span lang="ja" aria-current="true">日本語<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../ko/" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 </nav>
@@ -39,9 +39,14 @@
 <h1>FerryPorts · iOS 向け frp クライアント</h1>
 <p class="lead">FerryPorts は frpc を内蔵した iOS 向けの frp クライアントです。iPhone から自分の frps サーバーに接続し、接続設定の管理や状態とログの確認ができます。必要に応じて、接続記録におおよその位置情報を付けることもできます。</p>
 <p>自宅から会社のコンピュータで動作する kimi code や deepseek harness などの Web サービスにアクセスしたり、コンピュータのターミナルやデスクトップをリモートで使ったり、外出先から NAS のファイルを開いてバックアップしたりできます。利用権限のある frps サーバーとその設定が必要です。</p>
-<p><a href="frp-nas.html">iPhone で FRP を使うには？ FRP STCP で NAS に接続する</a></p>
-<p class="page-actions"><a href="https://apps.apple.com/us/app/ferryports/id6812227486"><picture><source srcset="app-store-badge-white.svg" media="(prefers-color-scheme: dark)"><img class="app-store-badge" src="app-store-badge-black.svg" width="109" height="40" alt="App Store で FerryPorts をダウンロード"></picture></a><a class="button" href="../ja/support.html">サポートを利用する</a><a href="../ja/privacy.html">データの取り扱いについて</a><a href="../ja/frp.html">frp とは？</a></p>
+<p class="page-actions"><a href="https://apps.apple.com/us/app/ferryports/id6812227486"><picture><source srcset="app-store-badge-white.svg" media="(prefers-color-scheme: dark)"><img class="app-store-badge" src="app-store-badge-black.svg" width="109" height="40" alt="App Store で FerryPorts をダウンロード"></picture></a><a class="button" href="../ja/support">サポートを利用する</a><a href="../ja/privacy">データの取り扱いについて</a><a href="../ja/frp">frp とは？</a></p>
+<h2>iPhone の接続ガイド</h2>
+<ul>
+<li><a href="frp-nas">iPhone で FRP を使うには？ FRP STCP で NAS に接続する</a></li>
+<li><a href="ssh-nas">iPhone から SSH リモートポート転送で自宅の NAS に接続する</a></li>
+<li><a href="ssh-jump">iPhone から SSH 踏み台経由で内部ホストにログインする</a></li>
+</ul>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support.html">お問い合わせとフィードバック</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support">お問い合わせとフィードバック</a></footer>
 </body>
 </html>

@@ -19,24 +19,24 @@
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/frp-nas">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/frp-nas">
 <link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">跳至主要內容</a>
-<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy.html">隱私政策</a><a href="../zh-Hant/support.html">支援</a>
+<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy">隱私政策</a><a href="../zh-Hant/support">支援</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="選擇語言 · 繁體中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hant">繁體中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="選擇語言">
-<li><a href="../en/frp-nas.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/frp-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../en/frp-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/frp-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
 <li><span lang="zh-Hant" aria-current="true">繁體中文<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../ja/frp-nas.html" lang="ja" hreflang="ja">日本語</a></li>
-<li><a href="../ko/frp-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../ja/frp-nas" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/frp-nas" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support.html#nas-tutorials">返回使用支援</a></p>
+<p><a href="support#nas-tutorials">返回使用支援</a></p>
 <h1>如何在 iPhone 上使用 FRP？用 FRP STCP 存取 NAS</h1>
 <p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a> 是內建 frpc 的 iOS 版 frp 用戶端。如果家中的 STCP 服務已註冊，可直接跳到<a href="#step-3">第 3 步，在 iPhone 上設定 FerryPorts</a>。</p>
 <p>家中的 frpc 和 iPhone 上的 FerryPorts 都主動連線到公網 VPS 上的 frps。STCP 以共用密鑰控制存取，NAS 網頁的連接埠無須對公網開放。範例使用 VPS 的 <code>vps.example.net:7000</code> 和 NAS 的 <code>192.168.1.50:8080</code>。</p>
@@ -126,8 +126,8 @@ bindPort = 18080</code></pre>
 <p>驗證成功後，可分別依照<a href="https://gofrp.org/en/docs/setup/systemd/">systemd 部署</a>設定 VPS 上的 frps 和家中的 frpc，讓它們開機自動啟動。</p>
 <p>範例已啟用 TLS 加密。若要驗證 frps 身分，請在 VPS 設定伺服器憑證，並在家中 frpc 和 FerryPorts 設定對應的 CA。 <a href="https://gofrp.org/en/docs/features/common/network/network-tls/">TLS 憑證設定</a></p>
 <p><a href="https://gofrp.org/en/docs/examples/stcp/">STCP 官方範例</a></p>
-<div class="related"><a href="support.html#connection-troubleshooting">連線疑難排解</a> · <a href="ssh-nas.html">使用 SSH 反向轉送存取家中 NAS</a></div>
+<div class="related"><a href="support#connection-troubleshooting">連線疑難排解</a> · <a href="ssh-nas">使用 SSH 反向轉送存取家中 NAS</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support.html#contact">聯絡與回饋</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support#contact">聯絡與回饋</a></footer>
 </body>
 </html>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts のサポート、接続のトラブルシューティング、プライバシーに関するお問い合わせ。">
-<title>サポート · FerryPorts</title>
+<meta name="description" content="iPhone で frp の Visitor や SSH ポート転送を設定する方法と、frps にログインできない、接続してもページが開かない、回線の切り替えで切断される場合の対処法を紹介します。">
+<title>frp と SSH の設定とトラブルシューティング · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/ja/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="サポート · FerryPorts">
-<meta property="og:description" content="FerryPorts のサポート、接続のトラブルシューティング、プライバシーに関するお問い合わせ。">
+<meta property="og:title" content="frp と SSH の設定とトラブルシューティング · FerryPorts">
+<meta property="og:description" content="iPhone で frp の Visitor や SSH ポート転送を設定する方法と、frps にログインできない、接続してもページが開かない、回線の切り替えで切断される場合の対処法を紹介します。">
 <meta property="og:url" content="https://ferryports.app/ja/support">
 <link rel="stylesheet" href="../style.css?v=protocol1">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/support">
@@ -19,20 +19,20 @@
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/support">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/support">
 <link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 <script src="../support.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">本文へスキップ</a>
-<nav class="support-nav" aria-label="メインナビゲーション"><a class="brand" href="../ja/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy.html">プライバシーポリシー</a><a href="../ja/support.html" aria-current="page">サポート</a>
+<nav class="support-nav" aria-label="メインナビゲーション"><a class="brand" href="../ja/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy">プライバシーポリシー</a><a href="../ja/support" aria-current="page">サポート</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="言語を選択 · 日本語" aria-expanded="false" aria-controls="language-options" hidden><span lang="ja">日本語</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="言語を選択">
-<li><a href="../en/support.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/support.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-<li><a href="../zh-Hant/support.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../en/support" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/support" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/support" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
 <li><span lang="ja" aria-current="true">日本語<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../ko/support.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../ko/support" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 <fieldset class="protocol-help">
@@ -46,7 +46,7 @@
 </fieldset>
 </nav>
 <main id="content" class="support" tabindex="-1">
-<h1>サポート</h1>
+<h1>frp と SSH の設定とトラブルシューティング</h1>
 <ul class="help-links">
 <li><a href="#start">接続を追加</a></li>
 <li data-protocol="ssh"><a href="#ssh-jump">踏み台</a></li>
@@ -59,20 +59,20 @@
 <h2 id="start">既存のサーバーに接続するには？</h2>
 <p>FerryPorts で「設定を追加」をタップし、名前を入力してサーバーに合うプロトコルを選びます。</p>
 <p data-protocol="frp">frps のアドレス、ポート、認証情報を入力し、Visitor を 1 つ以上追加して有効にします。</p>
-<p data-protocol="frp"><a href="frp-nas.html#step-3">iPhone で frp を設定する</a></p>
+<p data-protocol="frp"><a href="frp-nas#step-3">iPhone で frp を設定する</a></p>
 <p data-protocol="ssh">ログイン情報を入力し、ホスト鍵の指紋を照合してローカルポート転送を追加し、有効にします。</p>
 <p>保存して有効にすると詳細画面で状態やログを確認できます。</p>
 <section data-protocol="ssh">
 <h2 id="ssh-jump">踏み台経由で内部ホストにログインするには？</h2>
 <p>FerryPorts で踏み台に接続し、iPhone の SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、iPhone を内部ネットワークに直接つなぐ必要はありません。</p>
-<p><a href="ssh-jump.html">踏み台の設定例を見る</a></p>
+<p><a href="ssh-jump">踏み台の設定例を見る</a></p>
 
 </section>
 <h2 id="nas-tutorials">自宅にグローバル IP がなくても iPhone から NAS に接続できますか？</h2>
 <p>グローバル IP のある VPS と、NAS にアクセスできる自宅の常時稼働端末を用意します。自宅の端末と iPhone の両方から VPS に接続するので、自宅のルーターでポートを開放する必要はありません。</p>
 <ul class="guide-links">
-<li data-protocol="frp"><a href="frp-nas.html">STCP の設定手順</a>VPS に frps を、自宅の端末に frpc をインストールします。</li>
-<li data-protocol="ssh"><a href="ssh-nas.html">リモートポート転送の設定手順</a>自宅の端末と VPS に SSH があれば、転送用のソフトを追加せずに使えます。切断後に systemd でトンネルを自動的に再起動する方法も紹介します。</li>
+<li data-protocol="frp"><a href="frp-nas">STCP の設定手順</a>VPS に frps を、自宅の端末に frpc をインストールします。</li>
+<li data-protocol="ssh"><a href="ssh-nas">リモートポート転送の設定手順</a>自宅の端末と VPS に SSH があれば、転送用のソフトを追加せずに使えます。切断後に systemd でトンネルを自動的に再起動する方法も紹介します。</li>
 </ul>
 <details class="faq-recovery">
 <summary>回線の切断や Wi‑Fi とモバイル通信の切り替えから復旧するまでの時間は？</summary>
@@ -140,7 +140,7 @@
 </details>
 
 <h2 id="contact">フィードバックとプライバシーに関するお問い合わせ</h2>
-<p><a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> またはメール <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a> でフィードバックをお送りください。GitHub Issues は公開されます。メールは作者に直接届き、公開されません。アプリと iOS のバージョン、再現手順、機密情報を除いたエラー内容を記載してください。認証情報、設定全体、秘密鍵、個人の位置情報、機密情報を含むログは決して投稿しないでください。プライバシーに関するお問い合わせは作者へメールでお送りください。保存と削除については、<a href="../ja/privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+<p><a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> またはメール <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a> でフィードバックをお送りください。GitHub Issues は公開されます。メールは作者に直接届き、公開されません。アプリと iOS のバージョン、再現手順、機密情報を除いたエラー内容を記載してください。認証情報、設定全体、秘密鍵、個人の位置情報、機密情報を含むログは決して投稿しないでください。プライバシーに関するお問い合わせは作者へメールでお送りください。保存と削除については、<a href="../ja/privacy">プライバシーポリシー</a>をご確認ください。</p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">お問い合わせとフィードバック</a></footer>
 </body>

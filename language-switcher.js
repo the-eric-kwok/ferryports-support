@@ -7,6 +7,15 @@
 
   const official = location.hostname === 'ferryports.app';
   const url = new URL(location.href);
+  // Local previews don't have the production server's extensionless routes.
+  if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    for (const link of document.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      if (!/^(?:\.\.\/[a-zA-Z-]+\/[a-z-]*|[a-z-]+)(?:[?#]|$)/.test(href)) continue;
+      link.pathname += link.pathname.endsWith('/') ? 'index.html' : '.html';
+    }
+  }
+
   const fromApp = official && (url.searchParams.get('source') === 'app' || history.state?.fromApp);
   if (fromApp) {
     url.searchParams.delete('source', 'app');
