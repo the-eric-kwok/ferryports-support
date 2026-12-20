@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts 使用支援、連線故障排解與隱私權聯絡。">
-<title>支援 · FerryPorts</title>
+<meta name="description" content="在 iPhone 上設定 frp Visitor 或 SSH 連接埠轉送。排解 frps 登入失敗、已連線卻無法開啟網頁、切換網路後斷線等問題。">
+<title>frp 與 SSH 設定和連線疑難排解 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/zh-Hant/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="支援 · FerryPorts">
-<meta property="og:description" content="FerryPorts 使用支援、連線故障排解與隱私權聯絡。">
+<meta property="og:title" content="frp 與 SSH 設定和連線疑難排解 · FerryPorts">
+<meta property="og:description" content="在 iPhone 上設定 frp Visitor 或 SSH 連接埠轉送。排解 frps 登入失敗、已連線卻無法開啟網頁、切換網路後斷線等問題。">
 <meta property="og:url" content="https://ferryports.app/zh-Hant/support">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/support">
@@ -18,25 +18,25 @@
 <link rel="alternate" hreflang="ja" href="https://ferryports.app/ja/support">
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/support">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/support">
-<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<link rel="icon" type="image/png" sizes="128x128" href="../favicon.png">
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">跳至主要內容</a>
-<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy.html">隱私政策</a><a href="../zh-Hant/support.html" aria-current="page">支援</a>
+<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy">隱私政策</a><a href="../zh-Hant/support" aria-current="page">支援</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="選擇語言 · 繁體中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hant">繁體中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="選擇語言">
-<li><a href="../en/support.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/support.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../en/support" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/support" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
 <li><span lang="zh-Hant" aria-current="true">繁體中文<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../ja/support.html" lang="ja" hreflang="ja">日本語</a></li>
-<li><a href="../ko/support.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../ja/support" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/support" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 </nav>
 <main id="content" class="support" tabindex="-1">
-<h1>使用支援</h1>
+<h1>frp 與 SSH 設定和連線疑難排解</h1>
 <ul class="help-links">
 <li><a href="#start">新增連線</a></li>
 <li><a href="#ssh-jump">SSH 跳板機</a></li>
@@ -49,19 +49,19 @@
 <h2 id="start">已有伺服器，如何新增連線？</h2>
 <p>在 FerryPorts 點「新增設定」，填寫名稱，依伺服器類型選擇通訊協定。</p>
 <ul>
-<li><strong>frp</strong>　填寫 frps 位址、連接埠與驗證資訊，新增並啟用至少一個 Visitor。</li>
+<li><strong>frp</strong>　填寫 frps 位址、連接埠與驗證資訊，新增並啟用至少一個 Visitor。 <a href="frp-nas#step-3">在 iPhone 上設定 frp</a></li>
 <li><strong>SSH</strong>　填寫 SSH 登入資訊、核對主機金鑰指紋，新增並啟用本機連接埠轉送。</li>
 </ul>
 <p>儲存並啟用設定後，在設定詳細資料中查看狀態和記錄。</p>
 <h2 id="ssh-jump">如何透過 SSH 跳板機登入內網主機？</h2>
 <p>用 FerryPorts 連接跳板機，再用 iPhone 上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。</p>
-<p><a href="ssh-jump.html">查看跳板機設定範例</a></p>
+<p><a href="ssh-jump">查看跳板機設定範例</a></p>
 
 <h2 id="nas-tutorials">家中沒有公用 IP，如何從 iPhone 存取 NAS？</h2>
 <p>準備一台有公用 IP 的 VPS 和一台能存取 NAS 的家用常開裝置。家中裝置和 iPhone 都主動連到這台 VPS，家中路由器無須開放連接埠。選擇下列其中一種方式即可。</p>
 <ul class="guide-links">
-<li><a href="frp-nas.html">frp STCP 教學</a>經常存取 NAS，建議優先選 frp。家中的 frpc 會在斷線後自動重新連線，無須另外設定重連機制。</li>
-<li><a href="ssh-nas.html">SSH 反向轉送教學</a>偶爾使用、家中和 VPS 已有 SSH，又不想另裝軟體，可以選 SSH。斷線後可能要多等一會兒，需要設定 systemd 自動重新啟動 SSH 通道。</li>
+<li><a href="frp-nas">frp STCP 教學</a>經常存取 NAS，建議優先選 frp。家中的 frpc 會在斷線後自動重新連線，無須另外設定重連機制。</li>
+<li><a href="ssh-nas">SSH 反向轉送教學</a>偶爾使用、家中和 VPS 已有 SSH，又不想另裝軟體，可以選 SSH。斷線後可能要多等一會兒，需要設定 systemd 自動重新啟動 SSH 通道。</li>
 </ul>
 <details class="faq-recovery">
 <summary>斷網或切換 Wi‑Fi／行動網路後，多久能恢復？</summary>
@@ -133,7 +133,7 @@
 <h2 id="contact">回饋與隱私權問題</h2>
 <p>你可以透過 <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> 或傳送電子郵件至 <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a> 回饋問題。請附 App 版本、iOS 版本、重現步驟和已移除敏感資料的錯誤資訊。</p>
 <p>GitHub Issues 公開可見；電子郵件直接傳送給作者，不會公開顯示。不要傳送伺服器驗證資訊、完整 TOML、私鑰、個人位置或含敏感資訊的記錄。涉及隱私權的問題建議透過電子郵件聯絡作者。</p>
-<p>資料儲存與刪除方式見<a href="../zh-Hant/privacy.html">隱私政策</a>。</p>
+<p>資料儲存與刪除方式見<a href="../zh-Hant/privacy">隱私政策</a>。</p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">聯絡與回饋</a></footer>
 </body>

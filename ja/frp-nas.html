@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="自宅の frpc と iPhone の FerryPorts が、公開 VPS 上の frps にそれぞれ接続します。STCP は共有鍵でアクセスを制御します。NAS の Web ポートは公開せずに使えます。例では VPS が vps.example.net:7000、NAS が 192.168.1.50:8080 です。">
-<title>frp STCP で自宅の NAS に接続する · FerryPorts</title>
+<meta name="description" content="iOS 版 FerryPorts で frpc を設定し、STCP で自宅の NAS に接続する方法を紹介します。frps の導入から iPhone の入力例、TOML、Safari での確認まで順に説明します。">
+<title>iPhone で FRP を使うには？ FRP STCP で NAS に接続する · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/ja/frp-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="frp STCP で自宅の NAS に接続する · FerryPorts">
-<meta property="og:description" content="自宅の frpc と iPhone の FerryPorts が、公開 VPS 上の frps にそれぞれ接続します。STCP は共有鍵でアクセスを制御します。NAS の Web ポートは公開せずに使えます。例では VPS が vps.example.net:7000、NAS が 192.168.1.50:8080 です。">
+<meta property="og:title" content="iPhone で FRP を使うには？ FRP STCP で NAS に接続する · FerryPorts">
+<meta property="og:description" content="iOS 版 FerryPorts で frpc を設定し、STCP で自宅の NAS に接続する方法を紹介します。frps の導入から iPhone の入力例、TOML、Safari での確認まで順に説明します。">
 <meta property="og:url" content="https://ferryports.app/ja/frp-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/frp-nas">
@@ -18,26 +18,38 @@
 <link rel="alternate" hreflang="ja" href="https://ferryports.app/ja/frp-nas">
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/frp-nas">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/frp-nas">
-<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<link rel="icon" type="image/png" sizes="128x128" href="../favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.app/ja/"},
+    {"@type": "ListItem", "position": 2, "name": "サポート", "item": "https://ferryports.app/ja/support"},
+    {"@type": "ListItem", "position": 3, "name": "iPhone で FRP を使うには？ FRP STCP で NAS に接続する"}
+  ]
+}
+</script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">本文へスキップ</a>
-<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy.html">プライバシーポリシー</a><a href="../ja/support.html">サポート</a>
+<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy">プライバシーポリシー</a><a href="../ja/support">サポート</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="言語を選択 · 日本語" aria-expanded="false" aria-controls="language-options" hidden><span lang="ja">日本語</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="言語を選択">
-<li><a href="../en/frp-nas.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/frp-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-<li><a href="../zh-Hant/frp-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../en/frp-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/frp-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/frp-nas" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
 <li><span lang="ja" aria-current="true">日本語<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../ko/frp-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../ko/frp-nas" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support.html#nas-tutorials">サポートに戻る</a></p>
-<h1>frp STCP で自宅の NAS に接続する</h1>
+<p><a href="support#nas-tutorials">サポートに戻る</a></p>
+<h1>iPhone で FRP を使うには？ FRP STCP で NAS に接続する</h1>
+<p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a> は frpc を内蔵した iOS 向けの frp クライアントです。自宅の STCP プロキシを登録済みの場合は、<a href="#step-3">手順 3 の iPhone 設定から始めてください</a>。</p>
 <p>自宅の frpc と iPhone の FerryPorts が、公開 VPS 上の frps にそれぞれ接続します。STCP は共有鍵でアクセスを制御します。NAS の Web ポートは公開せずに使えます。例では VPS が <code>vps.example.net:7000</code>、NAS が <code>192.168.1.50:8080</code> です。</p>
 <p><a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a>から VPS 用の <code>frps</code> と自宅の端末用の <code>frpc</code> を入手します。コマンドは各プログラムのディレクトリで実行します。ドメインと NAS のアドレスは実際の値に置き換えます。</p>
 
@@ -92,6 +104,7 @@ localPort = 8080</code></pre>
 <tr><th scope="row">bindAddr</th><td><code>127.0.0.1</code></td></tr>
 <tr><th scope="row">bindPort</th><td><code>18080</code></td></tr>
 </table>
+<p><code>serverName</code> には Visitor 自身の名前ではなく、自宅のプロキシの <code>name</code> を指定します。<code>secretKey</code> は自宅のプロキシの共有鍵と同じ値にします。<code>auth.token</code> は frps へのログインに使う別の値です。</p>
 <details>
 <summary>「詳細設定 → TOML 設定を編集」を使う場合</summary>
 <p>ドメイン、トークン、鍵は手順 1 と 2 で使った値に置き換えます。入力方法はどちらか一方で十分です。</p>
@@ -117,14 +130,15 @@ bindPort = 18080</code></pre>
 <li>iPhone が frps にログインできない場合は、VPS のアドレス、<code>7000/TCP</code>、Token、frps のログを確認します。</li>
 <li>接続済みなのに Safari で開けない場合は、自宅で frpc が動いているか、<code>nas-web</code> が登録されているか、<code>serverName</code> と <code>secretKey</code> が一致するかを確認します。</li>
 <li>両方の手順で <code>18080</code> を使います。同時に使う場合は一方を別の空きポートにし、Safari でもそのポートを指定します。</li>
+<li>バックグラウンドで切断された場合は、iOS がアプリを一時停止した可能性があります。FerryPorts に戻り、必要に応じて再接続します。</li>
 </ul>
 
 <h2 id="step-5">5. 自動起動と証明書の検証を設定する</h2>
 <p>確認後は<a href="https://gofrp.org/en/docs/setup/systemd/">systemd での運用</a>の手順で VPS の frps と自宅の frpc が自動起動するように設定できます。</p>
 <p>この例では TLS 暗号化を有効にしています。frps の身元を検証するには、VPS にサーバー証明書を設定し、自宅の frpc と FerryPorts に対応する CA を設定します。 <a href="https://gofrp.org/en/docs/features/common/network/network-tls/">TLS 証明書の設定</a></p>
 <p><a href="https://gofrp.org/en/docs/examples/stcp/">STCP の公式例</a></p>
-<div class="related"><a href="support.html#connection-troubleshooting">接続の問題</a> · <a href="ssh-nas.html">SSH のリモートポート転送で自宅の NAS に接続する</a></div>
+<div class="related"><a href="support#connection-troubleshooting">接続の問題</a> · <a href="ssh-nas">SSH のリモートポート転送で自宅の NAS に接続する</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support.html#contact">お問い合わせとフィードバック</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support#contact">お問い合わせとフィードバック</a></footer>
 </body>
 </html>

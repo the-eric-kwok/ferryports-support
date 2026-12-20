@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="집의 기기가 공인 VPS에 SSH 역방향 포워딩을 설정하고, iPhone의 FerryPorts가 같은 VPS에 접속합니다. 집 공유기에 인바운드 포트 포워딩을 설정할 필요가 없습니다. 예시에서는 VPS가 vps.example.net:22, NAS의 HTTP 웹 주소가 192.168.1.50:8080입니다. 실제 주소로 바꾸세요.">
-<title>SSH 역방향 포워딩으로 집의 NAS에 접속하기 · FerryPorts</title>
+<meta name="description" content="집에 공인 IP가 없어도 OpenSSH로 NAS 웹 서비스를 VPS에 전달한 다음 iPhone의 FerryPorts를 통해 Safari에서 관리 화면을 열 수 있습니다.">
+<title>iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/ko/ssh-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="SSH 역방향 포워딩으로 집의 NAS에 접속하기 · FerryPorts">
-<meta property="og:description" content="집의 기기가 공인 VPS에 SSH 역방향 포워딩을 설정하고, iPhone의 FerryPorts가 같은 VPS에 접속합니다. 집 공유기에 인바운드 포트 포워딩을 설정할 필요가 없습니다. 예시에서는 VPS가 vps.example.net:22, NAS의 HTTP 웹 주소가 192.168.1.50:8080입니다. 실제 주소로 바꾸세요.">
+<meta property="og:title" content="iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기 · FerryPorts">
+<meta property="og:description" content="집에 공인 IP가 없어도 OpenSSH로 NAS 웹 서비스를 VPS에 전달한 다음 iPhone의 FerryPorts를 통해 Safari에서 관리 화면을 열 수 있습니다.">
 <meta property="og:url" content="https://ferryports.app/ko/ssh-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/ssh-nas">
@@ -18,26 +18,37 @@
 <link rel="alternate" hreflang="ja" href="https://ferryports.app/ja/ssh-nas">
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/ssh-nas">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/ssh-nas">
-<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<link rel="icon" type="image/png" sizes="128x128" href="../favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.app/ko/"},
+    {"@type": "ListItem", "position": 2, "name": "지원", "item": "https://ferryports.app/ko/support"},
+    {"@type": "ListItem", "position": 3, "name": "iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기"}
+  ]
+}
+</script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
-<nav aria-label="주 탐색"><a class="brand" href="../ko/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy.html">개인정보 처리방침</a><a href="../ko/support.html">지원</a>
+<nav aria-label="주 탐색"><a class="brand" href="../ko/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy">개인정보 처리방침</a><a href="../ko/support">지원</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="언어 선택 · 한국어" aria-expanded="false" aria-controls="language-options" hidden><span lang="ko">한국어</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="언어 선택">
-<li><a href="../en/ssh-nas.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/ssh-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-<li><a href="../zh-Hant/ssh-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
-<li><a href="../ja/ssh-nas.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../en/ssh-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-nas" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-nas" lang="ja" hreflang="ja">日本語</a></li>
 <li><span lang="ko" aria-current="true">한국어<span aria-hidden="true"> ✓</span></span></li>
 </ul>
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support.html#nas-tutorials">지원 페이지로 돌아가기</a></p>
-<h1>SSH 역방향 포워딩으로 집의 NAS에 접속하기</h1>
+<p><a href="support#nas-tutorials">지원 페이지로 돌아가기</a></p>
+<h1>iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기</h1>
 <p>집의 기기가 공인 VPS에 SSH 역방향 포워딩을 설정하고, iPhone의 FerryPorts가 같은 VPS에 접속합니다. 집 공유기에 인바운드 포트 포워딩을 설정할 필요가 없습니다. 예시에서는 VPS가 <code>vps.example.net:22</code>, NAS의 HTTP 웹 주소가 <code>192.168.1.50:8080</code>입니다. 실제 주소로 바꾸세요.</p>
 <details>
 <summary>직접 연결할 수 있는 SSH 서버가 있나요?</summary>
@@ -90,8 +101,8 @@ sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS가 약 30초 동안 응답하지 않으면 집의 SSH가 종료되고 5초 후 systemd가 다시 시작합니다. VPS의 <code>ClientAliveInterval</code>과 <code>ClientAliveCountMax</code>는 이전 세션을 정리합니다.</p>
 <p>네트워크가 복구되면 로그를 확인하고 VPS에서 2단계의 <code>curl</code>을 다시 실행한 뒤 Safari를 새로 고치세요. <code>remote port forwarding failed</code>가 표시되면 이전 터널이 <code>18081</code>을 사용 중인지, <code>PermitListen</code>과 <code>-R</code>의 수신 주소와 포트가 일치하는지 확인하세요.</p>
-<div class="related"><a href="support.html#connection-troubleshooting">연결 문제 해결</a> · <a href="frp-nas.html">frp STCP로 집의 NAS에 접속하기</a></div>
+<div class="related"><a href="support#connection-troubleshooting">연결 문제 해결</a> · <a href="frp-nas">frp STCP로 집의 NAS에 접속하기</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support.html#contact">문의 및 피드백</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support#contact">문의 및 피드백</a></footer>
 </body>
 </html>

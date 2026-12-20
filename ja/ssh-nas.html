@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="自宅の端末から公開 VPS に SSH のリモートポート転送を確立し、iPhone の FerryPorts を同じ VPS に接続します。自宅のルーターで着信用のポート転送を設定する必要はありません。ここでは VPS を vps.example.net:22、NAS の HTTP 管理画面を 192.168.1.50:8080 とします。実際の値に置き換えてください。">
-<title>SSH のリモートポート転送で自宅の NAS に接続する · FerryPorts</title>
+<meta name="description" content="自宅にグローバル IP アドレスがなくても、OpenSSH で NAS の Web サービスを VPS に転送し、iPhone の FerryPorts 経由で Safari から管理画面を開けます。">
+<title>iPhone から SSH リモートポート転送で自宅の NAS に接続する · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/ja/ssh-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="SSH のリモートポート転送で自宅の NAS に接続する · FerryPorts">
-<meta property="og:description" content="自宅の端末から公開 VPS に SSH のリモートポート転送を確立し、iPhone の FerryPorts を同じ VPS に接続します。自宅のルーターで着信用のポート転送を設定する必要はありません。ここでは VPS を vps.example.net:22、NAS の HTTP 管理画面を 192.168.1.50:8080 とします。実際の値に置き換えてください。">
+<meta property="og:title" content="iPhone から SSH リモートポート転送で自宅の NAS に接続する · FerryPorts">
+<meta property="og:description" content="自宅にグローバル IP アドレスがなくても、OpenSSH で NAS の Web サービスを VPS に転送し、iPhone の FerryPorts 経由で Safari から管理画面を開けます。">
 <meta property="og:url" content="https://ferryports.app/ja/ssh-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/ssh-nas">
@@ -18,26 +18,37 @@
 <link rel="alternate" hreflang="ja" href="https://ferryports.app/ja/ssh-nas">
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/ssh-nas">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/ssh-nas">
-<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<link rel="icon" type="image/png" sizes="128x128" href="../favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.app/ja/"},
+    {"@type": "ListItem", "position": 2, "name": "サポート", "item": "https://ferryports.app/ja/support"},
+    {"@type": "ListItem", "position": 3, "name": "iPhone から SSH リモートポート転送で自宅の NAS に接続する"}
+  ]
+}
+</script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">本文へスキップ</a>
-<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy.html">プライバシーポリシー</a><a href="../ja/support.html">サポート</a>
+<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy">プライバシーポリシー</a><a href="../ja/support">サポート</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="言語を選択 · 日本語" aria-expanded="false" aria-controls="language-options" hidden><span lang="ja">日本語</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="言語を選択">
-<li><a href="../en/ssh-nas.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/ssh-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-<li><a href="../zh-Hant/ssh-nas.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../en/ssh-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-nas" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
 <li><span lang="ja" aria-current="true">日本語<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../ko/ssh-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../ko/ssh-nas" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support.html#nas-tutorials">サポートに戻る</a></p>
-<h1>SSH のリモートポート転送で自宅の NAS に接続する</h1>
+<p><a href="support#nas-tutorials">サポートに戻る</a></p>
+<h1>iPhone から SSH リモートポート転送で自宅の NAS に接続する</h1>
 <p>自宅の端末から公開 VPS に SSH のリモートポート転送を確立し、iPhone の FerryPorts を同じ VPS に接続します。自宅のルーターで着信用のポート転送を設定する必要はありません。ここでは VPS を <code>vps.example.net:22</code>、NAS の HTTP 管理画面を <code>192.168.1.50:8080</code> とします。実際の値に置き換えてください。</p>
 <details>
 <summary>直接接続できる SSH サーバーがある場合</summary>
@@ -90,8 +101,8 @@ sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS が応答しない状態が約 30 秒続くと自宅の SSH が終了し、5 秒後に systemd が再起動します。VPS では <code>ClientAliveInterval</code> と <code>ClientAliveCountMax</code> で古い接続を整理します。</p>
 <p>回線が復旧したらログを確認して VPS で手順 2 の <code>curl</code> を再実行し、Safari を再読み込みします。<code>remote port forwarding failed</code> が出たら古い接続が <code>18081</code> を使っていないか、<code>PermitListen</code> が <code>-R</code> の待ち受け先と一致するか確認します。</p>
-<div class="related"><a href="support.html#connection-troubleshooting">接続の問題</a> · <a href="frp-nas.html">frp STCP で自宅の NAS に接続する</a></div>
+<div class="related"><a href="support#connection-troubleshooting">接続の問題</a> · <a href="frp-nas">frp STCP で自宅の NAS に接続する</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support.html#contact">お問い合わせとフィードバック</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support#contact">お問い合わせとフィードバック</a></footer>
 </body>
 </html>

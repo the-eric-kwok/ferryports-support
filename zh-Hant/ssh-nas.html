@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="家中的裝置使用 SSH 反向轉送連線至公網 VPS，iPhone 再以 FerryPorts 連線至同一台 VPS。家中的路由器無須設定入站連接埠轉送。範例以 vps.example.net:22 為 VPS，192.168.1.50:8080 為 NAS 的 HTTP 網頁。請換成實際位址。">
-<title>使用 SSH 反向轉送存取家中 NAS · FerryPorts</title>
+<meta name="description" content="家中沒有公用 IP？透過 OpenSSH 將家中的 NAS 連至 VPS，再用 FerryPorts 在 iPhone 上轉送連接埠，透過 Safari 開啟 NAS 管理頁面。">
+<title>在 iPhone 上用 SSH 反向轉送存取 NAS · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.app/zh-Hant/ssh-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="使用 SSH 反向轉送存取家中 NAS · FerryPorts">
-<meta property="og:description" content="家中的裝置使用 SSH 反向轉送連線至公網 VPS，iPhone 再以 FerryPorts 連線至同一台 VPS。家中的路由器無須設定入站連接埠轉送。範例以 vps.example.net:22 為 VPS，192.168.1.50:8080 為 NAS 的 HTTP 網頁。請換成實際位址。">
+<meta property="og:title" content="在 iPhone 上用 SSH 反向轉送存取 NAS · FerryPorts">
+<meta property="og:description" content="家中沒有公用 IP？透過 OpenSSH 將家中的 NAS 連至 VPS，再用 FerryPorts 在 iPhone 上轉送連接埠，透過 Safari 開啟 NAS 管理頁面。">
 <meta property="og:url" content="https://ferryports.app/zh-Hant/ssh-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.app/en/ssh-nas">
@@ -18,26 +18,37 @@
 <link rel="alternate" hreflang="ja" href="https://ferryports.app/ja/ssh-nas">
 <link rel="alternate" hreflang="ko" href="https://ferryports.app/ko/ssh-nas">
 <link rel="alternate" hreflang="x-default" href="https://ferryports.app/en/ssh-nas">
-<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
-<script src="../language-switcher.js?v=5dccc2f36ecb" defer></script>
+<link rel="icon" type="image/png" sizes="128x128" href="../favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.app/zh-Hant/"},
+    {"@type": "ListItem", "position": 2, "name": "使用支援", "item": "https://ferryports.app/zh-Hant/support"},
+    {"@type": "ListItem", "position": 3, "name": "在 iPhone 上用 SSH 反向轉送存取 NAS"}
+  ]
+}
+</script>
+<script src="../language-switcher.js?v=fba5c47d095a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">跳至主要內容</a>
-<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/index.html"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy.html">隱私政策</a><a href="../zh-Hant/support.html">支援</a>
+<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy">隱私政策</a><a href="../zh-Hant/support">支援</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="選擇語言 · 繁體中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hant">繁體中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="選擇語言">
-<li><a href="../en/ssh-nas.html" lang="en" hreflang="en">English</a></li>
-<li><a href="../zh/ssh-nas.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../en/ssh-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
 <li><span lang="zh-Hant" aria-current="true">繁體中文<span aria-hidden="true"> ✓</span></span></li>
-<li><a href="../ja/ssh-nas.html" lang="ja" hreflang="ja">日本語</a></li>
-<li><a href="../ko/ssh-nas.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../ja/ssh-nas" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-nas" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support.html#nas-tutorials">返回使用支援</a></p>
-<h1>使用 SSH 反向轉送存取家中 NAS</h1>
+<p><a href="support#nas-tutorials">返回使用支援</a></p>
+<h1>在 iPhone 上用 SSH 反向轉送存取 NAS</h1>
 <p>家中的裝置使用 SSH 反向轉送連線至公網 VPS，iPhone 再以 FerryPorts 連線至同一台 VPS。家中的路由器無須設定入站連接埠轉送。範例以 <code>vps.example.net:22</code> 為 VPS，<code>192.168.1.50:8080</code> 為 NAS 的 HTTP 網頁。請換成實際位址。</p>
 <details>
 <summary>已有能直接連線的 SSH 伺服器？</summary>
@@ -90,8 +101,8 @@ sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS 持續無回應時，家中 SSH 程序約 30 秒後結束，systemd 等待 5 秒再啟動。VPS 上的 <code>ClientAliveInterval</code> 和 <code>ClientAliveCountMax</code> 用於清除失聯的舊連線。</p>
 <p>網路恢復後查看服務記錄，在 VPS 重新執行步驟 2 的 <code>curl</code>，再重新整理 Safari。若出現 <code>remote port forwarding failed</code>，請檢查舊通道是否還占用 <code>18081</code>，以及 <code>PermitListen</code> 是否符合 <code>-R</code> 的監聽位址和連接埠。</p>
-<div class="related"><a href="support.html#connection-troubleshooting">連線疑難排解</a> · <a href="frp-nas.html">使用 frp STCP 存取家中 NAS</a></div>
+<div class="related"><a href="support#connection-troubleshooting">連線疑難排解</a> · <a href="frp-nas">使用 frp STCP 存取家中 NAS</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support.html#contact">聯絡與回饋</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support#contact">聯絡與回饋</a></footer>
 </body>
 </html>
