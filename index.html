@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+if (location.hostname === 'the-eric-kwok.github.io' && location.pathname.startsWith('/ferryports-support/')) {
+  location.replace('https://ferryports.erickk.app/' + location.search + location.hash);
+}
+</script>
 <meta http-equiv="refresh" content="0;url=en/index.html">
 <title>FerryPorts · frp Client for iOS</title>
-<link rel="canonical" href="https://ferryports.app/en/">
+<link rel="canonical" href="https://ferryports.erickk.app/en/">
 <link rel="icon" type="image/png" sizes="128x128" href="favicon.png">
 <meta property="og:site_name" content="FerryPorts">
 <script type="application/ld+json">
@@ -13,7 +18,7 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "FerryPorts",
-  "url": "https://ferryports.app/"
+  "url": "https://ferryports.erickk.app/"
 }
 </script>
 </head>
