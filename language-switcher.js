@@ -1,11 +1,17 @@
 (() => {
+  if (location.hostname === 'the-eric-kwok.github.io' && location.pathname.startsWith('/ferryports-support/')) {
+    const target = document.querySelector('link[rel="canonical"]').href;
+    location.replace(target + location.search + location.hash);
+    return;
+  }
+
   const remember = language => {
     try {
       document.cookie = `fp_lang=${language}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
     } catch { /* Storage may be disabled. */ }
   };
 
-  const official = location.hostname === 'ferryports.app';
+  const official = location.hostname === 'ferryports.erickk.app';
   const url = new URL(location.href);
   // Local previews don't have the production server's extensionless routes.
   if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {

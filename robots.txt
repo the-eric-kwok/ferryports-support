@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ferryports.app/sitemap.xml
+Sitemap: https://ferryports.erickk.app/sitemap.xml
