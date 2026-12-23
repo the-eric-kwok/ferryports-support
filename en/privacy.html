@@ -46,7 +46,7 @@
 <li><strong>Settings and history stay on your device</strong><p>Server configuration and connection history are encrypted locally. The app does not automatically upload diagnostic logs, location, or connection history to the developer. Connection protocols and features you enable can transmit configuration and other data as described below.</p></li>
 <li><strong>Location is your choice</strong><p>With permission, the app labels active connections with approximate locations. Each connection keeps only its latest location, not a movement trail. You can turn off location access in iOS Settings.</p></li>
 <li><strong>Connecting requires network access</strong><p>Your selected servers receive data needed for connection setup, authentication, and proxy traffic. Apple Maps and our website hosts, Cloudflare and GitHub, also process request information needed to provide their services.</p></li>
-<li><strong>You can delete local data</strong><p>You can delete connection records or profiles. Delete profiles in the app to remove their configuration and keys; uninstalling alone may leave Keychain items behind. Local deletion does not remove server logs.</p></li>
+<li><strong>You can delete local data</strong><p>You can delete connection records or profiles. Delete profiles in the app to remove their configuration and keys. Some keys may remain on your device after you uninstall the app. Local deletion does not remove server logs.</p></li>
 </ul>
 </section>
 <section aria-labelledby="details-title">
@@ -55,7 +55,8 @@
 <details class="privacy-detail">
 <summary>On-device data</summary>
 <div class="detail-content">
-<p>Server settings, authentication information, and proxy configuration are stored in AES-GCM encrypted documents. Document keys are stored in device-bound system Keychain items. Profile names, enabled states, and document identifiers are stored in local app preferences; the app does not insert authentication passwords into profile names. Encrypted configuration and connection-history files are excluded from system backups.</p>
+<p>Server addresses, login details and forwarding settings are encrypted on your device. The app also saves profile names, on/off states and profile IDs locally. It never adds passwords to profile names. Profile files and connection history are excluded from device backups.</p>
+<p>SSH private keys stay on your device. Deleting a profile removes its private key but doesn’t revoke copies you’ve shared.</p>
 <p>Current-session diagnostic logs are kept in a bounded memory buffer for display in the app. They may contain server addresses, proxy names, timestamps, and errors. The app does not automatically upload these logs to the developer. If you copy or share log content, the recipient receives the content you provide.</p>
 </div>
 </details>
@@ -72,7 +73,8 @@
 <div class="detail-content">
 <p>Enabling a profile sends data required for connection setup, authentication, and proxy negotiation to your selected frps server. The frp login protocol includes the hostname returned by the operating system, operating-system type, processor architecture, frp version, login timestamp, session identifier, and configured user name, client identifier, and metadata. The hostname returned by iOS may be generic. These are connection-protocol fields, not a FerryPorts advertising identifier. The server also receives authentication-protocol data and proxy settings needed to provide the configured service.</p>
 <p>Your server and communication endpoints can receive IP addresses, connection times, and configured proxy traffic. Depending on the features you enable, DNS providers receive domain lookups; an OIDC authentication provider receives configured client credentials and token-request parameters; and XTCP NAT traversal contacts a STUN service to discover network addresses. frp defaults to stun.easyvoip.com:3478 when no alternative STUN server is configured; ordinary proxy connections do not require this XTCP discovery step. Proxy, authentication, and other endpoints can also be selected through your configuration.</p>
-<p>Imported certificates and private keys are stored as plaintext PEM in the app container, protected by iOS Data Protection after first unlock and excluded from iCloud and Finder backups. They do not use the application-level encryption applied to profile documents. Delete these files in More → Certificates and Keys; deleting a profile does not automatically remove certificates that other profiles may share. You manage external originals and copies.</p>
+<p>Imported certificates and private keys stay on your device and are excluded from iCloud and Finder backups. Deleting a profile leaves these files in place because other profiles may use them. To remove them, go to More → Certificates and Keys.</p>
+<p>You must verify your identity before exporting a private key or sharing a profile that contains one. FerryPorts does not save file passwords. Copies stay where you save them, even if you delete the key from the app.</p>
 <p>Configured certificate files, token files, and static-serving directories are limited to the app container. Paths and symbolic links that escape that boundary are rejected. Custom DNS queries are handled by the selected DNS service.</p>
 <p>If you enable the static_file plugin, requests through that service can retrieve readable files in its configured directory, including directory listings and file metadata such as size and modification time. HTTP responses may include a Last-Modified header. This is user-configured file serving, not diagnostic analytics. If you enable frp's management web server, reachable clients may obtain connection status and configuration information subject to the authentication and network settings you choose.</p>
 <p>Recipients, encryption, log retention, and processing depend on your server, services, and configuration. Only connect to trusted, authorized servers and consult their operators' privacy policies. Local storage does not mean no network transmission; network communication is central to the app's functionality.</p>
@@ -81,7 +83,7 @@
 <details class="privacy-detail">
 <summary>What remains after you delete your data?</summary>
 <div class="detail-content">
-<p>You can delete individual connection records or clear history. Deleting a profile removes its encrypted configuration document, connection history, and document key. Uninstalling normally removes the app's local data container, but iOS Keychain items may remain. Delete profiles inside the app first when you want to remove their keys. Local deletion does not erase server logs, copies you saved elsewhere, or content you posted to another platform.</p>
+<p>You can delete individual connection records or clear history. Deleting a profile removes its encrypted configuration document, connection history, and document key. Some keys may remain on your device after you uninstall the app. Delete profiles inside the app first when you want to remove their keys. Local deletion does not erase server logs, copies you saved elsewhere, or content you posted to another platform.</p>
 </div>
 </details>
 <details class="privacy-detail">

@@ -34,7 +34,7 @@
 </head>
 <body>
 <a class="skip-link" href="#content">本文へスキップ</a>
-<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy">プライバシーポリシー</a><a href="../ja/support">サポート</a>
+<nav aria-label="メインナビゲーション"><a class="brand" href="../ja/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ja/privacy">プライバシーポリシー</a><a href="../ja/support?protocol=ssh">サポート</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="言語を選択 · 日本語" aria-expanded="false" aria-controls="language-options" hidden><span lang="ja">日本語</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="言語を選択">
@@ -47,7 +47,7 @@
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support#ssh-jump">サポートに戻る</a></p>
+<p><a href="support?protocol=ssh#ssh-jump">サポートに戻る</a></p>
 <h1>iPhone から SSH 踏み台経由で内部ホストにログインする</h1>
 <p>FerryPorts で踏み台に接続し、iPhone の SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、iPhone を内部ネットワークに直接つなぐ必要はありません。</p>
 <h2 id="step-1">1. 踏み台に接続する</h2>
@@ -74,8 +74,8 @@
 <p>ポートが使用中なら転送とクライアントの <code>2222</code> を同じ空きポートに変更します。タイムアウトや接続拒否の場合は踏み台から <code>10.0.0.20:22</code> に接続できるか、転送が許可されているかを確認します。パスワードを求められたら内部ホストの <code>alice</code> の認証情報を確認します。</p>
 <h2 id="web">内部のウェブページだけを開くには？</h2>
 <p>HTTP サービスが <code>10.0.0.20:8080</code> にある場合は同じ設定に転送を追加します。ローカルアドレスを <code>127.0.0.1</code>、ローカルポートを <code>18080</code>、転送先ホストを <code>10.0.0.20</code>、転送先ポートを <code>8080</code> に設定します。保存して有効にし、Safari で <code>http://127.0.0.1:18080</code> を開きます。</p>
-<div class="related"><a href="support#connection-troubleshooting">接続の問題</a> · <a href="support#ssh-jump">SSH 踏み台経由で内部ホストにログインするには？</a></div>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">接続の問題</a> · <a href="support?protocol=ssh#ssh-jump">SSH 踏み台経由で内部ホストにログインするには？</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support#contact">お問い合わせとフィードバック</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support?protocol=ssh#contact">お問い合わせとフィードバック</a></footer>
 </body>
 </html>

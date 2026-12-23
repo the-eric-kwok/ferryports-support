@@ -11,7 +11,7 @@
 <meta property="og:title" content="frp 與 SSH 設定和連線疑難排解 · FerryPorts">
 <meta property="og:description" content="在 iPhone 上設定 frp Visitor 或 SSH 連接埠轉送。排解 frps 登入失敗、已連線卻無法開啟網頁、切換網路後斷線等問題。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh-Hant/support">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=protocol1">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/support">
 <link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/support">
 <link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/support">
@@ -20,10 +20,11 @@
 <link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/support">
 <link rel="icon" type="image/png" sizes="128x128" href="../favicon.png">
 <script src="../language-switcher.js?v=b906d9401550" defer></script>
+<script src="../support.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#content">跳至主要內容</a>
-<nav aria-label="主導覽"><a class="brand" href="../zh-Hant/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy">隱私政策</a><a href="../zh-Hant/support" aria-current="page">支援</a>
+<nav class="support-nav" aria-label="主導覽"><a class="brand" href="../zh-Hant/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../zh-Hant/privacy">隱私政策</a><a href="../zh-Hant/support" aria-current="page">支援</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="選擇語言 · 繁體中文" aria-expanded="false" aria-controls="language-options" hidden><span lang="zh-Hant">繁體中文</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="選擇語言">
@@ -34,57 +35,61 @@
 <li><a href="../ko/support" lang="ko" hreflang="ko">한국어</a></li>
 </ul>
 </div>
+<fieldset class="protocol-help">
+<legend>選擇說明通訊協定</legend>
+<input class="protocol-choice" type="radio" name="help-protocol" id="help-frp" value="frp" aria-controls="content" checked>
+<input class="protocol-choice" type="radio" name="help-protocol" id="help-ssh" value="ssh" aria-controls="content">
+<div class="protocol-segments">
+<label for="help-frp">frp</label>
+<label for="help-ssh">SSH</label>
+</div>
+</fieldset>
 </nav>
 <main id="content" class="support" tabindex="-1">
 <h1>frp 與 SSH 設定和連線疑難排解</h1>
 <ul class="help-links">
 <li><a href="#start">新增連線</a></li>
-<li><a href="#ssh-jump">SSH 跳板機</a></li>
+<li data-protocol="ssh"><a href="#ssh-jump">跳板機</a></li>
 <li><a href="#nas-tutorials">存取 NAS</a></li>
 <li><a href="#connection-troubleshooting">連線疑難排解</a></li>
-<li><a href="#keys">憑證與金鑰</a></li>
+<li><a href="#keys"><span data-protocol="frp">憑證與金鑰</span><span data-protocol="ssh">金鑰與登入資訊</span></a></li>
 <li><a href="#contact">聯絡與回饋</a></li>
 </ul>
 
 <h2 id="start">已有伺服器，如何新增連線？</h2>
 <p>在 FerryPorts 點「新增設定」，填寫名稱，依伺服器類型選擇通訊協定。</p>
-<ul>
-<li><strong>frp</strong>　填寫 frps 位址、連接埠與驗證資訊，新增並啟用至少一個 Visitor。 <a href="frp-nas#step-3">在 iPhone 上設定 frp</a></li>
-<li><strong>SSH</strong>　填寫 SSH 登入資訊、核對主機金鑰指紋，新增並啟用本機連接埠轉送。</li>
-</ul>
+<p data-protocol="frp">填寫 frps 位址、連接埠與驗證資訊，新增並啟用至少一個 Visitor。</p>
+<p data-protocol="frp"><a href="frp-nas#step-3">在 iPhone 上設定 frp</a></p>
+<p data-protocol="ssh">填寫登入資訊、核對主機金鑰指紋，新增並啟用本機連接埠轉送。</p>
 <p>儲存並啟用設定後，在設定詳細資料中查看狀態和記錄。</p>
-<h2 id="ssh-jump">如何透過 SSH 跳板機登入內網主機？</h2>
+<section data-protocol="ssh">
+<h2 id="ssh-jump">如何透過跳板機登入內網主機？</h2>
 <p>用 FerryPorts 連接跳板機，再用 iPhone 上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。</p>
 <p><a href="ssh-jump">查看跳板機設定範例</a></p>
 
+</section>
 <h2 id="nas-tutorials">家中沒有公用 IP，如何從 iPhone 存取 NAS？</h2>
-<p>準備一台有公用 IP 的 VPS 和一台能存取 NAS 的家用常開裝置。家中裝置和 iPhone 都主動連到這台 VPS，家中路由器無須開放連接埠。選擇下列其中一種方式即可。</p>
+<p>準備一台有公用 IP 的 VPS 和一台能存取 NAS 的家用常開裝置。家中裝置和 iPhone 都主動連到這台 VPS，家中路由器無須開放連接埠。</p>
 <ul class="guide-links">
-<li><a href="frp-nas">frp STCP 教學</a>經常存取 NAS，建議優先選 frp。家中的 frpc 會在斷線後自動重新連線，無須另外設定重連機制。</li>
-<li><a href="ssh-nas">SSH 反向轉送教學</a>偶爾使用、家中和 VPS 已有 SSH，又不想另裝軟體，可以選 SSH。斷線後可能要多等一會兒，需要設定 systemd 自動重新啟動 SSH 通道。</li>
+<li data-protocol="frp"><a href="frp-nas">STCP 教學</a>在 VPS 上安裝 frps，在家中裝置上安裝 frpc。</li>
+<li data-protocol="ssh"><a href="ssh-nas">反向轉送教學</a>家中裝置和 VPS 已有 SSH 時，無須另裝轉送工具。教學也會說明如何用 systemd 在斷線後自動重新啟動通道。</li>
 </ul>
 <details class="faq-recovery">
 <summary>斷網或切換 Wi‑Fi／行動網路後，多久能恢復？</summary>
 <dl>
 <dt>家中斷網</dt>
-<dd>家中的 frpc 首次登入成功後，偵測到斷線就會嘗試重新登入並再次註冊代理。依 SSH 教學設定後，如果 VPS 持續沒有回應，家中的 SSH 程序約 30 秒後結束，systemd 再等 5 秒嘗試重新連線。</dd>
+<dd data-protocol="frp">家中的 frpc 首次登入成功後，偵測到斷線就會嘗試重新登入並再次註冊代理。</dd>
+<dd data-protocol="ssh">依教學設定後，如果 VPS 持續沒有回應，家中的 SSH 程序約 30 秒後結束，systemd 再等 5 秒嘗試重新連線。</dd>
 <dt>iPhone 切換網路</dt>
-<dd>只要家中到 VPS 的連線仍在，就只需手機重新連線。FerryPorts 內建的 frpc 偵測到斷線會自動重新連線。SSH 也會自動重試，連續失敗時逐漸延長間隔。如果只能透過保活訊息判斷，光是偵測斷線就可能需要 45～60 秒。</dd>
+<dd data-protocol="frp">只要家中到 VPS 的連線仍在，就只需手機重新連線。FerryPorts 內建的 frpc 偵測到斷線會自動重新連線。</dd>
+<dd data-protocol="ssh">只要家中到 VPS 的連線仍在，就只需手機重新連線。FerryPorts 會自動重試，連續失敗時逐漸延長間隔。如果只能透過保活訊息判斷，光是偵測斷線就可能需要 45～60 秒。</dd>
 </dl>
 <p>實際恢復時間還取決於網路何時恢復、iOS 何時允許 App 執行。重新連線後可以重新整理網頁。中斷的下載能否續傳取決於 NAS 和下載工具。</p>
 </details>
 
 <h2 id="connection-troubleshooting">連線失敗怎麼辦？</h2>
-<p>開啟設定詳細資料，查看狀態和最近一筆錯誤記錄。依通訊協定和症狀排查，修正後點「立即重試」。</p>
-<fieldset class="protocol-help">
-<legend>選擇要排解問題的通訊協定</legend>
-<input class="protocol-choice" type="radio" name="help-protocol" id="help-frp" aria-controls="help-frp-content" checked>
-<input class="protocol-choice" type="radio" name="help-protocol" id="help-ssh" aria-controls="help-ssh-content">
-<div class="protocol-segments">
-<label for="help-frp">frp</label>
-<label for="help-ssh">SSH</label>
-</div>
-<div id="help-frp-content">
+<p>開啟設定詳細資料，查看狀態和最近一筆錯誤記錄。依症狀排查，修正後點「立即重試」。</p>
+<div data-protocol="frp" id="help-frp-content">
 <dl>
 <dt>連不上 frps</dt>
 <dd>檢查伺服器位址、連接埠和防火牆，確認 frps 正在執行。若記錄顯示驗證失敗，核對兩端的 Token 或其他驗證設定。</dd>
@@ -92,42 +97,46 @@
 <dd>確認家中的 frpc 已註冊代理。手機上 Visitor 的 <code>serverName</code> 要填家中代理的 <code>name</code>，兩端的 <code>secretKey</code> 要一致。</dd>
 </dl>
 </div>
-<div id="help-ssh-content">
+<div data-protocol="ssh" id="help-ssh-content">
 <dl>
 <dt>主機金鑰變更</dt>
 <dd>先透過伺服器主控台或管理員核對新指紋，確認一致後再更新主機金鑰。</dd>
 <dt>登入失敗</dt>
-<dd>核對 SSH 位址、連接埠及使用者名稱。使用公開金鑰驗證時，確認公開金鑰已加入該使用者的 <code>authorized_keys</code>。</dd>
+<dd>核對伺服器位址、連接埠及使用者名稱。使用公開金鑰驗證時，確認公開金鑰已加入該使用者的 <code>authorized_keys</code>。</dd>
 <dt>已連線，卻無法開啟網頁</dt>
-<dd>檢查本機連接埠是否被占用，確認 SSH 伺服器允許本機 TCP 轉送，並能存取設定中的目標位址和連接埠。</dd>
+<dd>檢查本機連接埠是否被占用，確認伺服器允許本機 TCP 轉送，並能存取設定中的目標位址和連接埠。</dd>
 </dl>
 </div>
-</fieldset>
-<details>
-<summary>無法連線至區域網路中的伺服器怎麼辦？</summary>
-<p>確認 iPhone 和伺服器在同一個區域網路。如果之前拒絕授權，請開啟「設定 → 隱私權與安全性 → 區域網路」，允許 FerryPorts 存取，再回到 App 重試。</p>
-</details>
 <details>
 <summary>切換到背景後連線中斷怎麼辦？</summary>
-<p>建議授予 FerryPorts 背景定位權限：打開 iOS「設定」→「隱私權與安全性」（舊版 iOS 為「隱私權」）→「定位服務」→「FerryPorts」，將存取權限設為「永遠」。如果暫時沒有「永遠」選項，請先在 App 內按提示允許定位，再回到設定查看。</p>
+<p><strong>我們建議允許 App 在背景使用位置資訊。</strong>打開 iOS「設定」→「隱私權與安全性」（舊版 iOS 為「隱私權」）→「定位服務」→「FerryPorts」，將存取權限設為「永遠」。如果暫時沒有「永遠」選項，請先在 App 內按提示允許定位，再回到設定查看。</p>
 <p>背景定位用於為作用中的連線記錄標註大致位置，也可能幫助連線在背景維持更久。App 能否持續執行仍受 iOS 排程和網路狀態影響，請避免從多工畫面強制關閉 App。若連線已中斷，可回到 App 查看狀態與記錄，並使用「立即重試」。</p>
 </details>
 
-<h2 id="keys">憑證與金鑰</h2>
-<details>
-<summary>如何匯入和使用 frp 的 TLS 憑證與私鑰？</summary>
-<p>打開「更多 → 憑證與金鑰 → 匯入檔案」，選取多個 PEM 憑證、未加密私鑰與 CA 檔案；也可以從系統「檔案」App 分享或使用 FerryPorts 開啟。若系統沒有為 <code>.key</code> 提供入口，請將副檔名改為 <code>.pem</code> 或使用 App 內匯入。</p>
-<p>每個檔案上限為 1 MiB，不支援 PKCS#12 或加密私鑰。可在可信任的電腦上使用 <code>openssl pkey -in encrypted.key -out private.pem</code> 移除私鑰密碼後再匯入。</p>
-<p>點按憑證或金鑰，在「套用至…」中選擇 Profile，即可覆寫對應的 TLS 設定。一般憑證、私鑰、CA 分別設定 <code>certFile</code>、<code>keyFile</code>、<code>trustedCaFile</code>，合併檔案同時設定憑證和私鑰。</p>
+<h2 id="keys"><span data-protocol="frp">憑證與金鑰</span><span data-protocol="ssh">金鑰與登入資訊</span></h2>
+<details data-protocol="frp">
+<summary>如何匯入和使用 TLS 憑證與私鑰？</summary>
+<p>在「更多 → 憑證與金鑰 → 匯入檔案」中選取 PEM 憑證、私鑰或 CA 檔案，可一次選取多個。如果「檔案」的分享選單中有 FerryPorts，也可以直接選取。若系統提示安裝描述檔、開啟 Keynote 或找不到 FerryPorts，請從 App 內匯入，不必重新命名。</p>
+<p>每個檔案上限為 1 MiB。匯入 .p12、.pfx 或受密碼保護的 PEM 檔案時，請輸入檔案密碼。沒有密碼就直接點「解鎖」。若有多張憑證，請核對名稱和有效期限後選擇一張。</p>
+<p>點按憑證或金鑰，在「套用至…」中選擇 Profile，即可覆寫對應的 TLS 設定。一般憑證、私鑰、CA 分別設定 <code>certFile</code>、<code>keyFile</code>、<code>trustedCaFile</code>。</p>
+<p>憑證與私鑰在同一個檔案時，<code>certFile</code> 和 <code>keyFile</code> 使用相同路徑。驗證伺服器用的 CA 憑證需另外匯入。</p>
 </details>
-<details>
+<details data-protocol="frp">
 <summary>如何更換或刪除憑證？私鑰存在哪裡？</summary>
 <p>向左滑動可重新命名或刪除；重新命名保留副檔名並同步 Profile 引用。以同名檔案替換後需重新啟動相關 Profile。</p>
-<p>私鑰以明文 PEM 儲存在 App 容器內，受首次解鎖後的 iOS 檔案保護，且不納入 iCloud／Finder 備份；未使用應用程式層級加密，也未提供匯出功能。外部原始檔案由你管理。刪除憑證前，App 會提示受影響的 Profile。</p>
+<p>私鑰存放在此裝置的系統鑰匙圈，不包含在 iCloud 或 Finder 備份中。換機前，向左滑動檔案，點「輸出」。在新裝置上匯入備份即可。只有憑證的檔案可直接儲存。</p>
+<p>輸出私鑰時需要驗證身分。請記好備份密碼，忘記後無法找回。若關閉密碼保護，取得檔案的人都能使用你的私鑰。</p>
 </details>
-<details>
-<summary>分享 SSH 設定後，如何撤銷存取權？</summary>
-<p>分享的 TOML 包含 SSH 憑證。若已分享私鑰，請從伺服器對應帳號的 <code>authorized_keys</code> 移除配對的公開金鑰。若已分享密碼，請變更該帳號的密碼。</p>
+<details data-protocol="ssh">
+<summary>如何備份或匯入 SSH 私鑰？</summary>
+<p>編輯 SSH 設定，選擇公鑰認證，再從檔案匯入或貼上私鑰。支援受密碼保護的 OpenSSH、PKCS#8 和傳統 RSA、EC PEM 私鑰。檔案上限為 64 KiB。</p>
+<p>儲存設定後，點「輸出私鑰」。換機時，在新裝置匯入這份檔案，核對公鑰指紋後儲存。</p>
+<p>輸出私鑰時需要驗證身分。請記好備份密碼，忘記後無法找回。若關閉密碼保護，取得檔案的人都能使用你的私鑰。</p>
+</details>
+<details data-protocol="ssh">
+<summary>分享設定後，如何撤銷存取權？</summary>
+<p>刪除手機上的設定，無法阻止對方繼續登入。分享 SSH 設定時，密碼或私鑰也會一併傳給對方。</p>
+<p>若已分享私鑰，請從伺服器對應帳號的 <code>authorized_keys</code> 移除配對的公開金鑰。若已分享密碼，請變更該帳號的密碼。</p>
 </details>
 
 <h2 id="contact">回饋與隱私權問題</h2>

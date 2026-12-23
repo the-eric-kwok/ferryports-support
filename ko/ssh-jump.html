@@ -34,7 +34,7 @@
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
-<nav aria-label="주 탐색"><a class="brand" href="../ko/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy">개인정보 처리방침</a><a href="../ko/support">지원</a>
+<nav aria-label="주 탐색"><a class="brand" href="../ko/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy">개인정보 처리방침</a><a href="../ko/support?protocol=ssh">지원</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="언어 선택 · 한국어" aria-expanded="false" aria-controls="language-options" hidden><span lang="ko">한국어</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="언어 선택">
@@ -47,7 +47,7 @@
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support#ssh-jump">지원 페이지로 돌아가기</a></p>
+<p><a href="support?protocol=ssh#ssh-jump">지원 페이지로 돌아가기</a></p>
 <h1>iPhone에서 SSH 점프 호스트를 거쳐 내부 호스트에 로그인하기</h1>
 <p>FerryPorts로 점프 호스트에 연결한 다음 iPhone의 SSH 클라이언트에서 내부 호스트에 로그인하세요. 점프 호스트에서 대상 포트에 접근할 수 있으면 iPhone을 내부망에 직접 연결할 필요가 없습니다.</p>
 <h2 id="step-1">1. 점프 호스트에 연결하기</h2>
@@ -74,8 +74,8 @@
 <p>로컬 포트가 사용 중이면 포워딩과 클라이언트의 <code>2222</code>를 같은 빈 포트로 변경하세요. 연결 시간이 초과되거나 연결이 거부되면 점프 호스트에서 <code>10.0.0.20:22</code>에 접근할 수 있는지, 포워딩이 허용되는지 확인하세요. 암호를 요청하면 내부 호스트의 <code>alice</code> 계정 정보를 확인하세요.</p>
 <h2 id="web">내부 웹 페이지만 열려면 어떻게 하나요?</h2>
 <p>HTTP 서비스 주소가 <code>10.0.0.20:8080</code>이면 같은 구성에 포워딩을 추가하세요. 로컬 주소는 <code>127.0.0.1</code>, 로컬 포트는 <code>18080</code>, 대상 호스트는 <code>10.0.0.20</code>, 대상 포트는 <code>8080</code>로 설정하세요. 저장하고 활성화한 다음 Safari에서 <code>http://127.0.0.1:18080</code>을 여세요.</p>
-<div class="related"><a href="support#connection-troubleshooting">연결 문제 해결</a> · <a href="support#ssh-jump">SSH 점프 호스트를 거쳐 내부 호스트에 로그인하려면 어떻게 하나요?</a></div>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">연결 문제 해결</a> · <a href="support?protocol=ssh#ssh-jump">SSH 점프 호스트를 거쳐 내부 호스트에 로그인하려면 어떻게 하나요?</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support#contact">문의 및 피드백</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support?protocol=ssh#contact">문의 및 피드백</a></footer>
 </body>
 </html>

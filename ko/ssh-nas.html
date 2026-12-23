@@ -34,7 +34,7 @@
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
-<nav aria-label="주 탐색"><a class="brand" href="../ko/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy">개인정보 처리방침</a><a href="../ko/support">지원</a>
+<nav aria-label="주 탐색"><a class="brand" href="../ko/"><img class="app-icon" src="../app-icon.svg" width="32" height="32" alt="">FerryPorts</a><a href="../ko/privacy">개인정보 처리방침</a><a href="../ko/support?protocol=ssh">지원</a>
 <div class="language-switcher">
 <button class="language-trigger" type="button" aria-label="언어 선택 · 한국어" aria-expanded="false" aria-controls="language-options" hidden><span lang="ko">한국어</span><svg class="language-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <ul class="language-options" id="language-options" aria-label="언어 선택">
@@ -47,7 +47,7 @@
 </div>
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
-<p><a href="support#nas-tutorials">지원 페이지로 돌아가기</a></p>
+<p><a href="support?protocol=ssh#nas-tutorials">지원 페이지로 돌아가기</a></p>
 <h1>iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기</h1>
 <p>집의 기기가 공인 VPS에 SSH 역방향 포워딩을 설정하고, iPhone의 FerryPorts가 같은 VPS에 접속합니다. 집 공유기에 인바운드 포트 포워딩을 설정할 필요가 없습니다. 예시에서는 VPS가 <code>vps.example.net:22</code>, NAS의 HTTP 웹 주소가 <code>192.168.1.50:8080</code>입니다. 실제 주소로 바꾸세요.</p>
 <details>
@@ -102,8 +102,8 @@ sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS가 약 30초 동안 응답하지 않으면 집의 SSH가 종료되고 5초 후 systemd가 다시 시작합니다. VPS의 <code>ClientAliveInterval</code>과 <code>ClientAliveCountMax</code>는 이전 세션을 정리합니다.</p>
 <p>네트워크가 복구되면 로그를 확인하고 VPS에서 2단계의 <code>curl</code>을 다시 실행한 뒤 Safari를 새로 고치세요. <code>remote port forwarding failed</code>가 표시되면 이전 터널이 <code>18081</code>을 사용 중인지, <code>PermitListen</code>과 <code>-R</code>의 수신 주소와 포트가 일치하는지 확인하세요.</p>
-<div class="related"><a href="support#connection-troubleshooting">연결 문제 해결</a> · <a href="frp-nas">frp STCP로 집의 NAS에 접속하기</a></div>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">연결 문제 해결</a> · <a href="frp-nas">frp STCP로 집의 NAS에 접속하기</a></div>
 </main>
-<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support#contact">문의 및 피드백</a></footer>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support?protocol=ssh#contact">문의 및 피드백</a></footer>
 </body>
 </html>
