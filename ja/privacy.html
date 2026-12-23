@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts のプライバシーポリシー：デバイス内の設定、接続履歴、位置情報の許可、サーバーによるデータ処理。">
+<meta name="description" content="Android、iOS、iPadOS 版の FerryPorts での設定や認証情報の保存、接続データの取り扱い、端末内のデータの削除について説明します。">
 <title>プライバシーポリシー · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ja/privacy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="プライバシーポリシー · FerryPorts">
-<meta property="og:description" content="FerryPorts のプライバシーポリシー：デバイス内の設定、接続履歴、位置情報の許可、サーバーによるデータ処理。">
+<meta property="og:description" content="Android、iOS、iPadOS 版の FerryPorts での設定や認証情報の保存、接続データの取り扱い、端末内のデータの削除について説明します。">
 <meta property="og:url" content="https://ferryports.erickk.app/ja/privacy">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/privacy">
@@ -38,8 +38,39 @@
 <main id="content" tabindex="-1">
 <p class="eyebrow">プライバシーポリシー</p>
 <h1>プライバシーポリシー</h1>
-<p class="muted">更新日：2026年12月17日。</p>
-<p>FerryPorts はユーザーが選択した frps サーバーに接続するアプリです。本ポリシーは、アプリとこのサポートサイトに適用されます。</p>
+<p class="muted">更新日：2026年12月23日。</p>
+<p>FerryPorts はご自身で選んだ frps または SSH サーバーに接続します。本ポリシーはアプリとこのサイトに適用されます。</p>
+<section aria-labelledby="android">
+<h2 id="android">Android 版ではデータをどう扱いますか？</h2>
+<p>FerryPorts のアカウントは不要です。Android 版は位置情報へのアクセスを求めず、広告や利用状況の分析サービスも使用しません。</p>
+<details class="privacy-detail">
+<summary>端末内の保存とバックアップ</summary>
+<div class="detail-content">
+<p>設定と認証情報は端末内で暗号化して保存します。読み込んだ証明書と秘密鍵はアプリ専用の領域に保存します。これらのデータは Android のシステムバックアップに含まれません。設定やログが開発者に自動送信されることはありません。</p>
+<p>再起動後に選択した接続を復元するため、動作モードと各設定の接続オプションを端末に保存します。Android 版は移動経路を記録せず、iOS 版の接続履歴マップもありません。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>接続時に送信されるデータ</summary>
+<div class="detail-content">
+<p>接続先のサーバーには IP アドレス、接続時刻、認証と転送に必要な情報が届きます。設定やプロトコルによっては、ユーザー名、ホスト名、クライアントやセッションの ID、OS やバージョン情報も含まれます。トンネルを通る通信は宛先のサービスに届きます。設定に応じて DNS、OIDC、STUN サービスが名前解決、認証要求、ネットワークアドレスを処理します。SSH 接続は暗号化されます。frp の通信保護は設定によって異なります。信頼できるサーバーをお使いください。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>バックグラウンド動作と通知</summary>
+<div class="detail-content">
+<p>他のアプリに切り替えても接続を維持できます。ロック画面に接続状態が表示される場合があります。通知からすべての接続を停止できます。自動再接続や端末起動時の接続が不要な場合は、それぞれの設定をオフにしてください。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>書き出し、共有、削除</summary>
+<div class="detail-content">
+<p>書き出しや共有を選ぶと、指定したアプリや保存先にファイルが渡ります。SSH 設定に平文のパスワードや秘密鍵が含まれる場合があります。受信者はコピーを保存できるため、端末の設定を削除してもアクセスは取り消せません。認証情報が漏れた場合はパスワードを変更するか、対応する公開鍵をサーバーから削除してください。</p>
+<p>設定を削除すると端末内の対応する設定が消えます。共有の証明書と鍵は「その他」の証明書と鍵の画面で別途削除してください。書き出したファイルや共有したファイルには認証情報が含まれることがあります。端末内のデータを削除しても元のファイル、共有済みのコピー、サーバーのログは残ります。お問い合わせの際はパスワードや鍵などの機密情報を取り除いてください。</p>
+</div>
+</details>
+</section>
+<h2 id="ios">iOS / iPadOS</h2>
 <section aria-label="プライバシーの概要">
 <ul class="privacy-overview">
 <li><strong>広告や利用状況の追跡はありません</strong><p>FerryPorts のアカウントは不要です。アプリには広告、広告トラッキング、利用状況の分析サービスはありません。</p></li>
@@ -50,7 +81,7 @@
 </ul>
 </section>
 <section aria-labelledby="details-title">
-<h2 id="details-title">データの取り扱い</h2>
+<h2 id="details-title">iOS と iPadOS でのデータの取り扱い</h2>
 <p class="muted">各見出しを開くと、保存方法、第三者サービス、削除の制限について確認できます。</p>
 <details class="privacy-detail">
 <summary>デバイス内のデータ</summary>
@@ -86,6 +117,9 @@
 <p>個別の接続記録を削除したり、履歴を消去したりできます。プロファイルを削除すると、その暗号化された設定文書、接続履歴、文書の鍵が削除されます。アプリを削除しても、一部の鍵が端末に残ることがあります。鍵を削除したい場合は、先にアプリ内でプロファイルを削除してください。ローカルで削除しても、サーバーログ、別の場所に保存したコピー、他のプラットフォームへの投稿は削除されません。</p>
 </div>
 </details>
+</section>
+<section aria-labelledby="website">
+<h2 id="website">ウェブサイトとお問い合わせ（全プラットフォーム共通）</h2>
 <details class="privacy-detail">
 <summary>このサイトの閲覧やお問い合わせでは、どの情報を使用しますか？</summary>
 <div class="detail-content">

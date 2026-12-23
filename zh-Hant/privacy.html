@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts 隱私政策：本機設定、連線記錄、定位權限與伺服器資料處理。">
+<meta name="description" content="瞭解 FerryPorts 在 Android、iOS 和 iPadOS 上如何儲存設定與憑證、處理連線資料，以及如何刪除裝置上的資料。">
 <title>隱私政策 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh-Hant/privacy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="隱私政策 · FerryPorts">
-<meta property="og:description" content="FerryPorts 隱私政策：本機設定、連線記錄、定位權限與伺服器資料處理。">
+<meta property="og:description" content="瞭解 FerryPorts 在 Android、iOS 和 iPadOS 上如何儲存設定與憑證、處理連線資料，以及如何刪除裝置上的資料。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh-Hant/privacy">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/privacy">
@@ -38,8 +38,39 @@
 <main id="content" tabindex="-1">
 <p class="eyebrow">隱私權與資料</p>
 <h1>隱私政策</h1>
-<p class="muted">更新日期：2026 年 12 月 17 日</p>
-<p>FerryPorts 用於連線至你自行選擇的 frps 伺服器。本政策適用於 App 和本支援網站。</p>
+<p class="muted">更新日期：2026 年 12 月 23 日</p>
+<p>FerryPorts 會連線至你選擇的 frps 或 SSH 伺服器。本政策適用於 App 和本網站。</p>
+<section aria-labelledby="android">
+<h2 id="android">Android 版如何處理我的資料？</h2>
+<p>不必註冊 FerryPorts 帳號。Android 版不要求位置權限，也不含廣告或使用情況分析服務。</p>
+<details class="privacy-detail">
+<summary>裝置儲存空間與備份</summary>
+<div class="detail-content">
+<p>設定與登入憑證會加密儲存在本機。匯入的憑證和私密金鑰保存在 App 專用空間。這些資料不會納入 Android 系統備份。App 不會自動將設定或執行日誌上傳給開發者。</p>
+<p>為了在重新啟動後依你的選擇恢復連線，App 會在裝置上儲存執行模式及各組設定的連線偏好。Android 版不記錄移動軌跡，也沒有 iOS 版的連線記錄地圖。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>連線時會傳送哪些資料？</summary>
+<div class="detail-content">
+<p>啟動連線時，你指定的伺服器會收到 IP 位址、連線時間、驗證和轉送所需的資訊。依通訊協定及設定而定，可能包括使用者名稱、主機名稱、用戶端或工作階段識別碼、系統和版本資訊。目的服務會收到透過通道傳送的流量。DNS、OIDC 或 STUN 服務會依設定處理網域名稱查詢、驗證要求或網路位址。SSH 連線已加密，frp 的傳輸保護取決於設定。請只連線至可信任的伺服器。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>背景執行與通知</summary>
+<div class="detail-content">
+<p>切換至其他 App 後，通道仍可運作。系統通知可能在鎖定畫面顯示連線狀態。可從通知停止所有連線。若啟用自動重新連線或開機連線，App 會依設定重新連線。若要避免再次連線，請關閉相關選項。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>匯出、分享與刪除</summary>
+<div class="detail-content">
+<p>當你主動分享或匯出時，App 會將檔案交給你選擇的應用程式或儲存位置。SSH 設定可能包含明文密碼或私密金鑰。接收者可以保留副本，刪除本機設定無法撤銷對方的存取權。若憑證外洩，請變更密碼或從伺服器移除對應的公開金鑰。</p>
+<p>刪除設定可清除對應的本機設定。共用憑證和金鑰請在「更多 → 憑證與金鑰」另行刪除。匯出或分享的檔案可能包含登入資訊，請妥善保管。刪除本機資料不會清除原始檔案、已分享的副本或伺服器日誌。提供意見前請移除密碼、金鑰和其他敏感資訊。</p>
+</div>
+</details>
+</section>
+<h2 id="ios">iOS / iPadOS</h2>
 <section aria-label="隱私權概覽">
 <ul class="privacy-overview">
 <li><strong>沒有廣告或行為追蹤</strong><p>無需註冊 FerryPorts 帳號，也沒有內建廣告、廣告追蹤或使用行為分析服務。</p></li>
@@ -50,7 +81,7 @@
 </ul>
 </section>
 <section aria-labelledby="details-title">
-<h2 id="details-title">資料處理詳細資訊</h2>
+<h2 id="details-title">iOS 與 iPadOS 的資料處理詳細資訊</h2>
 <p class="muted">展開對應標題，了解儲存內容、第三方服務和刪除範圍。</p>
 <details class="privacy-detail">
 <summary>儲存在裝置上的資料</summary>
@@ -87,6 +118,9 @@
 <p>你可以刪除單筆連線記錄或清空記錄。刪除設定會清理關聯的加密設定檔案、連線記錄及檔案金鑰。解除安裝 App 後，部分金鑰可能仍留在裝置上。App 的本機刪除操作不會刪除伺服器端記錄、你自行儲存的副本或發佈到其他平台的內容。</p>
 </div>
 </details>
+</section>
+<section aria-labelledby="website">
+<h2 id="website">網站與聯絡資訊（所有平台）</h2>
 <details class="privacy-detail">
 <summary>瀏覽網站或聯絡我們時，會用到哪些資訊？</summary>
 <div class="detail-content">

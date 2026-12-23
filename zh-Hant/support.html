@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="在 iPhone 上設定 frp Visitor 或 SSH 連接埠轉送。排解 frps 登入失敗、已連線卻無法開啟網頁、切換網路後斷線等問題。">
+<meta name="description" content="在手機上設定 frp Visitor 或 SSH 連接埠轉送。排解 frps 登入失敗、已連線卻無法開啟網頁、切換網路後斷線等問題。">
 <title>frp 與 SSH 設定和連線疑難排解 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh-Hant/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="frp 與 SSH 設定和連線疑難排解 · FerryPorts">
-<meta property="og:description" content="在 iPhone 上設定 frp Visitor 或 SSH 連接埠轉送。排解 frps 登入失敗、已連線卻無法開啟網頁、切換網路後斷線等問題。">
+<meta property="og:description" content="在手機上設定 frp Visitor 或 SSH 連接埠轉送。排解 frps 登入失敗、已連線卻無法開啟網頁、切換網路後斷線等問題。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh-Hant/support">
 <link rel="stylesheet" href="../style.css?v=protocol1">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/support">
@@ -52,6 +52,9 @@
 <li data-protocol="ssh"><a href="#ssh-jump">跳板機</a></li>
 <li><a href="#nas-tutorials">存取 NAS</a></li>
 <li><a href="#connection-troubleshooting">連線疑難排解</a></li>
+<li><a href="#background">背景執行</a></li>
+<li><a href="#notifications">Android 通知</a></li>
+<li><a href="#tile">快速設定方塊</a></li>
 <li><a href="#keys"><span data-protocol="frp">憑證與金鑰</span><span data-protocol="ssh">金鑰與登入資訊</span></a></li>
 <li><a href="#contact">聯絡與回饋</a></li>
 </ul>
@@ -59,32 +62,33 @@
 <h2 id="start">已有伺服器，如何新增連線？</h2>
 <p>在 FerryPorts 點「新增設定」，填寫名稱，依伺服器類型選擇通訊協定。</p>
 <p data-protocol="frp">填寫 frps 位址、連接埠與驗證資訊，新增並啟用至少一個 Visitor。</p>
-<p data-protocol="frp"><a href="frp-nas#step-3">在 iPhone 上設定 frp</a></p>
+<p data-protocol="frp"><a href="frp-nas#step-3">在手機上設定 frp</a></p>
 <p data-protocol="ssh">填寫登入資訊、核對主機金鑰指紋，新增並啟用本機連接埠轉送。</p>
 <p>儲存並啟用設定後，在設定詳細資料中查看狀態和記錄。</p>
 <section data-protocol="ssh">
 <h2 id="ssh-jump">如何透過跳板機登入內網主機？</h2>
-<p>用 FerryPorts 連接跳板機，再用 iPhone 上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。</p>
+<p>用 FerryPorts 連接跳板機，再用手機上的 SSH 用戶端登入內網主機。只要跳板機能連到目標連接埠，手機就不需要直接連入內網。</p>
 <p><a href="ssh-jump">查看跳板機設定範例</a></p>
 
 </section>
-<h2 id="nas-tutorials">家中沒有公用 IP，如何從 iPhone 存取 NAS？</h2>
-<p>準備一台有公用 IP 的 VPS 和一台能存取 NAS 的家用常開裝置。家中裝置和 iPhone 都主動連到這台 VPS，家中路由器無須開放連接埠。</p>
+<h2 id="nas-tutorials">家中沒有公用 IP，如何從手機存取 NAS？</h2>
+<p>準備一台有公用 IP 的 VPS 和一台能存取 NAS 的家用常開裝置。家中裝置和手機都主動連到這台 VPS，家中路由器無須開放連接埠。</p>
 <ul class="guide-links">
 <li data-protocol="frp"><a href="frp-nas">STCP 教學</a>在 VPS 上安裝 frps，在家中裝置上安裝 frpc。</li>
 <li data-protocol="ssh"><a href="ssh-nas">反向轉送教學</a>家中裝置和 VPS 已有 SSH 時，無須另裝轉送工具。教學也會說明如何用 systemd 在斷線後自動重新啟動通道。</li>
 </ul>
 <details class="faq-recovery">
 <summary>斷網或切換 Wi‑Fi／行動網路後，多久能恢復？</summary>
+<p>使用 Android 時，請先在設定詳細資訊中開啟自動重新連線。若關閉此選項，斷線後需手動重新連線。</p>
 <dl>
 <dt>家中斷網</dt>
 <dd data-protocol="frp">家中的 frpc 首次登入成功後，偵測到斷線就會嘗試重新登入並再次註冊代理。</dd>
 <dd data-protocol="ssh">依教學設定後，如果 VPS 持續沒有回應，家中的 SSH 程序約 30 秒後結束，systemd 再等 5 秒嘗試重新連線。</dd>
-<dt>iPhone 切換網路</dt>
+<dt>手機切換網路</dt>
 <dd data-protocol="frp">只要家中到 VPS 的連線仍在，就只需手機重新連線。FerryPorts 內建的 frpc 偵測到斷線會自動重新連線。</dd>
 <dd data-protocol="ssh">只要家中到 VPS 的連線仍在，就只需手機重新連線。FerryPorts 會自動重試，連續失敗時逐漸延長間隔。如果只能透過保活訊息判斷，光是偵測斷線就可能需要 45～60 秒。</dd>
 </dl>
-<p>實際恢復時間還取決於網路何時恢復、iOS 何時允許 App 執行。重新連線後可以重新整理網頁。中斷的下載能否續傳取決於 NAS 和下載工具。</p>
+<p>實際恢復時間還取決於網路何時恢復、系統何時允許 App 執行。重新連線後可以重新整理網頁。中斷的下載能否續傳取決於 NAS 和下載工具。</p>
 </details>
 
 <h2 id="connection-troubleshooting">連線失敗怎麼辦？</h2>
@@ -107,16 +111,47 @@
 <dd>檢查本機連接埠是否被占用，確認伺服器允許本機 TCP 轉送，並能存取設定中的目標位址和連接埠。</dd>
 </dl>
 </div>
-<details>
+<details id="background">
 <summary>切換到背景後連線中斷怎麼辦？</summary>
+<p><strong>Android</strong></p>
+<p>到「更多 → 執行設定 → 執行模式」選擇「標準背景」。若仍會斷線，請檢查網路，以及系統是否限制 FerryPorts 在背景執行。Android 版不需要位置權限。</p>
+<dl>
+<dt>僅限前景</dt>
+<dd>離開 App 或鎖定螢幕時會停止所有轉送，返回後需手動啟動。切換至此模式會清除所有開機連線選項及背景復原記錄。</dd>
+<dt>標準背景</dt>
+<dd>預設模式。切換 App 或鎖定螢幕後會繼續轉送，但系統休眠或省電限制仍可能中斷連線。</dd>
+<dt>持續執行</dt>
+<dd>建立連線時可短暫喚醒處理器，可能增加耗電。深度休眠仍可能中斷轉送。在此模式下可檢查背景限制和電池最佳化狀態，點「查看系統電池設定」調整。</dd>
+</dl>
+<p>在各組設定的詳細資訊頁面可分別開啟「斷線自動重連」與「開機自動連線」。重新啟動後，首次解鎖時才會嘗試連線。若不想在開機時連線，請關閉相應選項。</p>
+<p><strong>iOS / iPadOS</strong></p>
 <p><strong>我們建議允許 App 在背景使用位置資訊。</strong>打開 iOS「設定」→「隱私權與安全性」（舊版 iOS 為「隱私權」）→「定位服務」→「FerryPorts」，將存取權限設為「永遠」。如果暫時沒有「永遠」選項，請先在 App 內按提示允許定位，再回到設定查看。</p>
 <p>背景定位用於為作用中的連線記錄標註大致位置，也可能幫助連線在背景維持更久。App 能否持續執行仍受 iOS 排程和網路狀態影響，請避免從多工畫面強制關閉 App。若連線已中斷，可回到 App 查看狀態與記錄，並使用「立即重試」。</p>
 </details>
 
+<details id="notifications">
+<summary>如何透過 Android 通知查看連線狀態或停止轉送？</summary>
+<p>展開 FerryPorts 通知。只啟用一組設定時，通知會顯示目前狀態。啟用多組設定時，「已連線 1/2」表示兩組中有一組已連線，其餘狀態會另外列出。</p>
+<p>點「管理」開啟 App。若顯示「重新連線」，可點選重試。「全部停止」會停止目前所有轉送，並保留開機連線選項。</p>
+<p>若看不到通知，請到系統設定允許 FerryPorts 傳送通知。即使關閉通知，仍可在設定列表查看狀態，並到「更多 → 執行設定」點「全部停止」。</p>
+</details>
+<details id="tile">
+<summary>如何新增及使用 Android 快速設定方塊？</summary>
+<p>先在 App 內手動啟用要使用的設定。向下滑動展開系統快速設定，點選編輯，找到 FerryPorts 並加入常用區域。編輯方式可能因裝置而異。</p>
+<p>方塊亮起表示有設定已啟用。請查看通知或設定詳細資訊，確認是否已連線。點選亮起的方塊會停止全部轉送。</p>
+<p>點選未亮起的方塊會嘗試啟動上次手動連線時啟用的那幾組設定。螢幕鎖定時請先解鎖。如果沒有可復原的設定、使用「僅限前景」或系統限制背景啟動，請回到 App 手動啟用。</p>
+</details>
+
 <h2 id="keys"><span data-protocol="frp">憑證與金鑰</span><span data-protocol="ssh">金鑰與登入資訊</span></h2>
+<details id="android-files">
+<summary>如何在 Android 匯入憑證或匯出私密金鑰？</summary>
+<p>到「更多 → 憑證與金鑰」點「匯入檔案」，在系統檔案選擇器選取一或多個檔案。請在 SSH 設定編輯頁面匯入 SSH 私密金鑰。</p>
+<p>向左滑動檔案後點「輸出」，即可匯出憑證或私密金鑰。若要匯出 SSH 私密金鑰，請在已儲存的 SSH 設定中點「輸出私鑰」。匯出私密金鑰時須依系統提示驗證身分。若尚未設定安全螢幕鎖定方式，請先設定。</p>
+<p>在系統檔案選擇器選擇儲存位置並確認。請妥善保管匯出的檔案與密碼，避免將未加密的私密金鑰存放在共用資料夾。</p>
+</details>
 <details data-protocol="frp">
 <summary>如何匯入和使用 TLS 憑證與私鑰？</summary>
-<p>在「更多 → 憑證與金鑰 → 匯入檔案」中選取 PEM 憑證、私鑰或 CA 檔案，可一次選取多個。如果「檔案」的分享選單中有 FerryPorts，也可以直接選取。若系統提示安裝描述檔、開啟 Keynote 或找不到 FerryPorts，請從 App 內匯入，不必重新命名。</p>
+<p>在「更多 → 憑證與金鑰 → 匯入檔案」中選取 PEM 憑證、私鑰或 CA 檔案，可一次選取多個。在 iOS 上，如果「檔案」的分享選單中有 FerryPorts，也可以直接選取。若系統提示安裝描述檔、開啟 Keynote 或找不到 FerryPorts，請從 App 內匯入，不必重新命名。</p>
 <p>每個檔案上限為 1 MiB。匯入 .p12、.pfx 或受密碼保護的 PEM 檔案時，請輸入檔案密碼。沒有密碼就直接點「解鎖」。若有多張憑證，請核對名稱和有效期限後選擇一張。</p>
 <p>點按憑證或金鑰，在「套用至…」中選擇 Profile，即可覆寫對應的 TLS 設定。一般憑證、私鑰、CA 分別設定 <code>certFile</code>、<code>keyFile</code>、<code>trustedCaFile</code>。</p>
 <p>憑證與私鑰在同一個檔案時，<code>certFile</code> 和 <code>keyFile</code> 使用相同路徑。驗證伺服器用的 CA 憑證需另外匯入。</p>
@@ -124,7 +159,9 @@
 <details data-protocol="frp">
 <summary>如何更換或刪除憑證？私鑰存在哪裡？</summary>
 <p>向左滑動可重新命名或刪除；重新命名保留副檔名並同步 Profile 引用。以同名檔案替換後需重新啟動相關 Profile。</p>
-<p>私鑰存放在此裝置的系統鑰匙圈，不包含在 iCloud 或 Finder 備份中。換機前，向左滑動檔案，點「輸出」。在新裝置上匯入備份即可。只有憑證的檔案可直接儲存。</p>
+<p>Android 版會將私密金鑰加密儲存在 App 專用空間，不納入系統備份。</p>
+<p>在 iOS 上，私鑰存放在此裝置的系統鑰匙圈，不包含在 iCloud 或 Finder 備份中。</p>
+<p>換機前，向左滑動檔案，點「輸出」。在新裝置上匯入備份即可。只有憑證的檔案可直接儲存。</p>
 <p>輸出私鑰時需要驗證身分。請記好備份密碼，忘記後無法找回。若關閉密碼保護，取得檔案的人都能使用你的私鑰。</p>
 </details>
 <details data-protocol="ssh">
@@ -140,7 +177,8 @@
 </details>
 
 <h2 id="contact">回饋與隱私權問題</h2>
-<p>你可以透過 <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> 或傳送電子郵件至 <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a> 回饋問題。請附 App 版本、iOS 版本、重現步驟和已移除敏感資料的錯誤資訊。</p>
+<p>回報 Android 問題時，請提供裝置型號及 Android 版本。若在背景斷線，請註明執行模式、螢幕是否鎖定及電池最佳化狀態。</p>
+<p>你可以透過 <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> 或傳送電子郵件至 <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a> 回饋問題。請附 App 版本、系統版本、重現步驟和已移除敏感資料的錯誤資訊。</p>
 <p>GitHub Issues 公開可見；電子郵件直接傳送給作者，不會公開顯示。不要傳送伺服器驗證資訊、完整 TOML、私鑰、個人位置或含敏感資訊的記錄。涉及隱私權的問題建議透過電子郵件聯絡作者。</p>
 <p>資料儲存與刪除方式見<a href="../zh-Hant/privacy">隱私政策</a>。</p>
 </main>

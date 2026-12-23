@@ -17,6 +17,8 @@
       url.searchParams.set('protocol', 'ssh');
       history.replaceState(history.state, '', url);
     }
+    const target = document.getElementById(url.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
     const useSSH = url.searchParams.get('protocol') === 'ssh';
     (useSSH ? ssh : frp).checked = true;
     filterLegacyBrowsers();

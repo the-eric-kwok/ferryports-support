@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="用 FerryPorts 连接跳板机，再用 iPhone 上的 SSH 客户端登录内网主机。只要跳板机能访问目标端口，手机就不需要直连内网。">
-<title>在 iPhone 上通过 SSH 跳板机登录内网主机 · FerryPorts</title>
+<meta name="description" content="用 FerryPorts 连接跳板机，再用手机上的 SSH 客户端登录内网主机。只要跳板机能访问目标端口，手机就不需要直连内网。">
+<title>在手机上通过 SSH 跳板机登录内网主机 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh/ssh-jump">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="在 iPhone 上通过 SSH 跳板机登录内网主机 · FerryPorts">
-<meta property="og:description" content="用 FerryPorts 连接跳板机，再用 iPhone 上的 SSH 客户端登录内网主机。只要跳板机能访问目标端口，手机就不需要直连内网。">
+<meta property="og:title" content="在手机上通过 SSH 跳板机登录内网主机 · FerryPorts">
+<meta property="og:description" content="用 FerryPorts 连接跳板机，再用手机上的 SSH 客户端登录内网主机。只要跳板机能访问目标端口，手机就不需要直连内网。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh/ssh-jump">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-jump">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/zh/"},
     {"@type": "ListItem", "position": 2, "name": "使用支持", "item": "https://ferryports.erickk.app/zh/support"},
-    {"@type": "ListItem", "position": 3, "name": "在 iPhone 上通过 SSH 跳板机登录内网主机"}
+    {"@type": "ListItem", "position": 3, "name": "在手机上通过 SSH 跳板机登录内网主机"}
   ]
 }
 </script>
@@ -48,15 +48,16 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support?protocol=ssh#ssh-jump">返回使用支持</a></p>
-<h1>在 iPhone 上通过 SSH 跳板机登录内网主机</h1>
-<p>用 FerryPorts 连接跳板机，再用 iPhone 上的 SSH 客户端登录内网主机。只要跳板机能访问目标端口，手机就不需要直连内网。</p>
+<h1>在手机上通过 SSH 跳板机登录内网主机</h1>
+<p>用 FerryPorts 连接跳板机，再用手机上的 SSH 客户端登录内网主机。只要跳板机能访问目标端口，手机就不需要直连内网。</p>
+<p class="guide-platform">本教程适用于 iOS 和 Android。 <a href="../zh/#download">获取 FerryPorts</a></p>
 <h2 id="step-1">1. 连接跳板机</h2>
 <p>假设你有两组登录信息。跳板机是 <!--email_off--><code>relay@jump.example.net</code><!--/email_off-->，内网主机是 <!--email_off--><code>alice@10.0.0.20</code><!--/email_off-->。请换成自己的地址和账号，并确认跳板机允许你的账号向目标地址做本地 TCP 转发。</p>
 <ol>
 <li>在 FerryPorts 点「添加配置」，选择 SSH，名称可填 <code>Jump</code>。主机填 <code>jump.example.net</code>，端口填 <code>22</code>，用户名填 <code>relay</code>，选择跳板机账号的密码或密钥。</li>
 <li>通过管理员提供的可信渠道核对跳板机的主机密钥指纹，一致后再信任。</li>
 </ol>
-<h2 id="step-2">2. 把内网主机的 SSH 端口转到 iPhone</h2>
+<h2 id="step-2">2. 把内网主机的 SSH 端口转到手机</h2>
 <p>点「添加转发」，按下表填写。目标主机要填跳板机能访问的内网地址。如果在目标主机一栏填 <code>127.0.0.1</code>，连接就会回到跳板机自己。</p>
 <table>
 <tr><th scope="row">转发名称</th><td><code>private-ssh</code></td></tr>
@@ -67,13 +68,13 @@
 </table>
 <p>启用这条转发，保存并启动配置。保持 FerryPorts 连接，接下来在 SSH 客户端中操作。</p>
 <h2 id="step-3">3. 登录内网主机</h2>
-<p>在同一台 iPhone 的 SSH 客户端中新建连接。主机填 <code>127.0.0.1</code>，端口填 <code>2222</code>，用户名填 <code>alice</code>，使用内网主机的密码或密钥。支持命令行的客户端也可以执行以下命令。</p>
+<p>在同一台手机的 SSH 客户端中新建连接。主机填 <code>127.0.0.1</code>，端口填 <code>2222</code>，用户名填 <code>alice</code>，使用内网主机的密码或密钥。支持命令行的客户端也可以执行以下命令。</p>
 <pre><!--email_off--><code>ssh -p 2222 alice@127.0.0.1</code><!--/email_off--></pre>
 <p>首次登录时，请单独核对内网主机的指纹。登录后运行 <code>hostname</code>，确认显示的是目标主机的名称。FerryPorts 负责转发，客户端无需再设置 ProxyJump。</p>
 <h2 id="troubleshooting">跳板机已连接，为什么还登录不了？</h2>
 <p>如果本机端口被占用，把转发和客户端中的 <code>2222</code> 一起改成空闲端口。如果连接超时或被拒绝，请确认跳板机能访问 <code>10.0.0.20:22</code>，并检查转发权限。若已提示输入密码，检查内网账号 <code>alice</code> 的凭据。</p>
 <h2 id="web">如果只想访问内网网页呢？</h2>
-<p>假设内网主机还提供 HTTP 服务 <code>10.0.0.20:8080</code>。在同一配置中另加一条转发，本地地址填 <code>127.0.0.1</code>，本机端口填 <code>18080</code>，目标主机填 <code>10.0.0.20</code>，目标端口填 <code>8080</code>。保存并启用后，在 Safari 打开 <code>http://127.0.0.1:18080</code>。</p>
+<p>假设内网主机还提供 HTTP 服务 <code>10.0.0.20:8080</code>。在同一配置中另加一条转发，本地地址填 <code>127.0.0.1</code>，本机端口填 <code>18080</code>，目标主机填 <code>10.0.0.20</code>，目标端口填 <code>8080</code>。保存并启用后，在浏览器打开 <code>http://127.0.0.1:18080</code>。</p>
 <div class="related"><a href="support?protocol=ssh#connection-troubleshooting">连接排查</a> · <a href="support?protocol=ssh#ssh-jump">如何通过 SSH 跳板机登录内网主机？</a></div>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh/support?protocol=ssh#contact">联系与反馈</a></footer>

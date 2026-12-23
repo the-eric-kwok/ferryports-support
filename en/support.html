@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Set up an frp visitor or SSH port forwarding on iPhone. Fix frps sign-in errors, pages that won’t load after connecting, and disconnects when switching networks.">
+<meta name="description" content="Set up an frp visitor or SSH port forwarding on your phone. Fix frps sign-in errors, pages that won’t load after connecting, and disconnects when switching networks.">
 <title>frp and SSH setup and troubleshooting · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/en/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="frp and SSH setup and troubleshooting · FerryPorts">
-<meta property="og:description" content="Set up an frp visitor or SSH port forwarding on iPhone. Fix frps sign-in errors, pages that won’t load after connecting, and disconnects when switching networks.">
+<meta property="og:description" content="Set up an frp visitor or SSH port forwarding on your phone. Fix frps sign-in errors, pages that won’t load after connecting, and disconnects when switching networks.">
 <meta property="og:url" content="https://ferryports.erickk.app/en/support">
 <link rel="stylesheet" href="../style.css?v=protocol1">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/support">
@@ -52,6 +52,9 @@
 <li data-protocol="ssh"><a href="#ssh-jump">Jump host</a></li>
 <li><a href="#nas-tutorials">Home NAS</a></li>
 <li><a href="#connection-troubleshooting">Troubleshooting</a></li>
+<li><a href="#background">Background connections</a></li>
+<li><a href="#notifications">Android notifications</a></li>
+<li><a href="#tile">Quick Settings</a></li>
 <li><a href="#keys"><span data-protocol="frp">Certificates and keys</span><span data-protocol="ssh">Keys and credentials</span></a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
@@ -59,32 +62,33 @@
 <h2 id="start">How do I connect to an existing server?</h2>
 <p>Tap Add Configuration in FerryPorts, enter a name and choose the protocol your server uses.</p>
 <p data-protocol="frp">Enter the frps address, port and authentication details. Add and enable at least one visitor.</p>
-<p data-protocol="frp"><a href="frp-nas#step-3">Set up frp on your iPhone</a></p>
+<p data-protocol="frp"><a href="frp-nas#step-3">Set up frp on your phone</a></p>
 <p data-protocol="ssh">Enter your login details, verify the host key fingerprint and add an enabled local port forward.</p>
 <p>Save and enable the configuration. Open its details to check the status and logs.</p>
 <section data-protocol="ssh">
 <h2 id="ssh-jump">How do I log in to a private host through a jump host?</h2>
-<p>Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your iPhone. Only the jump host needs to reach the private service.</p>
+<p>Connect FerryPorts to the jump host, then sign in to the private host with an SSH client on your phone. Only the jump host needs to reach the private service.</p>
 <p><a href="ssh-jump">See the jump host setup</a></p>
 
 </section>
 <h2 id="nas-tutorials">How can I reach my NAS without a public IP at home?</h2>
-<p>You need a VPS with a public IP and an always-on device that can reach your NAS. Both the home device and your iPhone connect out to the VPS, so you can leave inbound ports closed on your home router.</p>
+<p>You need a VPS with a public IP and an always-on device that can reach your NAS. Both the home device and your phone connect out to the VPS, so you can leave inbound ports closed on your home router.</p>
 <ul class="guide-links">
 <li data-protocol="frp"><a href="frp-nas">STCP guide</a>Install frps on the VPS and frpc on a device at home.</li>
 <li data-protocol="ssh"><a href="ssh-nas">Reverse forwarding guide</a>If both devices already have SSH, you can use it without installing extra forwarding software. The guide shows how to restart the tunnel automatically with systemd.</li>
 </ul>
 <details class="faq-recovery">
 <summary>How long does recovery take after an outage or a switch between Wi‑Fi and cellular?</summary>
+<p>On Android, enable automatic reconnection in the configuration details. If it is off, reconnect manually after a drop.</p>
 <dl>
 <dt>Home internet outage</dt>
 <dd data-protocol="frp">After its first successful login, frpc tries to log back in and register the proxy again when it detects a disconnect.</dd>
 <dd data-protocol="ssh">With these settings, the home SSH process exits after about 30 seconds of silence from the VPS. systemd waits another 5 seconds before restarting it.</dd>
-<dt>Network change on iPhone</dt>
-<dd data-protocol="frp">If the home connection stays up, only the iPhone needs to reconnect. The built-in frpc reconnects when it detects a drop.</dd>
-<dd data-protocol="ssh">If the home connection stays up, only the iPhone needs to reconnect. FerryPorts retries automatically, increasing the delay after repeated failures. Detection alone can take 45–60 seconds if it has to rely on keepalives.</dd>
+<dt>Network change on your phone</dt>
+<dd data-protocol="frp">If the home connection stays up, only the phone needs to reconnect. The built-in frpc reconnects when it detects a drop.</dd>
+<dd data-protocol="ssh">If the home connection stays up, only the phone needs to reconnect. FerryPorts retries automatically, increasing the delay after repeated failures. Detection alone can take 45–60 seconds if it has to rely on keepalives.</dd>
 </dl>
-<p>Recovery also depends on when the network returns and when iOS lets the app run. Refresh the page after reconnection. Resuming an interrupted download depends on the NAS and the client.</p>
+<p>Recovery also depends on when the network returns and when the system lets the app run. Refresh the page after reconnection. Resuming an interrupted download depends on the NAS and the client.</p>
 </details>
 
 <h2 id="connection-troubleshooting">What if my connection fails?</h2>
@@ -107,16 +111,47 @@
 <dd>Check for a local port conflict. Make sure the server allows local TCP forwarding and can reach the target host and port.</dd>
 </dl>
 </div>
-<details>
+<details id="background">
 <summary>What if the connection drops in the background?</summary>
+<p><strong>Android</strong></p>
+<p>Go to More → Runtime Settings → Run Mode and choose Standard Background. If connections still drop, check the network and any system restrictions on background activity for FerryPorts. Android does not require location access.</p>
+<dl>
+<dt>Foreground Only</dt>
+<dd>Leaving the app or locking the screen stops all forwarding. Restart connections manually when you return. Switching to this mode clears all Connect on Boot selections and background recovery records.</dd>
+<dt>Standard Background</dt>
+<dd>The default mode keeps forwarding when you switch apps or lock the screen. Sleep and battery restrictions can still interrupt connections.</dd>
+<dt>Persistent Mode</dt>
+<dd>FerryPorts can briefly keep the processor awake while connecting. This may use more battery. Deep sleep can still interrupt forwarding. In this mode, check background restrictions and battery optimization, then tap Open Battery Settings to make changes.</dd>
+</dl>
+<p>In each configuration, you can turn on Reconnect Automatically and Connect on Boot separately. After a restart, FerryPorts attempts to connect when you first unlock the device. Turn off Connect on Boot to prevent this.</p>
+<p><strong>iOS / iPadOS</strong></p>
 <p><strong>We recommend allowing background location access for FerryPorts.</strong> Open iOS Settings → Privacy &amp; Security (Privacy on older iOS versions) → Location Services → FerryPorts, then select Always. If Always is not available yet, grant location access when prompted in the app, then check Settings again.</p>
 <p>Background location labels active connection records with approximate locations and may help connections stay active longer in the background. The app’s ability to remain running still depends on iOS scheduling and network conditions. Avoid force quitting the app from the app switcher. If a connection drops, return to the app, review its status and logs, and use Retry Now.</p>
 </details>
 
+<details id="notifications">
+<summary>How do I check connections or stop forwarding from an Android notification?</summary>
+<p>Expand the FerryPorts notification. For one configuration, it shows the current status. With multiple configurations, Connected 1/2 means one of two is connected. Other states appear below.</p>
+<p>Tap Manage to open the app. When Reconnect appears, tap it to retry. Stop All ends all current forwarding and keeps your Connect on Boot selections.</p>
+<p>If the notification is missing, allow notifications for FerryPorts in system settings. With notifications off, check the configuration list for status or go to More → Runtime Settings → Stop All.</p>
+</details>
+<details id="tile">
+<summary>How do I add and use the Android Quick Settings tile?</summary>
+<p>Start the configurations you want in FerryPorts. Swipe down to expand Quick Settings, tap Edit and add FerryPorts to the active tiles. The steps may vary by device.</p>
+<p>A highlighted tile means at least one configuration is enabled. Check the notification or configuration details to see if it connected. Tap the highlighted tile to stop all forwarding.</p>
+<p>Tap the inactive tile to try starting the set of configurations that was enabled the last time you manually started a connection. Unlock the device if prompted. If there is no saved set, Foreground Only is selected or Android blocks a background start, start the connections in the app.</p>
+</details>
+
 <h2 id="keys"><span data-protocol="frp">Certificates and keys</span><span data-protocol="ssh">Keys and credentials</span></h2>
+<details id="android-files">
+<summary>How do I import certificates or export private keys on Android?</summary>
+<p>Go to More → Certificates and Keys → Import Files. Select one or more files in the system file picker. For SSH private keys, import from the SSH configuration editor instead.</p>
+<p>To export a certificate or private key, swipe left on the file and tap Export. For SSH, tap Export Private Key in the saved configuration. Follow the system prompt to verify your identity when exporting a private key. Set up a secure screen lock first if needed.</p>
+<p>Choose a destination in the system file picker and confirm. Keep the exported file and password safe. Avoid saving unencrypted private keys in shared folders.</p>
+</details>
 <details data-protocol="frp">
 <summary>How do I import and use TLS certificates and private keys?</summary>
-<p>Go to More → Certificates and Keys → Import Files to select one or more PEM certificates, private keys or CA files. You can also choose FerryPorts if it appears in the Files share sheet. If iOS prompts you to install a profile, opens Keynote or doesn’t list FerryPorts, import from within the app. You don’t need to rename the file.</p>
+<p>Go to More → Certificates and Keys → Import Files to select one or more PEM certificates, private keys or CA files. On iOS, you can also choose FerryPorts if it appears in the Files share sheet. If iOS prompts you to install a profile, opens Keynote or doesn’t list FerryPorts, import from within the app. You don’t need to rename the file.</p>
 <p>Each file can be up to 1 MiB. For .p12, .pfx or password-protected PEM files, enter the file password. If there is no password, tap Unlock with the field empty. If several certificates appear, check their names and dates before choosing one.</p>
 <p>Tap a certificate or key and select a profile in Apply to… to replace its corresponding TLS setting. Certificates, private keys and CA files configure <code>certFile</code>, <code>keyFile</code> and <code>trustedCaFile</code> respectively.</p>
 <p>When one file contains both the certificate and key, use the same path for <code>certFile</code> and <code>keyFile</code>. Import the CA certificate for verifying the server separately.</p>
@@ -124,7 +159,9 @@
 <details data-protocol="frp">
 <summary>How do I manage certificates and where are private keys stored?</summary>
 <p>Swipe left to rename or delete. Renaming preserves the extension and updates profile references. Restart affected profiles after replacing a file.</p>
-<p>Private keys are stored in the Keychain on this device and excluded from iCloud and Finder backups. Before switching devices, swipe left on a file and tap Export. Import the backup on your new device. A certificate without a private key can be saved directly.</p>
+<p>On Android, private keys are encrypted in app storage and excluded from system backups.</p>
+<p>On iOS, private keys are stored in the Keychain on this device and excluded from iCloud and Finder backups. </p>
+<p>Before switching devices, swipe left on a file and tap Export. Import the backup on your new device. A certificate without a private key can be saved directly.</p>
 <p>Verify your identity to export a private key. Keep your backup password safe. It cannot be recovered. If you turn off password protection, anyone with the file can use your key.</p>
 </details>
 <details data-protocol="ssh">
@@ -140,7 +177,8 @@
 </details>
 
 <h2 id="contact">Feedback and privacy questions</h2>
-<p>Send feedback through <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> or email <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a>. GitHub Issues are public; email goes directly to the author and is not displayed publicly. Include your app and iOS versions, reproduction steps, and sanitized errors. Never post credentials, full configurations, private keys, personal locations, or sensitive logs. For privacy questions, please contact the author by email. See our <a href="../en/privacy">Privacy Policy</a> for storage and deletion information.</p>
+<p>For Android issues, include the device model and Android version. For background disconnects, also tell us the run mode, whether the screen was locked and whether battery optimization was on.</p>
+<p>Send feedback through <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> or email <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a>. GitHub Issues are public; email goes directly to the author and is not displayed publicly. Include your app and operating system versions, reproduction steps, and sanitized errors. Never post credentials, full configurations, private keys, personal locations, or sensitive logs. For privacy questions, please contact the author by email. See our <a href="../en/privacy">Privacy Policy</a> for storage and deletion information.</p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">Contact & feedback</a></footer>
 </body>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts で踏み台に接続し、iPhone の SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、iPhone を内部ネットワークに直接つなぐ必要はありません。">
-<title>iPhone から SSH 踏み台経由で内部ホストにログインする · FerryPorts</title>
+<meta name="description" content="FerryPorts で踏み台に接続し、スマートフォンの SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、スマートフォンを内部ネットワークに直接つなぐ必要はありません。">
+<title>スマートフォンから SSH 踏み台経由で内部ホストにログインする · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ja/ssh-jump">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="iPhone から SSH 踏み台経由で内部ホストにログインする · FerryPorts">
-<meta property="og:description" content="FerryPorts で踏み台に接続し、iPhone の SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、iPhone を内部ネットワークに直接つなぐ必要はありません。">
+<meta property="og:title" content="スマートフォンから SSH 踏み台経由で内部ホストにログインする · FerryPorts">
+<meta property="og:description" content="FerryPorts で踏み台に接続し、スマートフォンの SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、スマートフォンを内部ネットワークに直接つなぐ必要はありません。">
 <meta property="og:url" content="https://ferryports.erickk.app/ja/ssh-jump">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-jump">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/ja/"},
     {"@type": "ListItem", "position": 2, "name": "サポート", "item": "https://ferryports.erickk.app/ja/support"},
-    {"@type": "ListItem", "position": 3, "name": "iPhone から SSH 踏み台経由で内部ホストにログインする"}
+    {"@type": "ListItem", "position": 3, "name": "スマートフォンから SSH 踏み台経由で内部ホストにログインする"}
   ]
 }
 </script>
@@ -48,15 +48,16 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support?protocol=ssh#ssh-jump">サポートに戻る</a></p>
-<h1>iPhone から SSH 踏み台経由で内部ホストにログインする</h1>
-<p>FerryPorts で踏み台に接続し、iPhone の SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、iPhone を内部ネットワークに直接つなぐ必要はありません。</p>
+<h1>スマートフォンから SSH 踏み台経由で内部ホストにログインする</h1>
+<p>FerryPorts で踏み台に接続し、スマートフォンの SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、スマートフォンを内部ネットワークに直接つなぐ必要はありません。</p>
+<p class="guide-platform">iOS と Android の両方で使える手順です。 <a href="../ja/#download">FerryPorts を入手</a></p>
 <h2 id="step-1">1. 踏み台に接続する</h2>
 <p>例では踏み台に <!--email_off--><code>relay@jump.example.net</code><!--/email_off-->、内部ホストに <!--email_off--><code>alice@10.0.0.20</code><!--/email_off--> を使います。実際のアドレスとアカウントに置き換えてください。踏み台のアカウントで接続先へのローカル TCP 転送が許可されていることを確認します。</p>
 <ol>
 <li>FerryPorts で「設定を追加」をタップし、SSH を選びます。設定名を <code>Jump</code> とし、ホストに <code>jump.example.net</code>、ポートに <code>22</code>、ユーザー名に <code>relay</code> を入力します。踏み台のパスワードまたは鍵を使います。</li>
 <li>信頼できる経路で管理者から入手した踏み台のホスト鍵の指紋と照合し、一致した場合のみ「信頼」をタップします。</li>
 </ol>
-<h2 id="step-2">2. 内部ホストの SSH ポートを iPhone に転送する</h2>
+<h2 id="step-2">2. 内部ホストの SSH ポートをスマートフォンに転送する</h2>
 <p>「転送を追加」をタップし、下表のとおりに入力します。転送先ホストには踏み台から到達できる内部アドレスを指定します。<code>127.0.0.1</code> を指定すると踏み台自身に接続されます。</p>
 <table>
 <tr><th scope="row">転送名</th><td><code>private-ssh</code></td></tr>
@@ -67,13 +68,13 @@
 </table>
 <p>転送を有効にし、設定を保存して接続します。FerryPorts の接続を維持したまま SSH クライアントに切り替えます。</p>
 <h2 id="step-3">3. 内部ホストにログインする</h2>
-<p>同じ iPhone の SSH クライアントで接続を追加します。ホストは <code>127.0.0.1</code>、ポートは <code>2222</code>、ユーザー名は <code>alice</code> です。内部ホストのパスワードまたは鍵を使います。コマンドを実行できる場合は次の方法でも接続できます。</p>
+<p>同じスマートフォンの SSH クライアントで接続を追加します。ホストは <code>127.0.0.1</code>、ポートは <code>2222</code>、ユーザー名は <code>alice</code> です。内部ホストのパスワードまたは鍵を使います。コマンドを実行できる場合は次の方法でも接続できます。</p>
 <pre><!--email_off--><code>ssh -p 2222 alice@127.0.0.1</code><!--/email_off--></pre>
 <p>初回は内部ホストの指紋を別途確認してください。ログイン後に <code>hostname</code> を実行し、接続先の名前を確認します。転送は FerryPorts が行うため、クライアントで ProxyJump を設定する必要はありません。</p>
 <h2 id="troubleshooting">踏み台に接続できてもログインできない場合は？</h2>
 <p>ポートが使用中なら転送とクライアントの <code>2222</code> を同じ空きポートに変更します。タイムアウトや接続拒否の場合は踏み台から <code>10.0.0.20:22</code> に接続できるか、転送が許可されているかを確認します。パスワードを求められたら内部ホストの <code>alice</code> の認証情報を確認します。</p>
 <h2 id="web">内部のウェブページだけを開くには？</h2>
-<p>HTTP サービスが <code>10.0.0.20:8080</code> にある場合は同じ設定に転送を追加します。ローカルアドレスを <code>127.0.0.1</code>、ローカルポートを <code>18080</code>、転送先ホストを <code>10.0.0.20</code>、転送先ポートを <code>8080</code> に設定します。保存して有効にし、Safari で <code>http://127.0.0.1:18080</code> を開きます。</p>
+<p>HTTP サービスが <code>10.0.0.20:8080</code> にある場合は同じ設定に転送を追加します。ローカルアドレスを <code>127.0.0.1</code>、ローカルポートを <code>18080</code>、転送先ホストを <code>10.0.0.20</code>、転送先ポートを <code>8080</code> に設定します。保存して有効にし、ブラウザで <code>http://127.0.0.1:18080</code> を開きます。</p>
 <div class="related"><a href="support?protocol=ssh#connection-troubleshooting">接続の問題</a> · <a href="support?protocol=ssh#ssh-jump">SSH 踏み台経由で内部ホストにログインするには？</a></div>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support?protocol=ssh#contact">お問い合わせとフィードバック</a></footer>

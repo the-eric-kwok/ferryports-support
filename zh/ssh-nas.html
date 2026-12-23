@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="家里没有公网 IP？用 OpenSSH 将家中的 NAS 连接到 VPS，再用 FerryPorts 在 iPhone 上转发端口，通过 Safari 打开 NAS 管理页。">
-<title>在 iPhone 上用 SSH 反向转发访问 NAS · FerryPorts</title>
+<meta name="description" content="家里没有公网 IP？用 OpenSSH 将家中的 NAS 连接到 VPS，再用 FerryPorts 在手机上转发端口，通过浏览器打开 NAS 管理页。">
+<title>在手机上用 SSH 反向转发访问 NAS · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh/ssh-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="在 iPhone 上用 SSH 反向转发访问 NAS · FerryPorts">
-<meta property="og:description" content="家里没有公网 IP？用 OpenSSH 将家中的 NAS 连接到 VPS，再用 FerryPorts 在 iPhone 上转发端口，通过 Safari 打开 NAS 管理页。">
+<meta property="og:title" content="在手机上用 SSH 反向转发访问 NAS · FerryPorts">
+<meta property="og:description" content="家里没有公网 IP？用 OpenSSH 将家中的 NAS 连接到 VPS，再用 FerryPorts 在手机上转发端口，通过浏览器打开 NAS 管理页。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh/ssh-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-nas">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/zh/"},
     {"@type": "ListItem", "position": 2, "name": "使用支持", "item": "https://ferryports.erickk.app/zh/support"},
-    {"@type": "ListItem", "position": 3, "name": "在 iPhone 上用 SSH 反向转发访问 NAS"}
+    {"@type": "ListItem", "position": 3, "name": "在手机上用 SSH 反向转发访问 NAS"}
   ]
 }
 </script>
@@ -48,16 +48,17 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support?protocol=ssh#nas-tutorials">返回使用支持</a></p>
-<h1>在 iPhone 上用 SSH 反向转发访问 NAS</h1>
-<p>家里没有公网 IP 时，可以让家中的常开设备主动连接一台公网 VPS。iPhone 也连到这台 VPS，就能通过它打开 NAS 网页。家里的路由器无需开放端口。</p>
+<h1>在手机上用 SSH 反向转发访问 NAS</h1>
+<p>家里没有公网 IP 时，可以让家中的常开设备主动连接一台公网 VPS。手机也连到这台 VPS，就能通过它打开 NAS 网页。家里的路由器无需开放端口。</p>
+<p class="guide-platform">本教程适用于 iOS 和 Android。 <a href="../zh/#download">获取 FerryPorts</a></p>
 <p>下面以 Linux 和 OpenSSH 为例。请把 VPS 地址 <code>vps.example.net:22</code>、NAS 地址 <code>192.168.1.50:8080</code> 和家中设备的用户名 <code>homeuser</code> 换成实际值。</p>
 <details>
 <summary>已有能直连的 SSH 服务器？</summary>
-<p>如果 iPhone 可以直连一台能访问 NAS 的 SSH 服务器，可直接按<a href="#step-3">第 3 步</a>配置。使用那台服务器的登录信息，目标主机和端口改填 NAS 的 <code>192.168.1.50</code> 和 <code>8080</code>，跳过反向转发和 systemd 设置。</p>
+<p>如果手机可以直连一台能访问 NAS 的 SSH 服务器，可直接按<a href="#step-3">第 3 步</a>配置。使用那台服务器的登录信息，目标主机和端口改填 NAS 的 <code>192.168.1.50</code> 和 <code>8080</code>，跳过反向转发和 systemd 设置。</p>
 </details>
 
 <h2 id="step-1">1. 在 VPS 上设置两个 SSH 账号</h2>
-<p>在 VPS 上创建两个普通账号。家里的常开设备用 <code>nas-reverse</code> 把 NAS 网页转发到 VPS 的 <code>127.0.0.1:18081</code>。iPhone 用 <code>nas-iphone</code> 连接这个端口。两台设备分别生成密钥，公钥在接下来的步骤中登记。</p>
+<p>在 VPS 上创建两个普通账号。家里的常开设备用 <code>nas-reverse</code> 把 NAS 网页转发到 VPS 的 <code>127.0.0.1:18081</code>。手机用 <code>nas-mobile</code> 连接这个端口。两台设备分别生成密钥，公钥在接下来的步骤中登记。</p>
 <p><a href="../examples/nas-reverse-sshd.conf" download>下载 VPS 的 sshd 配置示例</a></p>
 <p>将下载文件里的两段 <code>Match User</code> 规则追加到 <code>/etc/ssh/sshd_config</code> 末尾。第一段限制家中设备能监听的地址和端口，第二段限制手机能连接的目标。防火墙只需为本例放行 <code>22/TCP</code>，<code>18081</code> 只在 VPS 本机监听。</p>
 <p>保留当前管理会话，运行 <code>sudo sshd -t</code>。校验通过后再重载 SSH 服务，Debian／Ubuntu 通常使用 <code>sudo systemctl reload ssh</code>。</p>
@@ -73,12 +74,12 @@
 <p>保持这条命令运行。在 VPS 管理会话中执行下面的命令，如果收到 NAS 返回的网页或跳转到登录页的响应，就可以继续。</p>
 <pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
 
-<h2 id="step-3">3. 在 iPhone 上添加本地转发</h2>
+<h2 id="step-3">3. 在手机上添加本地转发</h2>
 <ol>
-<li>在 FerryPorts 点「添加配置」，选择 SSH。主机填 <code>vps.example.net</code>，端口填 <code>22</code>，用户名填 <code>nas-iphone</code>，配置名称可填 <code>Home NAS</code>。</li>
-<li>认证方式选「公钥」。点「生成新密钥」，再点「复制公钥」。将复制的公钥追加到 VPS 上 <code>nas-iphone</code> 账号的 <code>~/.ssh/authorized_keys</code>。</li>
+<li>在 FerryPorts 点「添加配置」，选择 SSH。主机填 <code>vps.example.net</code>，端口填 <code>22</code>，用户名填 <code>nas-mobile</code>，配置名称可填 <code>Home NAS</code>。</li>
+<li>认证方式选「公钥」。点「生成新密钥」，再点「复制公钥」。将复制的公钥追加到 VPS 上 <code>nas-mobile</code> 账号的 <code>~/.ssh/authorized_keys</code>。</li>
 <li>点「获取主机密钥」，对照 VPS 管理控制台显示的指纹，确认一致后点「信任」。</li>
-<li>点「添加转发」。本地地址指 iPhone 自己，目标主机指 VPS 自己，所以两边都填 <code>127.0.0.1</code>，端口不同。</li>
+<li>点「添加转发」。本地地址指手机自己，目标主机指 VPS 自己，所以两边都填 <code>127.0.0.1</code>，端口不同。</li>
 </ol>
 <table>
 <tr><th scope="row">转发名称</th><td><code>nas-web</code></td></tr>
@@ -88,10 +89,10 @@
 <tr><th scope="row">目标端口</th><td><code>18081</code></td></tr>
 </table>
 
-<h2 id="step-4">4. 用 Safari 验证连接</h2>
-<p>保存并启用配置。在同一台 iPhone 上打开 Safari，访问 <code>http://127.0.0.1:18080</code>。看到家里的 NAS 网页或登录界面，就说明转发成功。</p>
-<p>如果 Safari 打不开网页，先核对本机端口 <code>18080</code>。通过 VPS 反向转发时，目标填 <code>127.0.0.1:18081</code>。直连 SSH 服务器时，目标填 NAS 的内网地址和端口，例如 <code>192.168.1.50:8080</code>，无需执行第 5 步。</p>
-<p>如果其他配置已占用 <code>18080</code>，请换一个空闲的本机端口，并同步修改 Safari 中的网址。</p>
+<h2 id="step-4">4. 用浏览器验证连接</h2>
+<p>保存并启用配置。在同一台手机上打开浏览器，访问 <code>http://127.0.0.1:18080</code>。看到家里的 NAS 网页或登录界面，就说明转发成功。</p>
+<p>如果浏览器打不开网页，先核对本机端口 <code>18080</code>。通过 VPS 反向转发时，目标填 <code>127.0.0.1:18081</code>。直连 SSH 服务器时，目标填 NAS 的内网地址和端口，例如 <code>192.168.1.50:8080</code>，无需执行第 5 步。</p>
+<p>如果其他配置已占用 <code>18080</code>，请换一个空闲的本机端口，并同步修改浏览器中的网址。</p>
 
 <h2 id="step-5">5. 让 SSH 隧道开机自启、断线重连</h2>
 <p>回到家中设备，在运行 <code>ssh -NT</code> 的终端按 <kbd>Ctrl</kbd>+<kbd>C</kbd>，释放 <code>18081</code>。接下来由 systemd 接管这条连接。</p>
@@ -102,7 +103,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS 持续无响应时，家中的 SSH 进程约 30 秒后退出，systemd 等 5 秒再启动它。VPS 上的 <code>ClientAliveInterval</code> 和 <code>ClientAliveCountMax</code> 用于清理失联的旧会话。</p>
-<p>网络恢复后，查看服务日志，在 VPS 重跑第 2 步的 <code>curl</code>，再刷新 Safari。若日志出现 <code>remote port forwarding failed</code>，检查旧隧道是否还占用 <code>18081</code>，以及 <code>PermitListen</code> 是否与 <code>-R</code> 的监听地址和端口一致。</p>
+<p>网络恢复后，查看服务日志，在 VPS 重跑第 2 步的 <code>curl</code>，再刷新浏览器。若日志出现 <code>remote port forwarding failed</code>，检查旧隧道是否还占用 <code>18081</code>，以及 <code>PermitListen</code> 是否与 <code>-R</code> 的监听地址和端口一致。</p>
 <div class="related"><a href="support?protocol=ssh#connection-troubleshooting">连接排查</a> · <a href="frp-nas">用 frp STCP 访问家中 NAS</a></div>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh/support?protocol=ssh#contact">联系与反馈</a></footer>

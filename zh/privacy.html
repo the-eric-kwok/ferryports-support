@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts 隐私政策：本机配置、连接记录、定位权限与服务器数据处理。">
+<meta name="description" content="了解 FerryPorts 在 Android、iOS 和 iPadOS 上如何保存配置和凭据、处理连接数据，以及如何删除本机数据。">
 <title>隐私政策 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh/privacy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="隐私政策 · FerryPorts">
-<meta property="og:description" content="FerryPorts 隐私政策：本机配置、连接记录、定位权限与服务器数据处理。">
+<meta property="og:description" content="了解 FerryPorts 在 Android、iOS 和 iPadOS 上如何保存配置和凭据、处理连接数据，以及如何删除本机数据。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh/privacy">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/privacy">
@@ -38,8 +38,39 @@
 <main id="content" tabindex="-1">
 <p class="eyebrow">隐私与数据</p>
 <h1>隐私政策</h1>
-<p class="muted">更新日期：2026 年 12 月 17 日</p>
-<p>FerryPorts 用于连接你自行选择的 frps 服务器。本政策适用于 App 和本支持网站。</p>
+<p class="muted">更新日期：2026 年 12 月 23 日</p>
+<p>FerryPorts 连接你选择的 frps 或 SSH 服务器。本政策适用于应用和本网站。</p>
+<section aria-labelledby="android">
+<h2 id="android">Android 版如何处理我的数据？</h2>
+<p>无需注册 FerryPorts 账号。Android 版不请求位置权限，不含广告或使用情况分析服务。</p>
+<details class="privacy-detail">
+<summary>本机存储与备份</summary>
+<div class="detail-content">
+<p>配置和登录凭据在本机加密保存。导入的证书和私钥保存在应用的专用空间。这些数据不参与 Android 系统备份。应用不会自动向开发者上传配置或运行日志。</p>
+<p>应用会记住你选择的运行模式，以及重启后要自动连接的配置。Android 版不记录位置轨迹，也不提供 iOS 版的连接历史地图。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>连接时会发送哪些数据？</summary>
+<div class="detail-content">
+<p>启动连接后，你指定的服务器会收到 IP 地址、连接时间、认证和转发所需的信息。根据协议和配置，这些信息可能包括用户名、主机名、客户端或会话标识、系统和版本信息。目标服务会收到你通过隧道发送的流量。DNS、OIDC 或 STUN 服务会按你的设置处理域名查询、认证请求或网络地址。SSH 连接已加密，frp 的传输保护取决于配置。请只连接可信服务器。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>后台运行和通知</summary>
+<div class="detail-content">
+<p>切换到其他应用后，隧道可以继续运行。系统通知可能在锁屏上显示连接状态。可从通知停止所有连接。若启用自动重连或开机连接，应用会按设置重新连接。要避免再次连接，请关闭相关选项。</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>导出、分享与删除</summary>
+<div class="detail-content">
+<p>分享或导出由你发起。应用会把文件交给你选择的应用或保存位置。SSH 配置可能包含明文密码或私钥。接收方可以保留副本，删除本机配置无法撤销对方的访问权限。若凭据泄露，请修改密码或从服务器移除对应公钥。</p>
+<p>删除配置可清除相应的本机配置。共用的证书和密钥请在「更多 → 证书与密钥」单独删除。导出或分享的文件可能包含凭据，请妥善保管。删除本机数据不会清除原文件、已分享的副本或服务器日志。反馈时请先删去密码、密钥和其他敏感信息。</p>
+</div>
+</details>
+</section>
+<h2 id="ios">iOS / iPadOS</h2>
 <section aria-label="隐私概要">
 <ul class="privacy-overview">
 <li><strong>没有广告或行为追踪</strong><p>无需注册 FerryPorts 账号，也没有内置广告、广告追踪或使用行为分析服务。</p></li>
@@ -50,7 +81,7 @@
 </ul>
 </section>
 <section aria-labelledby="details-title">
-<h2 id="details-title">数据处理详情</h2>
+<h2 id="details-title">iOS 与 iPadOS 的数据处理详情</h2>
 <p class="muted">展开对应标题，了解具体保存内容、第三方服务和删除范围。</p>
 <details class="privacy-detail">
 <summary>保存在设备上的数据</summary>
@@ -87,6 +118,9 @@
 <p>你可以删除单条连接记录或清空记录。删除配置会清理关联的加密配置文档、连接记录及文档密钥。卸载应用后，部分密钥可能仍留在设备上。App 的本机删除操作不会删除服务器端日志、你自行保存的副本或发布到其他平台的内容。</p>
 </div>
 </details>
+</section>
+<section aria-labelledby="website">
+<h2 id="website">网站与联系信息（所有平台）</h2>
 <details class="privacy-detail">
 <summary>访问网站或联系我们时，会用到哪些信息？</summary>
 <div class="detail-content">

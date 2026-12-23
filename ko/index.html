@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="iOS용 frp 클라이언트인 FerryPorts로 외부에서도 iPhone에서 집에 있는 NAS와 사내 웹사이트에 접속하세요. frpc를 별도로 설치할 필요가 없습니다.">
-<title>FerryPorts · 내부망 접속을 위한 iOS용 frp 클라이언트</title>
+<meta name="description" content="iPhone, iPad 또는 Android 기기에서 FerryPorts로 직접 운영하는 frps 또는 SSH 서버에 연결하세요. 집에 있는 NAS에 접속하고 개발 중인 사이트를 확인하거나 PC의 AI 코딩 도구를 사용할 수 있습니다.">
+<title>FerryPorts · iOS 및 Android용 frp 클라이언트와 SSH 터널</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ko/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="FerryPorts · 내부망 접속을 위한 iOS용 frp 클라이언트">
-<meta property="og:description" content="iOS용 frp 클라이언트인 FerryPorts로 외부에서도 iPhone에서 집에 있는 NAS와 사내 웹사이트에 접속하세요. frpc를 별도로 설치할 필요가 없습니다.">
+<meta property="og:title" content="FerryPorts · iOS 및 Android용 frp 클라이언트와 SSH 터널">
+<meta property="og:description" content="iPhone, iPad 또는 Android 기기에서 FerryPorts로 직접 운영하는 frps 또는 SSH 서버에 연결하세요. 집에 있는 NAS에 접속하고 개발 중인 사이트를 확인하거나 PC의 AI 코딩 도구를 사용할 수 있습니다.">
 <meta property="og:url" content="https://ferryports.erickk.app/ko/">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/">
@@ -44,17 +44,19 @@
 </div>
 </nav>
 <main class="home" id="content" tabindex="-1">
-<h1>iPhone으로 집이나 회사의 내부망에 접속하세요</h1>
-<p class="lead">외출 중에도 집에 있는 NAS의 파일을 열거나 사무실에서만 볼 수 있던 사내 웹사이트에 접속할 수 있습니다.</p>
-<p>FerryPorts는 iOS용 frp 클라이언트입니다. frp 또는 SSH를 통해 어디서든 집이나 회사의 내부망에 있는 서비스에 접속할 수 있습니다.</p>
-<p class="page-actions"><a href="https://apps.apple.com/us/app/ferryports/id6812227486"><picture><source srcset="app-store-badge-white.svg" media="(prefers-color-scheme: dark)"><img class="app-store-badge" src="app-store-badge-black.svg" width="130" height="40" alt="App Store에서 FerryPorts 다운로드"></picture></a><a class="button" href="../ko/support">지원받기</a><a href="../ko/privacy">데이터 처리 방식 알아보기</a><a href="../ko/frp">frp란 무엇인가요?</a></p>
-<h2>iPhone 연결 가이드</h2>
-<p><a href="frp-nas">iPhone에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기</a></p>
+<h1>스마트폰으로 집이나 회사의 내부망에 접속하세요</h1>
+<p class="lead">iPhone, iPad 또는 Android 기기에서 FerryPorts로 직접 운영하는 frps 또는 SSH 서버에 연결하세요. 집에 있는 NAS에 접속하고 개발 중인 사이트를 확인하거나 PC의 AI 코딩 도구를 사용할 수 있습니다.</p>
+<p>FerryPorts는 frpc를 내장하고 SSH 로컬 포트 포워딩을 지원합니다. 연결한 후 같은 기기의 브라우저나 다른 클라이언트에서 로컬 포트로 접속하세요.</p>
+<p class="stores" id="download"><a href="https://apps.apple.com/us/app/ferryports/id6812227486"><picture><source srcset="app-store-badge-white.svg" media="(prefers-color-scheme: dark)"><img class="app-store-badge" src="app-store-badge-black.svg" width="130" height="40" alt="App Store에서 FerryPorts 다운로드"></picture></a><a class="play-link" href="https://play.google.com/apps/testing/com.guoyaoming.ferryports" aria-describedby="testing">Google Play<small>Android 비공개 테스트</small></a></p>
+<p id="testing">Android 버전은 비공개 테스트 중입니다. 초대받은 Google 계정으로 테스트에 참여한 후 <a href="https://play.google.com/store/apps/details?id=com.guoyaoming.ferryports">Google Play</a>에서 설치하세요.</p>
+<p class="page-actions"><a class="button" href="../ko/support">지원받기</a><a href="../ko/privacy">데이터 처리 방식 알아보기</a><a href="../ko/frp">frp란 무엇인가요?</a></p>
+<h2>연결 가이드</h2>
+<p><a href="frp-nas">스마트폰에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기</a></p>
 <details>
 <summary>기타 연결 가이드</summary>
 <ul>
-<li><a href="ssh-nas">iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기</a></li>
-<li><a href="ssh-jump">iPhone에서 SSH 점프 호스트를 거쳐 내부 호스트에 로그인하기</a></li>
+<li><a href="ssh-nas">스마트폰에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기</a></li>
+<li><a href="ssh-jump">스마트폰에서 SSH 점프 호스트를 거쳐 내부 호스트에 로그인하기</a></li>
 </ul>
 </details>
 </main>

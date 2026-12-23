@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts 개인정보 처리방침: 기기 내 설정, 연결 기록, 위치 권한, 서버 데이터 처리.">
+<meta name="description" content="Android, iOS 및 iPadOS에서 FerryPorts가 설정과 인증 정보를 저장하고 연결 데이터를 처리하는 방식과 기기에서 데이터를 삭제하는 방법을 알아보세요.">
 <title>개인정보 처리방침 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ko/privacy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="개인정보 처리방침 · FerryPorts">
-<meta property="og:description" content="FerryPorts 개인정보 처리방침: 기기 내 설정, 연결 기록, 위치 권한, 서버 데이터 처리.">
+<meta property="og:description" content="Android, iOS 및 iPadOS에서 FerryPorts가 설정과 인증 정보를 저장하고 연결 데이터를 처리하는 방식과 기기에서 데이터를 삭제하는 방법을 알아보세요.">
 <meta property="og:url" content="https://ferryports.erickk.app/ko/privacy">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/privacy">
@@ -38,8 +38,39 @@
 <main id="content" tabindex="-1">
 <p class="eyebrow">개인정보 처리방침</p>
 <h1>개인정보 처리방침</h1>
-<p class="muted">최종 업데이트: 2026년 12월 17일.</p>
-<p>FerryPorts는 사용자가 선택한 frps 서버에 연결합니다. 이 방침은 앱과 이 지원 웹사이트에 적용됩니다.</p>
+<p class="muted">최종 업데이트: 2026년 12월 23일.</p>
+<p>FerryPorts는 직접 선택한 frps 또는 SSH 서버에 연결합니다. 이 방침은 앱과 이 웹사이트에 적용됩니다.</p>
+<section aria-labelledby="android">
+<h2 id="android">Android 앱은 내 데이터를 어떻게 처리하나요?</h2>
+<p>FerryPorts 계정이 필요하지 않습니다. Android 앱은 위치 권한을 요청하지 않으며 광고나 사용 분석 서비스를 포함하지 않습니다.</p>
+<details class="privacy-detail">
+<summary>기기 저장 및 백업</summary>
+<div class="detail-content">
+<p>설정과 인증 정보는 기기에서 암호화하여 저장합니다. 가져온 인증서와 개인 키는 앱 전용 공간에 저장합니다. 이 데이터는 Android 시스템 백업에서 제외됩니다. 앱은 설정이나 로그를 개발자에게 자동으로 전송하지 않습니다.</p>
+<p>재시작 후 선택한 연결을 복원할 수 있도록 실행 모드와 각 설정의 연결 옵션을 기기에 저장합니다. Android 버전은 이동 경로를 기록하지 않으며 iOS의 연결 기록 지도 기능을 제공하지 않습니다.</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>연결할 때 어떤 데이터가 전송되나요?</summary>
+<div class="detail-content">
+<p>연결하면 선택한 서버가 IP 주소, 연결 시각 및 인증과 전달에 필요한 정보를 받습니다. 설정과 프로토콜에 따라 사용자 이름, 호스트 이름, 클라이언트 또는 세션 ID, 운영체제 및 버전 정보가 포함될 수 있습니다. 터널을 통해 보낸 트래픽은 대상 서비스에 전달됩니다. 설정에 따라 DNS, OIDC 또는 STUN 서비스가 도메인 조회, 인증 요청 또는 네트워크 주소를 처리합니다. SSH 연결은 암호화됩니다. frp 통신 보호 방식은 설정에 따라 달라집니다. 신뢰할 수 있는 서버에만 연결하세요.</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>백그라운드 실행 및 알림</summary>
+<div class="detail-content">
+<p>다른 앱으로 전환해도 터널은 계속 작동할 수 있습니다. 잠금 화면에 연결 상태가 표시될 수 있습니다. 알림에서 모든 연결을 중지할 수 있습니다. 자동 재연결이나 기기 시작 시 연결을 원하지 않으면 해당 옵션을 끄세요.</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>내보내기, 공유 및 삭제</summary>
+<div class="detail-content">
+<p>직접 내보내거나 공유하면 선택한 앱이나 저장 위치로 파일이 전달됩니다. SSH 설정에는 평문 비밀번호나 개인 키가 포함될 수 있습니다. 수신자가 사본을 보관할 수 있어 기기에서 설정을 삭제해도 상대방의 접근 권한은 사라지지 않습니다. 인증 정보가 유출되면 비밀번호를 변경하거나 서버에서 해당 공개 키를 삭제하세요.</p>
+<p>설정을 삭제하면 기기에 저장된 해당 설정이 삭제됩니다. 공유 인증서와 키는 더 보기의 인증서 및 키 화면에서 별도로 삭제하세요. 내보내거나 공유한 파일에 인증 정보가 있을 수 있으니 안전하게 보관하세요. 기기에서 데이터를 삭제해도 원본 파일, 공유한 사본 및 서버 로그는 남습니다. 문의할 때는 비밀번호, 키 등 민감한 정보를 제거하세요.</p>
+</div>
+</details>
+</section>
+<h2 id="ios">iOS / iPadOS</h2>
 <section aria-label="개인정보 개요">
 <ul class="privacy-overview">
 <li><strong>광고나 사용 추적이 없습니다</strong><p>FerryPorts 계정은 필요하지 않습니다. 앱에는 광고, 광고 추적, 사용 분석 서비스가 없습니다.</p></li>
@@ -50,7 +81,7 @@
 </ul>
 </section>
 <section aria-labelledby="details-title">
-<h2 id="details-title">데이터 처리 방식</h2>
+<h2 id="details-title">iOS 및 iPadOS 데이터 처리 방식</h2>
 <p class="muted">각 제목을 펼치면 저장 방식, 제3자 서비스, 삭제의 한계를 자세히 확인할 수 있습니다.</p>
 <details class="privacy-detail">
 <summary>기기에 저장되는 데이터</summary>
@@ -86,6 +117,9 @@
 <p>개별 연결 기록을 삭제하거나 전체 기록을 지울 수 있습니다. 프로필을 삭제하면 해당 프로필의 암호화된 설정 문서, 연결 기록, 문서 키가 제거됩니다. 앱을 삭제해도 일부 키는 기기에 남을 수 있습니다. 키를 제거하려면 먼저 앱 안에서 프로필을 삭제하세요. 로컬 삭제는 서버 로그, 다른 곳에 저장한 복사본, 다른 플랫폼에 게시한 콘텐츠를 지우지 않습니다.</p>
 </div>
 </details>
+</section>
+<section aria-labelledby="website">
+<h2 id="website">웹사이트 및 문의 정보(모든 플랫폼 공통)</h2>
 <details class="privacy-detail">
 <summary>이 웹사이트를 방문하거나 문의할 때 어떤 정보가 사용되나요?</summary>
 <div class="detail-content">

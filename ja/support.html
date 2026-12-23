@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="iPhone で frp の Visitor や SSH ポート転送を設定する方法と、frps にログインできない、接続してもページが開かない、回線の切り替えで切断される場合の対処法を紹介します。">
+<meta name="description" content="スマートフォンで frp の Visitor や SSH ポート転送を設定する方法と、frps にログインできない、接続してもページが開かない、回線の切り替えで切断される場合の対処法を紹介します。">
 <title>frp と SSH の設定とトラブルシューティング · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ja/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="frp と SSH の設定とトラブルシューティング · FerryPorts">
-<meta property="og:description" content="iPhone で frp の Visitor や SSH ポート転送を設定する方法と、frps にログインできない、接続してもページが開かない、回線の切り替えで切断される場合の対処法を紹介します。">
+<meta property="og:description" content="スマートフォンで frp の Visitor や SSH ポート転送を設定する方法と、frps にログインできない、接続してもページが開かない、回線の切り替えで切断される場合の対処法を紹介します。">
 <meta property="og:url" content="https://ferryports.erickk.app/ja/support">
 <link rel="stylesheet" href="../style.css?v=protocol1">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/support">
@@ -52,6 +52,9 @@
 <li data-protocol="ssh"><a href="#ssh-jump">踏み台</a></li>
 <li><a href="#nas-tutorials">自宅の NAS</a></li>
 <li><a href="#connection-troubleshooting">接続の問題</a></li>
+<li><a href="#background">バックグラウンド動作</a></li>
+<li><a href="#notifications">Android の通知</a></li>
+<li><a href="#tile">クイック設定</a></li>
 <li><a href="#keys"><span data-protocol="frp">証明書と鍵</span><span data-protocol="ssh">鍵と認証情報</span></a></li>
 <li><a href="#contact">お問い合わせ</a></li>
 </ul>
@@ -59,32 +62,33 @@
 <h2 id="start">既存のサーバーに接続するには？</h2>
 <p>FerryPorts で「設定を追加」をタップし、名前を入力してサーバーに合うプロトコルを選びます。</p>
 <p data-protocol="frp">frps のアドレス、ポート、認証情報を入力し、Visitor を 1 つ以上追加して有効にします。</p>
-<p data-protocol="frp"><a href="frp-nas#step-3">iPhone で frp を設定する</a></p>
+<p data-protocol="frp"><a href="frp-nas#step-3">スマートフォンで frp を設定する</a></p>
 <p data-protocol="ssh">ログイン情報を入力し、ホスト鍵の指紋を照合してローカルポート転送を追加し、有効にします。</p>
 <p>保存して有効にすると詳細画面で状態やログを確認できます。</p>
 <section data-protocol="ssh">
 <h2 id="ssh-jump">踏み台経由で内部ホストにログインするには？</h2>
-<p>FerryPorts で踏み台に接続し、iPhone の SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、iPhone を内部ネットワークに直接つなぐ必要はありません。</p>
+<p>FerryPorts で踏み台に接続し、スマートフォンの SSH クライアントで内部ホストにログインします。踏み台から接続先にアクセスできれば、スマートフォンを内部ネットワークに直接つなぐ必要はありません。</p>
 <p><a href="ssh-jump">踏み台の設定例を見る</a></p>
 
 </section>
-<h2 id="nas-tutorials">自宅にグローバル IP がなくても iPhone から NAS に接続できますか？</h2>
-<p>グローバル IP のある VPS と、NAS にアクセスできる自宅の常時稼働端末を用意します。自宅の端末と iPhone の両方から VPS に接続するので、自宅のルーターでポートを開放する必要はありません。</p>
+<h2 id="nas-tutorials">自宅にグローバル IP がなくてもスマートフォンから NAS に接続できますか？</h2>
+<p>グローバル IP のある VPS と、NAS にアクセスできる自宅の常時稼働端末を用意します。自宅の端末とスマートフォンの両方から VPS に接続するので、自宅のルーターでポートを開放する必要はありません。</p>
 <ul class="guide-links">
 <li data-protocol="frp"><a href="frp-nas">STCP の設定手順</a>VPS に frps を、自宅の端末に frpc をインストールします。</li>
 <li data-protocol="ssh"><a href="ssh-nas">リモートポート転送の設定手順</a>自宅の端末と VPS に SSH があれば、転送用のソフトを追加せずに使えます。切断後に systemd でトンネルを自動的に再起動する方法も紹介します。</li>
 </ul>
 <details class="faq-recovery">
 <summary>回線の切断や Wi‑Fi とモバイル通信の切り替えから復旧するまでの時間は？</summary>
+<p>Android では、設定の詳細画面で自動再接続を有効にしてください。無効の場合は手動で再接続します。</p>
 <dl>
 <dt>自宅の回線が切れた場合</dt>
 <dd data-protocol="frp">初回ログインに成功した frpc は、切断を検知すると再ログインとプロキシの再登録を試みます。</dd>
 <dd data-protocol="ssh">設定例では VPS から応答がない状態が約 30 秒続くと自宅の SSH が終了し、5 秒後に systemd が再起動します。</dd>
-<dt>iPhone の回線が切り替わった場合</dt>
-<dd data-protocol="frp">自宅と VPS の接続が続いていれば、再接続するのは iPhone だけです。内蔵の frpc は切断を検知すると再接続します。</dd>
-<dd data-protocol="ssh">自宅と VPS の接続が続いていれば、再接続するのは iPhone だけです。FerryPorts は失敗が続くと間隔を延ばしながら自動で再試行します。応答確認だけで判断する場合は、切断の検知に 45～60 秒かかることがあります。</dd>
+<dt>スマートフォンの回線が切り替わった場合</dt>
+<dd data-protocol="frp">自宅と VPS の接続が続いていれば、再接続するのはスマートフォンだけです。内蔵の frpc は切断を検知すると再接続します。</dd>
+<dd data-protocol="ssh">自宅と VPS の接続が続いていれば、再接続するのはスマートフォンだけです。FerryPorts は失敗が続くと間隔を延ばしながら自動で再試行します。応答確認だけで判断する場合は、切断の検知に 45～60 秒かかることがあります。</dd>
 </dl>
-<p>復旧時間は回線の状態や iOS がアプリの実行を許可するタイミングにも左右されます。再接続後にページを再読み込みしてください。ダウンロードを再開できるかは NAS とクライアントによります。</p>
+<p>復旧時間は回線の状態や OS がアプリの実行を許可するタイミングにも左右されます。再接続後にページを再読み込みしてください。ダウンロードを再開できるかは NAS とクライアントによります。</p>
 </details>
 
 <h2 id="connection-troubleshooting">接続できないときは？</h2>
@@ -107,16 +111,47 @@
 <dd>ローカルポートの競合がないか、サーバーがローカル TCP 転送を許可し、転送先のホストとポートに接続できるかを確認します。</dd>
 </dl>
 </div>
-<details>
+<details id="background">
 <summary>バックグラウンドで接続が切れたときは？</summary>
+<p><strong>Android</strong></p>
+<p>「その他」→「動作設定」→「動作モード」で「標準バックグラウンド」を選びます。それでも切断される場合は、ネットワークと端末のバックグラウンド制限を確認してください。Android 版に位置情報の許可は不要です。</p>
+<dl>
+<dt>フォアグラウンドのみ</dt>
+<dd>アプリを離れるか画面をロックすると、すべての転送が停止します。戻ったら手動で接続してください。このモードに切り替えると、起動時の自動接続の選択とバックグラウンドでの復旧記録がすべて消去されます。</dd>
+<dt>標準バックグラウンド</dt>
+<dd>初期設定です。アプリを切り替えたり画面をロックしたりしても転送を続けます。端末のスリープや省電力設定で中断する場合があります。</dd>
+<dt>継続動作</dt>
+<dd>接続時にプロセッサのスリープを短時間防ぐため、電池の消費が増える場合があります。ディープスリープ中は転送が中断されることがあります。このモードではバックグラウンド制限と電池の最適化の状態を確認し、「バッテリー設定を開く」から変更できます。</dd>
+</dl>
+<p>各設定の詳細画面で「切断時に自動再接続」と「起動時に自動接続」を個別に選べます。再起動後は最初のロック解除時に接続を試みます。不要な場合は「起動時に自動接続」をオフにしてください。</p>
+<p><strong>iOS / iPadOS</strong></p>
 <p><strong>FerryPorts のバックグラウンドでの位置情報へのアクセスを許可することをお勧めします。</strong>iOS の「設定」→「プライバシーとセキュリティ」（旧バージョンの iOS では「プライバシー」）→「位置情報サービス」→「FerryPorts」を開き、「常に」を選択してください。「常に」がまだ表示されない場合は、アプリの確認画面で位置情報へのアクセスを許可してから、もう一度「設定」を確認してください。</p>
 <p>バックグラウンドの位置情報は、アクティブな接続記録におおよその位置を付けるために使用され、接続をバックグラウンドでより長く維持する助けにもなります。ただし、アプリが動作し続けられるかどうかは、iOS のスケジューリングとネットワークの状態に左右されます。アプリスイッチャーからアプリを強制終了しないでください。接続が切れた場合はアプリに戻り、状態とログを確認して「今すぐ再試行」を使ってください。</p>
 </details>
 
+<details id="notifications">
+<summary>Android の通知から接続状況を確認したり転送を停止したりするには？</summary>
+<p>FerryPorts の通知を展開します。設定が 1 件なら現在の状態が表示されます。複数の場合、「接続済み 1/2」は 2 件のうち 1 件が接続済みという意味です。残りの状態はその下に表示されます。</p>
+<p>「管理」でアプリが開きます。「再接続」が表示されている場合はタップして再試行できます。「すべて停止」は現在の転送をすべて停止します。起動時の自動接続の設定は残ります。</p>
+<p>通知が表示されない場合は、端末の設定で FerryPorts の通知を許可してください。通知がオフでも設定一覧で状態を確認でき、「その他」→「動作設定」→「すべて停止」で停止できます。</p>
+</details>
+<details id="tile">
+<summary>Android のクイック設定にタイルを追加して使うには？</summary>
+<p>アプリで使いたい設定を手動で開始します。画面上部から下にスワイプしてクイック設定を展開し、編集画面で FerryPorts を使用中のタイルに追加します。操作方法は端末によって異なります。</p>
+<p>タイルが点灯しているときは、有効な設定があります。接続できたかどうかは通知か設定の詳細画面で確認してください。点灯中にタップするとすべての転送が停止します。</p>
+<p>消灯中にタップすると、最後に手動で接続を開始した時点で有効だった設定をまとめて開始します。画面がロックされている場合は解除してください。復元する設定がない場合や「フォアグラウンドのみ」の場合、端末がバックグラウンド起動を制限する場合はアプリから開始してください。</p>
+</details>
+
 <h2 id="keys"><span data-protocol="frp">証明書と鍵</span><span data-protocol="ssh">鍵と認証情報</span></h2>
+<details id="android-files">
+<summary>Android で証明書を読み込んだり秘密鍵を書き出したりするには？</summary>
+<p>「その他」→「証明書と鍵」→「ファイルをインポート」を開き、端末のファイル選択画面でファイルを選びます。複数選択もできます。SSH 秘密鍵は SSH 設定の編集画面から読み込みます。</p>
+<p>証明書や秘密鍵を左にスワイプして「書き出す」をタップします。SSH の場合は保存済みの設定で「秘密鍵を書き出す」をタップします。秘密鍵の書き出しには端末での本人確認が必要です。画面ロックが未設定の場合は先に設定してください。</p>
+<p>端末のファイル選択画面で保存先を選び、確定します。ファイルとパスワードは安全に保管し、暗号化していない秘密鍵は共有フォルダに保存しないでください。</p>
+</details>
 <details data-protocol="frp">
 <summary>TLS 証明書と秘密鍵を読み込んで設定するには？</summary>
-<p>「その他」→「証明書と鍵」→「ファイルをインポート」で PEM 証明書、秘密鍵、CA ファイルを選びます。複数選択できます。「ファイル」の共有メニューに FerryPorts があれば、そこからも読み込めます。プロファイルのインストールを求められた場合や、Keynote が開く場合、FerryPorts が表示されない場合は、ファイル名を変えずにアプリ内から読み込んでください。</p>
+<p>「その他」→「証明書と鍵」→「ファイルをインポート」で PEM 証明書、秘密鍵、CA ファイルを選びます。複数選択できます。iOS では「ファイル」の共有メニューに FerryPorts があれば、そこからも読み込めます。プロファイルのインストールを求められた場合や、Keynote が開く場合、FerryPorts が表示されない場合は、ファイル名を変えずにアプリ内から読み込んでください。</p>
 <p>各ファイルの上限は 1 MiB です。.p12、.pfx またはパスワード付きの PEM ファイルを選んだら、ファイルのパスワードを入力します。パスワードがなければ空欄のまま「ロック解除」をタップします。証明書が複数ある場合は名前と有効期間を確認して選びます。</p>
 <p>証明書または鍵をタップし、「適用先…」でプロファイルを選択すると、対応する TLS 設定を置き換えられます。証明書、秘密鍵、CA ファイルはそれぞれ <code>certFile</code>、<code>keyFile</code>、<code>trustedCaFile</code> を設定します。</p>
 <p>証明書と秘密鍵が同じファイルにある場合は、<code>certFile</code> と <code>keyFile</code> に同じパスを指定します。サーバーの確認に使う CA 証明書は別途読み込んでください。</p>
@@ -124,7 +159,9 @@
 <details data-protocol="frp">
 <summary>証明書の管理方法と秘密鍵の保存場所は？</summary>
 <p>左にスワイプすると、名前の変更や削除ができます。名前を変更しても拡張子は維持され、プロファイルの参照も更新されます。ファイルを置き換えた後は、影響を受けるプロファイルを再起動してください。</p>
-<p>秘密鍵はこの端末のキーチェーンに保存され、iCloud や Finder のバックアップには含まれません。機種変更の前にファイルを左にスワイプし、「書き出す」をタップします。新しい端末でそのファイルを読み込みます。証明書のみの場合はそのまま保存できます。</p>
+<p>Android では秘密鍵をアプリ専用領域に暗号化して保存します。システムのバックアップには含まれません。</p>
+<p>iOS では秘密鍵はこの端末のキーチェーンに保存され、iCloud や Finder のバックアップには含まれません。</p>
+<p>機種変更の前にファイルを左にスワイプし、「書き出す」をタップします。新しい端末でそのファイルを読み込みます。証明書のみの場合はそのまま保存できます。</p>
 <p>秘密鍵の書き出しには本人確認が必要です。バックアップのパスワードは再発行できません。パスワード保護をオフにすると、ファイルを入手した人は誰でも秘密鍵を使えます。</p>
 </details>
 <details data-protocol="ssh">
@@ -140,7 +177,8 @@
 </details>
 
 <h2 id="contact">フィードバックとプライバシーに関するお問い合わせ</h2>
-<p><a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> またはメール <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a> でフィードバックをお送りください。GitHub Issues は公開されます。メールは作者に直接届き、公開されません。アプリと iOS のバージョン、再現手順、機密情報を除いたエラー内容を記載してください。認証情報、設定全体、秘密鍵、個人の位置情報、機密情報を含むログは決して投稿しないでください。プライバシーに関するお問い合わせは作者へメールでお送りください。保存と削除については、<a href="../ja/privacy">プライバシーポリシー</a>をご確認ください。</p>
+<p>Android の場合は機種名と Android バージョンをお知らせください。バックグラウンドで切断された場合は、動作モード、画面ロックの有無、電池の最適化の状態もお知らせください。</p>
+<p><a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> またはメール <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a> でフィードバックをお送りください。GitHub Issues は公開されます。メールは作者に直接届き、公開されません。アプリと OS のバージョン、再現手順、機密情報を除いたエラー内容を記載してください。認証情報、設定全体、秘密鍵、個人の位置情報、機密情報を含むログは決して投稿しないでください。プライバシーに関するお問い合わせは作者へメールでお送りください。保存と削除については、<a href="../ja/privacy">プライバシーポリシー</a>をご確認ください。</p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">お問い合わせとフィードバック</a></footer>
 </body>

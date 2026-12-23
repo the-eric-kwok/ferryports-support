@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="家中沒有公用 IP？透過 OpenSSH 將家中的 NAS 連至 VPS，再用 FerryPorts 在 iPhone 上轉送連接埠，透過 Safari 開啟 NAS 管理頁面。">
-<title>在 iPhone 上用 SSH 反向轉送存取 NAS · FerryPorts</title>
+<meta name="description" content="家中沒有公用 IP？透過 OpenSSH 將家中的 NAS 連至 VPS，再用 FerryPorts 在手機上轉送連接埠，透過瀏覽器開啟 NAS 管理頁面。">
+<title>在手機上用 SSH 反向轉送存取 NAS · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh-Hant/ssh-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="在 iPhone 上用 SSH 反向轉送存取 NAS · FerryPorts">
-<meta property="og:description" content="家中沒有公用 IP？透過 OpenSSH 將家中的 NAS 連至 VPS，再用 FerryPorts 在 iPhone 上轉送連接埠，透過 Safari 開啟 NAS 管理頁面。">
+<meta property="og:title" content="在手機上用 SSH 反向轉送存取 NAS · FerryPorts">
+<meta property="og:description" content="家中沒有公用 IP？透過 OpenSSH 將家中的 NAS 連至 VPS，再用 FerryPorts 在手機上轉送連接埠，透過瀏覽器開啟 NAS 管理頁面。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh-Hant/ssh-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-nas">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/zh-Hant/"},
     {"@type": "ListItem", "position": 2, "name": "使用支援", "item": "https://ferryports.erickk.app/zh-Hant/support"},
-    {"@type": "ListItem", "position": 3, "name": "在 iPhone 上用 SSH 反向轉送存取 NAS"}
+    {"@type": "ListItem", "position": 3, "name": "在手機上用 SSH 反向轉送存取 NAS"}
   ]
 }
 </script>
@@ -48,15 +48,16 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support?protocol=ssh#nas-tutorials">返回使用支援</a></p>
-<h1>在 iPhone 上用 SSH 反向轉送存取 NAS</h1>
-<p>家中的裝置使用 SSH 反向轉送連線至公網 VPS，iPhone 再以 FerryPorts 連線至同一台 VPS。家中的路由器無須設定入站連接埠轉送。範例以 <code>vps.example.net:22</code> 為 VPS，<code>192.168.1.50:8080</code> 為 NAS 的 HTTP 網頁。請換成實際位址。</p>
+<h1>在手機上用 SSH 反向轉送存取 NAS</h1>
+<p>家中的裝置使用 SSH 反向轉送連線至公網 VPS，手機再以 FerryPorts 連線至同一台 VPS。家中的路由器無須設定入站連接埠轉送。範例以 <code>vps.example.net:22</code> 為 VPS，<code>192.168.1.50:8080</code> 為 NAS 的 HTTP 網頁。請換成實際位址。</p>
+<p class="guide-platform">本教學適用於 iOS 和 Android。 <a href="../zh-Hant/#download">取得 FerryPorts</a></p>
 <details>
 <summary>已有能直接連線的 SSH 伺服器？</summary>
-<p>若 iPhone 可直接連線到能存取 NAS 的 SSH 伺服器，可直接按<a href="#step-3">步驟 3</a> 設定。使用該伺服器的登入資訊，目標主機和連接埠改填 NAS 的 <code>192.168.1.50</code> 和 <code>8080</code>，略過反向轉送及 systemd 設定。</p>
+<p>若手機可直接連線到能存取 NAS 的 SSH 伺服器，可直接按<a href="#step-3">步驟 3</a> 設定。使用該伺服器的登入資訊，目標主機和連接埠改填 NAS 的 <code>192.168.1.50</code> 和 <code>8080</code>，略過反向轉送及 systemd 設定。</p>
 </details>
 
 <h2 id="step-1">1. 在 VPS 設定兩個 SSH 帳號</h2>
-<p>在 VPS 建立兩個一般帳號。家中的常開裝置用 <code>nas-reverse</code> 將 NAS 網頁轉送到 VPS 的 <code>127.0.0.1:18081</code>。iPhone 用 <code>nas-iphone</code> 連線到這個連接埠。兩台裝置分別產生金鑰，公開金鑰在後續步驟中登錄。</p>
+<p>在 VPS 建立兩個一般帳號。家中的常開裝置用 <code>nas-reverse</code> 將 NAS 網頁轉送到 VPS 的 <code>127.0.0.1:18081</code>。手機用 <code>nas-mobile</code> 連線到這個連接埠。兩台裝置分別產生金鑰，公開金鑰在後續步驟中登錄。</p>
 <p><a href="../examples/nas-reverse-sshd.conf" download>下載 VPS 的 sshd 設定範例</a></p>
 <p>將下載檔案中的兩段 <code>Match User</code> 規則附加到 <code>/etc/ssh/sshd_config</code> 末尾。第一段限制家中裝置能監聽的位址與連接埠，第二段限制手機能連線的目的地。防火牆只需為本例開放 <code>22/TCP</code>，<code>18081</code> 僅在 VPS 本機監聽。</p>
 <p>保留目前的管理連線，執行 <code>sudo sshd -t</code>。驗證通過後再重新載入 SSH 服務，Debian／Ubuntu 通常使用 <code>sudo systemctl reload ssh</code>。</p>
@@ -72,12 +73,12 @@
 <p>保持指令執行，在 VPS 管理連線中執行下列指令。收到 NAS 網頁或登入重新導向回應後再繼續。</p>
 <pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
 
-<h2 id="step-3">3. 在 iPhone 新增本機轉送</h2>
+<h2 id="step-3">3. 在手機新增本機轉送</h2>
 <ol>
-<li>在 FerryPorts 點「新增設定」，選擇 SSH。主機填 <code>vps.example.net</code>，連接埠填 <code>22</code>，使用者名稱填 <code>nas-iphone</code>。名稱可填 <code>Home NAS</code>。</li>
-<li>驗證方式選「公開金鑰」。點「產生新金鑰」，再點「拷貝公開金鑰」。將公開金鑰附加到 VPS 上 <code>nas-iphone</code> 帳號的 <code>~/.ssh/authorized_keys</code>。</li>
+<li>在 FerryPorts 點「新增設定」，選擇 SSH。主機填 <code>vps.example.net</code>，連接埠填 <code>22</code>，使用者名稱填 <code>nas-mobile</code>。名稱可填 <code>Home NAS</code>。</li>
+<li>驗證方式選「公開金鑰」。點「產生新金鑰」，再點「拷貝公開金鑰」。將公開金鑰附加到 VPS 上 <code>nas-mobile</code> 帳號的 <code>~/.ssh/authorized_keys</code>。</li>
 <li>點「取得主機金鑰」，核對 VPS 管理主控台顯示的指紋，確認一致後點「信任」。</li>
-<li>點「新增轉送」。本機位址指 iPhone 自己，目標主機指 VPS 自己，因此兩邊都填 <code>127.0.0.1</code>，連接埠不同。</li>
+<li>點「新增轉送」。本機位址指手機自己，目標主機指 VPS 自己，因此兩邊都填 <code>127.0.0.1</code>，連接埠不同。</li>
 </ol>
 <table>
 <tr><th scope="row">轉送名稱</th><td><code>nas-web</code></td></tr>
@@ -87,10 +88,10 @@
 <tr><th scope="row">目標連接埠</th><td><code>18081</code></td></tr>
 </table>
 
-<h2 id="step-4">4. 用 Safari 驗證連線</h2>
-<p>儲存並啟用設定。在同一台 iPhone 的 Safari 開啟 <code>http://127.0.0.1:18080</code>。看到家中的 NAS 網頁或登入畫面即表示轉送成功。</p>
-<p>如果 Safari 無法開啟網頁，請先核對本機連接埠 <code>18080</code>。透過 VPS 反向轉送時，目標填 <code>127.0.0.1:18081</code>。直接連線至 SSH 伺服器時，目標填 NAS 的內網位址和連接埠，例如 <code>192.168.1.50:8080</code>，無須執行第 5 步。</p>
-<p>如果其他設定已占用 <code>18080</code>，請改用其他可用的本機連接埠，並同步修改 Safari 中的網址。</p>
+<h2 id="step-4">4. 用瀏覽器驗證連線</h2>
+<p>儲存並啟用設定。在同一台手機的瀏覽器開啟 <code>http://127.0.0.1:18080</code>。看到家中的 NAS 網頁或登入畫面即表示轉送成功。</p>
+<p>如果瀏覽器無法開啟網頁，請先核對本機連接埠 <code>18080</code>。透過 VPS 反向轉送時，目標填 <code>127.0.0.1:18081</code>。直接連線至 SSH 伺服器時，目標填 NAS 的內網位址和連接埠，例如 <code>192.168.1.50:8080</code>，無須執行第 5 步。</p>
+<p>如果其他設定已占用 <code>18080</code>，請改用其他可用的本機連接埠，並同步修改瀏覽器中的網址。</p>
 
 <h2 id="step-5">5. 設定家中裝置開機自動啟動與斷線重連</h2>
 <p>回到家中裝置，在執行 <code>ssh -NT</code> 的終端機按 <kbd>Ctrl</kbd>+<kbd>C</kbd>，釋出 <code>18081</code>。接下來由 systemd 接管這條連線。</p>
@@ -101,7 +102,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS 持續無回應時，家中 SSH 程序約 30 秒後結束，systemd 等待 5 秒再啟動。VPS 上的 <code>ClientAliveInterval</code> 和 <code>ClientAliveCountMax</code> 用於清除失聯的舊連線。</p>
-<p>網路恢復後查看服務記錄，在 VPS 重新執行步驟 2 的 <code>curl</code>，再重新整理 Safari。若出現 <code>remote port forwarding failed</code>，請檢查舊通道是否還占用 <code>18081</code>，以及 <code>PermitListen</code> 是否符合 <code>-R</code> 的監聽位址和連接埠。</p>
+<p>網路恢復後查看服務記錄，在 VPS 重新執行步驟 2 的 <code>curl</code>，再重新整理瀏覽器。若出現 <code>remote port forwarding failed</code>，請檢查舊通道是否還占用 <code>18081</code>，以及 <code>PermitListen</code> 是否符合 <code>-R</code> 的監聽位址和連接埠。</p>
 <div class="related"><a href="support?protocol=ssh#connection-troubleshooting">連線疑難排解</a> · <a href="frp-nas">使用 frp STCP 存取家中 NAS</a></div>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support?protocol=ssh#contact">聯絡與回饋</a></footer>

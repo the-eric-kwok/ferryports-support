@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="用 FerryPorts 在 iPhone 上通过 frp 内网穿透访问家里的 NAS 和办公室的内网页面。内置 frpc，无需单独安装。">
-<title>FerryPorts：iOS 版 frp 内网穿透客户端</title>
+<meta name="description" content="在 iPhone、iPad 或 Android 设备上，用 FerryPorts 连接自己的 frps 或 SSH 服务器，访问家里的 NAS、预览开发中的网站，或使用电脑上的 AI 编程工具。">
+<title>FerryPorts：iOS 和 Android 上的 frp 内网穿透与 SSH 隧道</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="FerryPorts：iOS 版 frp 内网穿透客户端">
-<meta property="og:description" content="用 FerryPorts 在 iPhone 上通过 frp 内网穿透访问家里的 NAS 和办公室的内网页面。内置 frpc，无需单独安装。">
+<meta property="og:title" content="FerryPorts：iOS 和 Android 上的 frp 内网穿透与 SSH 隧道">
+<meta property="og:description" content="在 iPhone、iPad 或 Android 设备上，用 FerryPorts 连接自己的 frps 或 SSH 服务器，访问家里的 NAS、预览开发中的网站，或使用电脑上的 AI 编程工具。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh/">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/">
@@ -44,17 +44,19 @@
 </div>
 </nav>
 <main class="home" id="content" tabindex="-1">
-<h1>用 iPhone 访问内网服务</h1>
-<p class="lead">出门在外，也能查看家里 NAS 上的文件，打开平时只有在办公室才能访问的网页。</p>
-<p>FerryPorts 是一款 iOS 版 frp 客户端，支持通过 frp 或 SSH 实现内网穿透，让你随时随地访问家中或办公室的内网服务。</p>
-<p class="page-actions"><a href="https://apps.apple.com/us/app/ferryports/id6812227486"><picture><source srcset="app-store-badge-white.svg" media="(prefers-color-scheme: dark)"><img class="app-store-badge" src="app-store-badge-black.svg" width="109" height="40" alt="在 App Store 下载 FerryPorts"></picture></a><a class="button" href="../zh/support">获取支持</a><a href="../zh/privacy">了解数据处理方式</a><a href="../zh/frp">什么是 frp？</a></p>
-<h2>iPhone 连接教程</h2>
-<p><a href="frp-nas">如何在 iPhone 上使用 frp？用 frp STCP 访问 NAS</a></p>
+<h1>用手机访问内网</h1>
+<p class="lead">在 iPhone、iPad 或 Android 设备上，用 FerryPorts 连接自己的 frps 或 SSH 服务器，访问家里的 NAS、预览开发中的网站，或使用电脑上的 AI 编程工具。</p>
+<p>FerryPorts 内置 frpc，也支持 SSH 本地端口转发。连接后，用同一台设备上的浏览器或其他客户端打开对应的本机端口。</p>
+<p class="stores" id="download"><a href="https://apps.apple.com/us/app/ferryports/id6812227486"><picture><source srcset="app-store-badge-white.svg" media="(prefers-color-scheme: dark)"><img class="app-store-badge" src="app-store-badge-black.svg" width="109" height="40" alt="在 App Store 下载 FerryPorts"></picture></a><a class="play-link" href="https://play.google.com/apps/testing/com.guoyaoming.ferryports" aria-describedby="testing">Google Play<small>Android 封闭测试</small></a></p>
+<p id="testing">Android 版正在封闭测试。请用受邀的 Google 账号加入测试，然后前往 <a href="https://play.google.com/store/apps/details?id=com.guoyaoming.ferryports">Google Play</a> 安装。</p>
+<p class="page-actions"><a class="button" href="../zh/support">获取支持</a><a href="../zh/privacy">了解数据处理方式</a><a href="../zh/frp">什么是 frp？</a></p>
+<h2>连接教程</h2>
+<p><a href="frp-nas">如何在手机上使用 frp？用 frp STCP 访问 NAS</a></p>
 <details>
 <summary>其他连接教程</summary>
 <ul>
-<li><a href="ssh-nas">在 iPhone 上用 SSH 反向转发访问 NAS</a></li>
-<li><a href="ssh-jump">在 iPhone 上通过 SSH 跳板机登录内网主机</a></li>
+<li><a href="ssh-nas">在手机上用 SSH 反向转发访问 NAS</a></li>
+<li><a href="ssh-jump">在手机上通过 SSH 跳板机登录内网主机</a></li>
 </ul>
 </details>
 </main>

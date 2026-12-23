@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="집에 공인 IP가 없어도 OpenSSH로 NAS 웹 서비스를 VPS에 전달한 다음 iPhone의 FerryPorts를 통해 Safari에서 관리 화면을 열 수 있습니다.">
-<title>iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기 · FerryPorts</title>
+<meta name="description" content="집에 공인 IP가 없어도 OpenSSH로 NAS 웹 서비스를 VPS에 전달한 다음 스마트폰의 FerryPorts를 통해 브라우저에서 관리 화면을 열 수 있습니다.">
+<title>스마트폰에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ko/ssh-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기 · FerryPorts">
-<meta property="og:description" content="집에 공인 IP가 없어도 OpenSSH로 NAS 웹 서비스를 VPS에 전달한 다음 iPhone의 FerryPorts를 통해 Safari에서 관리 화면을 열 수 있습니다.">
+<meta property="og:title" content="스마트폰에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기 · FerryPorts">
+<meta property="og:description" content="집에 공인 IP가 없어도 OpenSSH로 NAS 웹 서비스를 VPS에 전달한 다음 스마트폰의 FerryPorts를 통해 브라우저에서 관리 화면을 열 수 있습니다.">
 <meta property="og:url" content="https://ferryports.erickk.app/ko/ssh-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-nas">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/ko/"},
     {"@type": "ListItem", "position": 2, "name": "지원", "item": "https://ferryports.erickk.app/ko/support"},
-    {"@type": "ListItem", "position": 3, "name": "iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기"}
+    {"@type": "ListItem", "position": 3, "name": "스마트폰에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기"}
   ]
 }
 </script>
@@ -48,17 +48,18 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support?protocol=ssh#nas-tutorials">지원 페이지로 돌아가기</a></p>
-<h1>iPhone에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기</h1>
-<p>집의 기기가 공인 VPS에 SSH 역방향 포워딩을 설정하고, iPhone의 FerryPorts가 같은 VPS에 접속합니다. 집 공유기에 인바운드 포트 포워딩을 설정할 필요가 없습니다. 예시에서는 VPS가 <code>vps.example.net:22</code>, NAS의 HTTP 웹 주소가 <code>192.168.1.50:8080</code>입니다. 실제 주소로 바꾸세요.</p>
+<h1>스마트폰에서 SSH 역방향 포트 포워딩으로 집의 NAS에 접속하기</h1>
+<p>집의 기기가 공인 VPS에 SSH 역방향 포워딩을 설정하고, 스마트폰의 FerryPorts가 같은 VPS에 접속합니다. 집 공유기에 인바운드 포트 포워딩을 설정할 필요가 없습니다. 예시에서는 VPS가 <code>vps.example.net:22</code>, NAS의 HTTP 웹 주소가 <code>192.168.1.50:8080</code>입니다. 실제 주소로 바꾸세요.</p>
+<p class="guide-platform">iOS와 Android에서 모두 사용할 수 있는 방법입니다. <a href="../ko/#download">FerryPorts 다운로드</a></p>
 <details>
 <summary>직접 연결할 수 있는 SSH 서버가 있나요?</summary>
-<p>iPhone에서 NAS에 접근 가능한 SSH 서버에 직접 연결할 수 있다면 <a href="#step-3">3단계</a>로 이동하세요. 해당 서버 로그인 정보를 사용하고 대상 호스트와 포트에 NAS의 <code>192.168.1.50</code>과 <code>8080</code>을 입력하세요. 역방향 포워딩과 systemd 설정은 건너뛰세요.</p>
+<p>스마트폰에서 NAS에 접근 가능한 SSH 서버에 직접 연결할 수 있다면 <a href="#step-3">3단계</a>로 이동하세요. 해당 서버 로그인 정보를 사용하고 대상 호스트와 포트에 NAS의 <code>192.168.1.50</code>과 <code>8080</code>을 입력하세요. 역방향 포워딩과 systemd 설정은 건너뛰세요.</p>
 </details>
 
 <h2 id="step-1">1. VPS에 SSH 계정 두 개 만들기</h2>
-<p>VPS에 일반 계정 두 개를 만드세요. 집의 기기는 <code>nas-reverse</code>로 NAS 웹 화면을 VPS의 <code>127.0.0.1:18081</code>로 전달합니다. iPhone은 <code>nas-iphone</code>으로 해당 포트에 연결합니다. 각 기기의 키는 다음 단계에서 따로 생성합니다.</p>
+<p>VPS에 일반 계정 두 개를 만드세요. 집의 기기는 <code>nas-reverse</code>로 NAS 웹 화면을 VPS의 <code>127.0.0.1:18081</code>로 전달합니다. 스마트폰은 <code>nas-mobile</code>으로 해당 포트에 연결합니다. 각 기기의 키는 다음 단계에서 따로 생성합니다.</p>
 <p><a href="../examples/nas-reverse-sshd.conf" download>VPS용 sshd 설정 예제 다운로드</a></p>
-<p>다운로드한 두 <code>Match User</code> 블록을 <code>/etc/ssh/sshd_config</code> 끝에 추가하세요. 첫 블록은 집 기기의 수신 주소와 포트를, 다음 블록은 iPhone의 포워딩 대상을 제한합니다. 이 예제에는 <code>22/TCP</code>만 열면 됩니다. <code>18081</code>은 VPS 루프백에서만 수신합니다.</p>
+<p>다운로드한 두 <code>Match User</code> 블록을 <code>/etc/ssh/sshd_config</code> 끝에 추가하세요. 첫 블록은 집 기기의 수신 주소와 포트를, 다음 블록은 스마트폰의 포워딩 대상을 제한합니다. 이 예제에는 <code>22/TCP</code>만 열면 됩니다. <code>18081</code>은 VPS 루프백에서만 수신합니다.</p>
 <p>관리 세션을 유지한 채 <code>sudo sshd -t</code>로 검사하세요. 성공하면 SSH 서비스를 다시 불러오세요. Debian이나 Ubuntu에서는 일반적으로 <code>sudo systemctl reload ssh</code>를 사용합니다.</p>
 
 <h2 id="step-2">2. 집에서 역방향 포워딩 시작하기</h2>
@@ -72,12 +73,12 @@
 <p>명령을 실행한 채 VPS 관리 세션에서 아래 명령을 실행하세요. NAS 웹 페이지나 로그인 화면으로의 리디렉션 응답이 오면 다음 단계로 넘어가세요.</p>
 <pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
 
-<h2 id="step-3">3. iPhone에 로컬 포워딩 추가하기</h2>
+<h2 id="step-3">3. 스마트폰에 로컬 포워딩 추가하기</h2>
 <ol>
-<li>FerryPorts에서 ‘구성 추가’를 탭하고 SSH를 선택하세요. 호스트는 <code>vps.example.net</code>, 포트는 <code>22</code>, 사용자 이름은 <code>nas-iphone</code>입니다. 구성 이름에 <code>Home NAS</code>를 입력하세요.</li>
-<li>‘공개 키’를 선택하고 ‘새 키 생성’, ‘공개 키 복사’를 차례로 탭하세요. 해당 키를 VPS의 <code>nas-iphone</code> 계정의 <code>~/.ssh/authorized_keys</code>에 추가하세요.</li>
+<li>FerryPorts에서 ‘구성 추가’를 탭하고 SSH를 선택하세요. 호스트는 <code>vps.example.net</code>, 포트는 <code>22</code>, 사용자 이름은 <code>nas-mobile</code>입니다. 구성 이름에 <code>Home NAS</code>를 입력하세요.</li>
+<li>‘공개 키’를 선택하고 ‘새 키 생성’, ‘공개 키 복사’를 차례로 탭하세요. 해당 키를 VPS의 <code>nas-mobile</code> 계정의 <code>~/.ssh/authorized_keys</code>에 추가하세요.</li>
 <li>‘호스트 키 가져오기’를 탭하고 VPS 관리 콘솔의 지문과 일치하면 ‘신뢰’를 탭하세요.</li>
-<li>‘포워딩 추가’를 탭하세요. 로컬 주소는 iPhone 자체를, 대상 호스트는 VPS 자체를 나타냅니다. 둘 다 <code>127.0.0.1</code>을 사용하며 포트가 다릅니다.</li>
+<li>‘포워딩 추가’를 탭하세요. 로컬 주소는 스마트폰 자체를, 대상 호스트는 VPS 자체를 나타냅니다. 둘 다 <code>127.0.0.1</code>을 사용하며 포트가 다릅니다.</li>
 </ol>
 <table>
 <tr><th scope="row">포워딩 이름</th><td><code>nas-web</code></td></tr>
@@ -87,10 +88,10 @@
 <tr><th scope="row">대상 포트</th><td><code>18081</code></td></tr>
 </table>
 
-<h2 id="step-4">4. Safari에서 연결 확인하기</h2>
-<p>저장하고 활성화하세요. 같은 iPhone의 Safari에서 <code>http://127.0.0.1:18080</code>을 열어 NAS 웹 페이지나 로그인 화면이 표시되면 성공입니다.</p>
-<p>Safari에서 페이지가 열리지 않으면 로컬 포트가 <code>18080</code>인지 확인하세요. VPS를 통한 역방향 포워딩의 대상은 <code>127.0.0.1:18081</code>입니다. SSH 서버에 직접 연결할 때는 NAS의 내부 주소와 포트(예: <code>192.168.1.50:8080</code>)를 대상으로 지정하고 5단계는 건너뛰세요.</p>
-<p>다른 구성에서 이미 <code>18080</code>을 사용 중이면 빈 로컬 포트로 바꾸고 Safari 주소에도 같은 포트를 입력하세요.</p>
+<h2 id="step-4">4. 브라우저에서 연결 확인하기</h2>
+<p>저장하고 활성화하세요. 같은 스마트폰의 브라우저에서 <code>http://127.0.0.1:18080</code>을 열어 NAS 웹 페이지나 로그인 화면이 표시되면 성공입니다.</p>
+<p>브라우저에서 페이지가 열리지 않으면 로컬 포트가 <code>18080</code>인지 확인하세요. VPS를 통한 역방향 포워딩의 대상은 <code>127.0.0.1:18081</code>입니다. SSH 서버에 직접 연결할 때는 NAS의 내부 주소와 포트(예: <code>192.168.1.50:8080</code>)를 대상으로 지정하고 5단계는 건너뛰세요.</p>
+<p>다른 구성에서 이미 <code>18080</code>을 사용 중이면 빈 로컬 포트로 바꾸고 브라우저 주소에도 같은 포트를 입력하세요.</p>
 
 <h2 id="step-5">5. 집의 기기에 자동 시작과 재연결 설정하기</h2>
 <p>집의 기기에서 <code>ssh -NT</code>를 실행 중인 터미널에서 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 눌러 systemd가 <code>18081</code>을 사용할 수 있도록 하세요.</p>
@@ -101,7 +102,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nas-reverse-ssh.service
 sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS가 약 30초 동안 응답하지 않으면 집의 SSH가 종료되고 5초 후 systemd가 다시 시작합니다. VPS의 <code>ClientAliveInterval</code>과 <code>ClientAliveCountMax</code>는 이전 세션을 정리합니다.</p>
-<p>네트워크가 복구되면 로그를 확인하고 VPS에서 2단계의 <code>curl</code>을 다시 실행한 뒤 Safari를 새로 고치세요. <code>remote port forwarding failed</code>가 표시되면 이전 터널이 <code>18081</code>을 사용 중인지, <code>PermitListen</code>과 <code>-R</code>의 수신 주소와 포트가 일치하는지 확인하세요.</p>
+<p>네트워크가 복구되면 로그를 확인하고 VPS에서 2단계의 <code>curl</code>을 다시 실행한 뒤 브라우저를 새로 고치세요. <code>remote port forwarding failed</code>가 표시되면 이전 터널이 <code>18081</code>을 사용 중인지, <code>PermitListen</code>과 <code>-R</code>의 수신 주소와 포트가 일치하는지 확인하세요.</p>
 <div class="related"><a href="support?protocol=ssh#connection-troubleshooting">연결 문제 해결</a> · <a href="frp-nas">frp STCP로 집의 NAS에 접속하기</a></div>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ko/support?protocol=ssh#contact">문의 및 피드백</a></footer>
