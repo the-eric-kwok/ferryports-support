@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Set up frp on iOS with FerryPorts. Deploy frps, register an STCP proxy at home, configure frpc on your iPhone using the form or TOML, and test in Safari.">
-<title>How do I use frp on iPhone? Access your NAS with frp STCP · FerryPorts</title>
+<meta name="description" content="Set up frp on iOS and Android with FerryPorts. Deploy frps, register an STCP proxy at home, configure frpc on your phone using the form or TOML, and test in your browser.">
+<title>Access your NAS from your phone with frp STCP · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/en/frp-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="How do I use frp on iPhone? Access your NAS with frp STCP · FerryPorts">
-<meta property="og:description" content="Set up frp on iOS with FerryPorts. Deploy frps, register an STCP proxy at home, configure frpc on your iPhone using the form or TOML, and test in Safari.">
+<meta property="og:title" content="Access your NAS from your phone with frp STCP · FerryPorts">
+<meta property="og:description" content="Set up frp on iOS and Android with FerryPorts. Deploy frps, register an STCP proxy at home, configure frpc on your phone using the form or TOML, and test in your browser.">
 <meta property="og:url" content="https://ferryports.erickk.app/en/frp-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp-nas">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/en/"},
     {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://ferryports.erickk.app/en/support"},
-    {"@type": "ListItem", "position": 3, "name": "How do I use frp on iPhone? Access your NAS with frp STCP"}
+    {"@type": "ListItem", "position": 3, "name": "Access your NAS from your phone with frp STCP"}
   ]
 }
 </script>
@@ -48,9 +48,9 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support#nas-tutorials">Back to support</a></p>
-<h1>How do I use frp on iPhone? Access your NAS with frp STCP</h1>
-<p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a> runs frpc on your iPhone. Already registered an STCP proxy at home? Skip to <a href="#step-3">step 3 to set up FerryPorts</a>.</p>
-<p>frpc at home and FerryPorts on the iPhone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses <code>vps.example.net:7000</code> for the VPS and <code>192.168.1.50:8080</code> for the NAS.</p>
+<h1>Access your NAS from your phone with frp STCP</h1>
+<p><a href="../en/#download">FerryPorts</a> runs frpc on your phone. Already registered an STCP proxy at home? Skip to <a href="#step-3">step 3 to set up FerryPorts</a>.</p>
+<p>frpc at home and FerryPorts on the phone both connect outbound to frps on a public VPS. STCP uses a shared secret to control access. The NAS web port stays private. The example uses <code>vps.example.net:7000</code> for the VPS and <code>192.168.1.50:8080</code> for the NAS.</p>
 <p>Download <code>frps</code> for the VPS and <code>frpc</code> for the home device from <a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a>. Run each command in the corresponding program directory. Substitute your own domain and NAS address.</p>
 
 <h2 id="step-1">1. Start frps on the VPS</h2>
@@ -65,7 +65,7 @@ transport.tls.force = true</code></pre>
 
 <h2 id="step-2">2. Register the NAS as an STCP service at home</h2>
 <p>Open <code>http://192.168.1.50:8080</code> on your always-on home device. Once the NAS page loads, save the following as <code>frpc.toml</code>.</p>
-<p>Use the token from step 1 for <code>auth.token</code> to log in to frps. Choose a different random <code>secretKey</code> to share only between the home proxy and the iPhone visitor.</p>
+<p>Use the token from step 1 for <code>auth.token</code> to log in to frps. Choose a different random <code>secretKey</code> to share only between the home proxy and the phone visitor.</p>
 <pre><code>serverAddr = "vps.example.net"
 serverPort = 7000
 auth.method = "token"
@@ -83,7 +83,7 @@ localPort = 8080</code></pre>
 ./frpc -c ./frpc.toml</code></pre>
 <p>Keep frpc running. Check the logs for successful registration of <code>nas-web</code> before configuring your phone.</p>
 
-<h2 id="step-3">3. Add an STCP visitor on iPhone</h2>
+<h2 id="step-3">3. Add an STCP visitor on your phone</h2>
 <p>Tap Add Configuration in FerryPorts, choose frp and enter a name such as <code>Home NAS</code>. Use the settings below to configure the server and add an enabled STCP visitor.</p>
 <h3>frps Server</h3>
 <table>
@@ -124,13 +124,13 @@ bindAddr = "127.0.0.1"
 bindPort = 18080</code></pre>
 </details>
 
-<h2 id="step-4">4. Test in Safari</h2>
-<p>Save and enable the configuration. In Safari on the same iPhone, open <code>http://127.0.0.1:18080</code>. The NAS web interface or login page confirms the forward works.</p>
+<h2 id="step-4">4. Test in your browser</h2>
+<p>Save and enable the configuration. In your browser on the same phone, open <code>http://127.0.0.1:18080</code>. The NAS web interface or login page confirms the forward works.</p>
 <ul>
-<li>If the iPhone cannot log in to frps, check the VPS address, <code>7000/TCP</code>, the token, and frps logs.</li>
-<li>If the app is connected but Safari cannot load the page, check that frpc is running at home, <code>nas-web</code> is registered, and the visitor’s <code>serverName</code> and <code>secretKey</code> match the proxy.</li>
-<li>Both guides use <code>18080</code>. To run both configurations at once, choose a different free local port for one and use its new port in Safari.</li>
-<li>Disconnected in the background? iOS may suspend the app. Return to FerryPorts to check the status and reconnect if needed.</li>
+<li>If the phone cannot log in to frps, check the VPS address, <code>7000/TCP</code>, the token, and frps logs.</li>
+<li>If the app is connected but your browser cannot load the page, check that frpc is running at home, <code>nas-web</code> is registered, and the visitor’s <code>serverName</code> and <code>secretKey</code> match the proxy.</li>
+<li>Both guides use <code>18080</code>. To run both configurations at once, choose a different free local port for one and use its new port in your browser.</li>
+<li><a href="support#background">What if the connection drops in the background?</a></li>
 </ul>
 
 <h2 id="step-5">5. Set up automatic startup and certificate verification</h2>

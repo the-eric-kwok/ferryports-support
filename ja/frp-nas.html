@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="iOS 版 FerryPorts で frpc を設定し、STCP で自宅の NAS に接続する方法を紹介します。frps の導入から iPhone の入力例、TOML、Safari での確認まで順に説明します。">
-<title>iPhone で frp を使うには？ frp STCP で NAS に接続する · FerryPorts</title>
+<meta name="description" content="iOS と Android 版 FerryPorts で frpc を設定し、STCP で自宅の NAS に接続する方法を紹介します。frps の導入からスマートフォンの入力例、TOML、ブラウザでの確認まで順に説明します。">
+<title>スマートフォンで frp を使うには？ frp STCP で NAS に接続する · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ja/frp-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="iPhone で frp を使うには？ frp STCP で NAS に接続する · FerryPorts">
-<meta property="og:description" content="iOS 版 FerryPorts で frpc を設定し、STCP で自宅の NAS に接続する方法を紹介します。frps の導入から iPhone の入力例、TOML、Safari での確認まで順に説明します。">
+<meta property="og:title" content="スマートフォンで frp を使うには？ frp STCP で NAS に接続する · FerryPorts">
+<meta property="og:description" content="iOS と Android 版 FerryPorts で frpc を設定し、STCP で自宅の NAS に接続する方法を紹介します。frps の導入からスマートフォンの入力例、TOML、ブラウザでの確認まで順に説明します。">
 <meta property="og:url" content="https://ferryports.erickk.app/ja/frp-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp-nas">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/ja/"},
     {"@type": "ListItem", "position": 2, "name": "サポート", "item": "https://ferryports.erickk.app/ja/support"},
-    {"@type": "ListItem", "position": 3, "name": "iPhone で frp を使うには？ frp STCP で NAS に接続する"}
+    {"@type": "ListItem", "position": 3, "name": "スマートフォンで frp を使うには？ frp STCP で NAS に接続する"}
   ]
 }
 </script>
@@ -48,9 +48,9 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support#nas-tutorials">サポートに戻る</a></p>
-<h1>iPhone で frp を使うには？ frp STCP で NAS に接続する</h1>
-<p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a> は frpc を内蔵した iOS 向けの frp クライアントです。自宅の STCP プロキシを登録済みの場合は、<a href="#step-3">手順 3 の iPhone 設定から始めてください</a>。</p>
-<p>自宅の frpc と iPhone の FerryPorts が、公開 VPS 上の frps にそれぞれ接続します。STCP は共有鍵でアクセスを制御します。NAS の Web ポートは公開せずに使えます。例では VPS が <code>vps.example.net:7000</code>、NAS が <code>192.168.1.50:8080</code> です。</p>
+<h1>スマートフォンで frp を使うには？ frp STCP で NAS に接続する</h1>
+<p><a href="../ja/#download">FerryPorts</a> は frpc を内蔵した frp クライアントです。自宅の STCP プロキシを登録済みの場合は、<a href="#step-3">手順 3 のスマートフォンの設定から始めてください</a>。</p>
+<p>自宅の frpc とスマートフォンの FerryPorts が、公開 VPS 上の frps にそれぞれ接続します。STCP は共有鍵でアクセスを制御します。NAS の Web ポートは公開せずに使えます。例では VPS が <code>vps.example.net:7000</code>、NAS が <code>192.168.1.50:8080</code> です。</p>
 <p><a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a>から VPS 用の <code>frps</code> と自宅の端末用の <code>frpc</code> を入手します。コマンドは各プログラムのディレクトリで実行します。ドメインと NAS のアドレスは実際の値に置き換えます。</p>
 
 <h2 id="step-1">1. VPS で frps を起動する</h2>
@@ -65,7 +65,7 @@ transport.tls.force = true</code></pre>
 
 <h2 id="step-2">2. 自宅の NAS を STCP サービスとして登録する</h2>
 <p>自宅の常時稼働端末で <code>http://192.168.1.50:8080</code> を開いて NAS の画面が表示されたら、以下を <code>frpc.toml</code> として保存します。</p>
-<p><code>auth.token</code> は frps にログインするための手順 1 のトークンです。<code>secretKey</code> には自宅のプロキシと iPhone の Visitor だけで共有する別のランダムな鍵を指定します。</p>
+<p><code>auth.token</code> は frps にログインするための手順 1 のトークンです。<code>secretKey</code> には自宅のプロキシとスマートフォンの Visitor だけで共有する別のランダムな鍵を指定します。</p>
 <pre><code>serverAddr = "vps.example.net"
 serverPort = 7000
 auth.method = "token"
@@ -81,9 +81,9 @@ localIP = "192.168.1.50"
 localPort = 8080</code></pre>
 <pre><code>./frpc verify -c ./frpc.toml
 ./frpc -c ./frpc.toml</code></pre>
-<p>frpc は起動したままにします。ログで <code>nas-web</code> の登録成功を確認してから iPhone の設定に進みます。</p>
+<p>frpc は起動したままにします。ログで <code>nas-web</code> の登録成功を確認してからスマートフォンの設定に進みます。</p>
 
-<h2 id="step-3">3. iPhone に STCP Visitor を追加する</h2>
+<h2 id="step-3">3. スマートフォンに STCP Visitor を追加する</h2>
 <p>FerryPorts の「設定を追加」で frp を選び、<code>Home NAS</code> などの名前を入力します。下表に従ってサーバーを設定し、STCP Visitor を追加して有効にします。</p>
 <h3>frps サーバー</h3>
 <table>
@@ -124,13 +124,13 @@ bindAddr = "127.0.0.1"
 bindPort = 18080</code></pre>
 </details>
 
-<h2 id="step-4">4. Safari で接続を確認する</h2>
-<p>保存して有効にします。同じ iPhone の Safari で <code>http://127.0.0.1:18080</code> を開き、NAS の画面かログイン画面が表示されれば転送成功です。</p>
+<h2 id="step-4">4. ブラウザで接続を確認する</h2>
+<p>保存して有効にします。同じスマートフォンのブラウザで <code>http://127.0.0.1:18080</code> を開き、NAS の画面かログイン画面が表示されれば転送成功です。</p>
 <ul>
-<li>iPhone が frps にログインできない場合は、VPS のアドレス、<code>7000/TCP</code>、Token、frps のログを確認します。</li>
-<li>接続済みなのに Safari で開けない場合は、自宅で frpc が動いているか、<code>nas-web</code> が登録されているか、<code>serverName</code> と <code>secretKey</code> が一致するかを確認します。</li>
-<li>両方の手順で <code>18080</code> を使います。同時に使う場合は一方を別の空きポートにし、Safari でもそのポートを指定します。</li>
-<li>バックグラウンドで切断された場合は、iOS がアプリを一時停止した可能性があります。FerryPorts に戻り、必要に応じて再接続します。</li>
+<li>スマートフォンが frps にログインできない場合は、VPS のアドレス、<code>7000/TCP</code>、Token、frps のログを確認します。</li>
+<li>接続済みなのにブラウザで開けない場合は、自宅で frpc が動いているか、<code>nas-web</code> が登録されているか、<code>serverName</code> と <code>secretKey</code> が一致するかを確認します。</li>
+<li>両方の手順で <code>18080</code> を使います。同時に使う場合は一方を別の空きポートにし、ブラウザでもそのポートを指定します。</li>
+<li><a href="support#background">バックグラウンドで切断される場合は？</a></li>
 </ul>
 
 <h2 id="step-5">5. 自動起動と証明書の検証を設定する</h2>

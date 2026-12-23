@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="iOS용 FerryPorts에서 frpc를 설정하고 STCP로 집의 NAS에 접속하세요. frps 설치부터 iPhone 입력 양식과 TOML 예시, Safari 연결 확인까지 안내합니다.">
-<title>iPhone에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기 · FerryPorts</title>
+<meta name="description" content="iOS 및 Android용 FerryPorts에서 frpc를 설정하고 STCP로 집의 NAS에 접속하세요. frps 설치부터 스마트폰 입력 양식과 TOML 예시, 브라우저 연결 확인까지 안내합니다.">
+<title>스마트폰에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기 · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/ko/frp-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="iPhone에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기 · FerryPorts">
-<meta property="og:description" content="iOS용 FerryPorts에서 frpc를 설정하고 STCP로 집의 NAS에 접속하세요. frps 설치부터 iPhone 입력 양식과 TOML 예시, Safari 연결 확인까지 안내합니다.">
+<meta property="og:title" content="스마트폰에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기 · FerryPorts">
+<meta property="og:description" content="iOS 및 Android용 FerryPorts에서 frpc를 설정하고 STCP로 집의 NAS에 접속하세요. frps 설치부터 스마트폰 입력 양식과 TOML 예시, 브라우저 연결 확인까지 안내합니다.">
 <meta property="og:url" content="https://ferryports.erickk.app/ko/frp-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp-nas">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/ko/"},
     {"@type": "ListItem", "position": 2, "name": "지원", "item": "https://ferryports.erickk.app/ko/support"},
-    {"@type": "ListItem", "position": 3, "name": "iPhone에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기"}
+    {"@type": "ListItem", "position": 3, "name": "스마트폰에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기"}
   ]
 }
 </script>
@@ -48,9 +48,9 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support#nas-tutorials">지원 페이지로 돌아가기</a></p>
-<h1>iPhone에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기</h1>
-<p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a>는 frpc를 내장한 iOS용 frp 클라이언트입니다. 집에 STCP 프록시를 이미 등록했다면 <a href="#step-3">3단계에서 iPhone 설정을 시작하세요</a>.</p>
-<p>집의 frpc와 iPhone의 FerryPorts가 공인 VPS의 frps에 각각 접속합니다. STCP는 공유 키로 접속을 제한하므로 NAS의 웹 포트를 공개할 필요가 없습니다. 예시의 VPS는 <code>vps.example.net:7000</code>, NAS는 <code>192.168.1.50:8080</code>입니다.</p>
+<h1>스마트폰에서 frp를 어떻게 사용하나요? frp STCP로 NAS에 접속하기</h1>
+<p><a href="../ko/#download">FerryPorts</a>는 frpc를 내장한 frp 클라이언트입니다. 집에 STCP 프록시를 이미 등록했다면 <a href="#step-3">3단계에서 스마트폰 설정을 시작하세요</a>.</p>
+<p>집의 frpc와 스마트폰의 FerryPorts가 공인 VPS의 frps에 각각 접속합니다. STCP는 공유 키로 접속을 제한하므로 NAS의 웹 포트를 공개할 필요가 없습니다. 예시의 VPS는 <code>vps.example.net:7000</code>, NAS는 <code>192.168.1.50:8080</code>입니다.</p>
 <p><a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a>에서 VPS용 <code>frps</code>와 집의 기기용 <code>frpc</code>를 받으세요. 각 프로그램의 디렉터리에서 명령을 실행하세요. 도메인과 NAS 주소는 실제 값으로 바꾸세요.</p>
 
 <h2 id="step-1">1. VPS에서 frps 시작하기</h2>
@@ -65,7 +65,7 @@ transport.tls.force = true</code></pre>
 
 <h2 id="step-2">2. 집의 NAS를 STCP 서비스로 등록하기</h2>
 <p>집의 상시 가동 기기에서 <code>http://192.168.1.50:8080</code>을 열어 NAS 웹 페이지가 표시되면 아래 내용을 <code>frpc.toml</code>로 저장하세요.</p>
-<p><code>auth.token</code>은 frps 로그인에 사용하는 1단계 토큰입니다. <code>secretKey</code>는 집 프록시와 iPhone의 Visitor만 공유하는 별도의 임의 키로 설정하세요.</p>
+<p><code>auth.token</code>은 frps 로그인에 사용하는 1단계 토큰입니다. <code>secretKey</code>는 집 프록시와 스마트폰의 Visitor만 공유하는 별도의 임의 키로 설정하세요.</p>
 <pre><code>serverAddr = "vps.example.net"
 serverPort = 7000
 auth.method = "token"
@@ -81,9 +81,9 @@ localIP = "192.168.1.50"
 localPort = 8080</code></pre>
 <pre><code>./frpc verify -c ./frpc.toml
 ./frpc -c ./frpc.toml</code></pre>
-<p>frpc를 계속 실행해 두세요. 로그에서 <code>nas-web</code> 등록에 성공했는지 확인한 다음 iPhone을 설정하세요.</p>
+<p>frpc를 계속 실행해 두세요. 로그에서 <code>nas-web</code> 등록에 성공했는지 확인한 다음 스마트폰을 설정하세요.</p>
 
-<h2 id="step-3">3. iPhone에 STCP Visitor 추가하기</h2>
+<h2 id="step-3">3. 스마트폰에 STCP Visitor 추가하기</h2>
 <p>FerryPorts에서 ‘구성 추가’를 탭하고 frp를 선택한 뒤 <code>Home NAS</code> 등의 이름을 입력하세요. 아래 표에 따라 서버를 설정하고 STCP Visitor를 추가해 활성화하세요.</p>
 <h3>frps 서버</h3>
 <table>
@@ -124,13 +124,13 @@ bindAddr = "127.0.0.1"
 bindPort = 18080</code></pre>
 </details>
 
-<h2 id="step-4">4. Safari에서 연결 확인하기</h2>
-<p>저장하고 활성화하세요. 같은 iPhone의 Safari에서 <code>http://127.0.0.1:18080</code>을 열어 NAS 웹 페이지나 로그인 화면이 표시되면 성공입니다.</p>
+<h2 id="step-4">4. 브라우저에서 연결 확인하기</h2>
+<p>저장하고 활성화하세요. 같은 스마트폰의 브라우저에서 <code>http://127.0.0.1:18080</code>을 열어 NAS 웹 페이지나 로그인 화면이 표시되면 성공입니다.</p>
 <ul>
-<li>iPhone이 frps에 로그인하지 못하면 VPS 주소, <code>7000/TCP</code>, 토큰, frps 로그를 확인하세요.</li>
-<li>연결된 상태인데 Safari에서 열리지 않으면 집에서 frpc가 실행 중인지, <code>nas-web</code>이 등록되었는지, <code>serverName</code>과 <code>secretKey</code>가 프록시와 같은지 확인하세요.</li>
-<li>두 방법 모두 <code>18080</code>을 사용합니다. 동시에 실행하려면 한쪽의 로컬 포트를 다른 빈 포트로 바꾸고 Safari에도 해당 포트를 입력하세요.</li>
-<li>백그라운드에서 연결이 끊기면 iOS가 앱 실행을 일시 중지했을 수 있습니다. FerryPorts로 돌아가 상태를 확인하고 필요하면 다시 연결하세요.</li>
+<li>스마트폰이 frps에 로그인하지 못하면 VPS 주소, <code>7000/TCP</code>, 토큰, frps 로그를 확인하세요.</li>
+<li>연결된 상태인데 브라우저에서 열리지 않으면 집에서 frpc가 실행 중인지, <code>nas-web</code>이 등록되었는지, <code>serverName</code>과 <code>secretKey</code>가 프록시와 같은지 확인하세요.</li>
+<li>두 방법 모두 <code>18080</code>을 사용합니다. 동시에 실행하려면 한쪽의 로컬 포트를 다른 빈 포트로 바꾸고 브라우저에도 해당 포트를 입력하세요.</li>
+<li><a href="support#background">백그라운드에서 연결이 끊기면 어떻게 하나요?</a></li>
 </ul>
 
 <h2 id="step-5">5. 자동 시작 및 인증서 검증 설정하기</h2>

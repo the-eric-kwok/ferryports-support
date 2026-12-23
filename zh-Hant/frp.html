@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="了解 frpc 與 frps 的運作方式，以及如何使用 iOS 版 frp 用戶端 FerryPorts，透過 STCP 存取內網 NAS。">
+<meta name="description" content="了解 frpc 與 frps 的運作方式，以及如何使用 iOS 和 Android 版 frp 用戶端 FerryPorts，透過 STCP 存取內網 NAS。">
 <title>什麼是 frp？frpc 和 frps 如何搭配運作？ · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh-Hant/frp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="什麼是 frp？frpc 和 frps 如何搭配運作？ · FerryPorts">
-<meta property="og:description" content="了解 frpc 與 frps 的運作方式，以及如何使用 iOS 版 frp 用戶端 FerryPorts，透過 STCP 存取內網 NAS。">
+<meta property="og:description" content="了解 frpc 與 frps 的運作方式，以及如何使用 iOS 和 Android 版 frp 用戶端 FerryPorts，透過 STCP 存取內網 NAS。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh-Hant/frp">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp">
@@ -53,11 +53,11 @@
 <li>透過 FTP、SMB 等協定存取 NAS 上的檔案。例如，出差時讀取家中 NAS 的文件，或將照片備份到 NAS。</li>
 </ul>
 <p>frp 專案支援 TCP、UDP、HTTP、HTTPS 等協定。具體設定取決於服務類型和存取方式。</p>
-<h2>如何在 iOS 上使用 frp？</h2>
-<p><a href="../zh-Hant/">FerryPorts</a> 內建 frp 用戶端 frpc。以存取家中 NAS 為例，你可以在 iPhone 上新增 STCP Visitor，連線至家中裝置已註冊的服務。</p>
-<p><a href="frp-nas">如何在 iPhone 上使用 frp？用 frp STCP 存取 NAS</a></p>
-<p>使用 STCP 時，家中的 frpc 註冊服務，iPhone 上的 FerryPorts 作為 Visitor 連線，將手機的本機連接埠轉送至遠端服務。如果你已使用 SSH 而非 frp，可參考<a href="ssh-nas">透過 SSH 反向連接埠轉送存取 NAS</a>或<a href="ssh-jump">SSH 跳板機連線指南</a>。</p>
-<p>你需要自行準備有權存取的 frps 伺服器及設定。背景執行受 iOS、網路狀態和權限限制。設定方式和應用程式支援的功能，請參閱 FerryPorts 支援指南。</p>
+<h2>如何在 iOS 和 Android 上使用 frp？</h2>
+<p><a href="../zh-Hant/">FerryPorts</a> 內建 frp 用戶端 frpc。以存取家中 NAS 為例，你可以在手機上新增 STCP Visitor，連線至家中裝置已註冊的服務。</p>
+<p><a href="frp-nas">如何在手機上使用 frp？用 frp STCP 存取 NAS</a></p>
+<p>使用 STCP 時，家中的 frpc 註冊服務，手機上的 FerryPorts 作為 Visitor 連線，將手機的本機連接埠轉送至遠端服務。如果你已使用 SSH 而非 frp，可參考<a href="ssh-nas">透過 SSH 反向連接埠轉送存取 NAS</a>或<a href="ssh-jump">SSH 跳板機連線指南</a>。</p>
+<p>你需要自行準備有權存取的 frps 伺服器及設定。背景執行受系統設定、網路狀態和權限限制。設定方式和應用程式支援的功能，請參閱 FerryPorts 支援指南。</p>
 <h2>進一步了解 frp</h2>
 <p>在官方專案中查看原始碼、文件和使用範例。</p>
 <p><a href="https://github.com/fatedier/frp">frp 官方 GitHub 專案</a></p>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FerryPorts privacy policy: on-device configuration, connection history, location permissions, and server data processing.">
+<meta name="description" content="Learn how FerryPorts on Android, iOS and iPadOS stores credentials, handles connection data and lets you delete local data.">
 <title>Privacy Policy · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/en/privacy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="Privacy Policy · FerryPorts">
-<meta property="og:description" content="FerryPorts privacy policy: on-device configuration, connection history, location permissions, and server data processing.">
+<meta property="og:description" content="Learn how FerryPorts on Android, iOS and iPadOS stores credentials, handles connection data and lets you delete local data.">
 <meta property="og:url" content="https://ferryports.erickk.app/en/privacy">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/privacy">
@@ -38,8 +38,39 @@
 <main id="content" tabindex="-1">
 <p class="eyebrow">PRIVACY POLICY</p>
 <h1>Privacy Policy</h1>
-<p class="muted">Updated December 17, 2026.</p>
-<p>FerryPorts connects to frps servers you choose. This policy covers the app and this support website.</p>
+<p class="muted">Updated December 23, 2026.</p>
+<p>FerryPorts connects to frps or SSH servers you choose. This policy covers the app and this website.</p>
+<section aria-labelledby="android">
+<h2 id="android">How does FerryPorts for Android handle my data?</h2>
+<p>You do not need a FerryPorts account. The Android app does not request location access or include ads or usage analytics.</p>
+<details class="privacy-detail">
+<summary>Device storage and backups</summary>
+<div class="detail-content">
+<p>FerryPorts encrypts configuration settings and credentials on your device. Imported certificates and private keys stay in app storage. Android system backups exclude this data. The app does not automatically upload settings or logs to the developer.</p>
+<p>FerryPorts saves the run mode and connection preferences on your device so it can restore the connections you selected after a restart. The Android app does not track your movements or include the iOS connection history map.</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>What data is sent when I connect?</summary>
+<div class="detail-content">
+<p>When you connect, your server receives your IP address, connection time and information needed for authentication and forwarding. Depending on your configuration and protocol, this can include a username, hostname, client or session ID, operating system and version information. Destination services receive the traffic you send through the tunnel. DNS, OIDC or STUN services may process lookups, authentication requests or network addresses as configured. SSH encrypts the connection. Protection for frp traffic depends on your settings. Use servers you trust.</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>Background activity and notifications</summary>
+<div class="detail-content">
+<p>Tunnels can stay active while you use other apps. The notification may show connection status on your lock screen. You can stop all connections from the notification. Turn off automatic reconnection and connection on boot if you do not want the app to reconnect under those conditions.</p>
+</div>
+</details>
+<details class="privacy-detail">
+<summary>Exporting, sharing and deleting files</summary>
+<div class="detail-content">
+<p>When you choose to export or share, FerryPorts sends the file to the app or location you select. An SSH configuration may contain a plaintext password or private key. Recipients can keep a copy. Deleting your configuration does not revoke their access. If credentials are exposed, change the password or remove the corresponding public key from the server.</p>
+<p>Deleting a configuration removes its local settings. Remove shared certificates and keys separately in More → Certificates and Keys. Protect exported or shared files, which may contain credentials. Deleting local data leaves original files, shared copies and server logs intact. Remove passwords, keys and other sensitive details before sending feedback.</p>
+</div>
+</details>
+</section>
+<h2 id="ios">iOS / iPadOS</h2>
 <section aria-label="Privacy overview">
 <ul class="privacy-overview">
 <li><strong>No ads or usage tracking</strong><p>No FerryPorts account is required. The app has no advertising, advertising tracking, or usage analytics service.</p></li>
@@ -50,7 +81,7 @@
 </ul>
 </section>
 <section aria-labelledby="details-title">
-<h2 id="details-title">How your data is handled</h2>
+<h2 id="details-title">How iOS and iPadOS handle your data</h2>
 <p class="muted">Expand a heading for storage details, third-party services, and deletion limits.</p>
 <details class="privacy-detail">
 <summary>On-device data</summary>
@@ -86,6 +117,9 @@
 <p>You can delete individual connection records or clear history. Deleting a profile removes its encrypted configuration document, connection history, and document key. Some keys may remain on your device after you uninstall the app. Delete profiles inside the app first when you want to remove their keys. Local deletion does not erase server logs, copies you saved elsewhere, or content you posted to another platform.</p>
 </div>
 </details>
+</section>
+<section aria-labelledby="website">
+<h2 id="website">Website and contact information for all platforms</h2>
 <details class="privacy-detail">
 <summary>What information is used when you visit this website or contact us?</summary>
 <div class="detail-content">

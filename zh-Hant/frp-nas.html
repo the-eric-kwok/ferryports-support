@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="在 iOS 上用 FerryPorts 設定 frpc，透過 STCP 存取家中 NAS。包含 frps 部署、iPhone 表單與 TOML 範例、Safari 測試和連線疑難排解。">
-<title>如何在 iPhone 上使用 frp？用 frp STCP 存取 NAS · FerryPorts</title>
+<meta name="description" content="在 iOS 和 Android 上用 FerryPorts 設定 frpc，透過 STCP 存取家中 NAS。包含 frps 部署、手機表單與 TOML 範例、瀏覽器測試和連線疑難排解。">
+<title>如何在手機上使用 frp？用 frp STCP 存取 NAS · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh-Hant/frp-nas">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
-<meta property="og:title" content="如何在 iPhone 上使用 frp？用 frp STCP 存取 NAS · FerryPorts">
-<meta property="og:description" content="在 iOS 上用 FerryPorts 設定 frpc，透過 STCP 存取家中 NAS。包含 frps 部署、iPhone 表單與 TOML 範例、Safari 測試和連線疑難排解。">
+<meta property="og:title" content="如何在手機上使用 frp？用 frp STCP 存取 NAS · FerryPorts">
+<meta property="og:description" content="在 iOS 和 Android 上用 FerryPorts 設定 frpc，透過 STCP 存取家中 NAS。包含 frps 部署、手機表單與 TOML 範例、瀏覽器測試和連線疑難排解。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh-Hant/frp-nas">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp-nas">
@@ -26,7 +26,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "FerryPorts", "item": "https://ferryports.erickk.app/zh-Hant/"},
     {"@type": "ListItem", "position": 2, "name": "使用支援", "item": "https://ferryports.erickk.app/zh-Hant/support"},
-    {"@type": "ListItem", "position": 3, "name": "如何在 iPhone 上使用 frp？用 frp STCP 存取 NAS"}
+    {"@type": "ListItem", "position": 3, "name": "如何在手機上使用 frp？用 frp STCP 存取 NAS"}
   ]
 }
 </script>
@@ -48,9 +48,9 @@
 </nav>
 <main id="content" class="tutorial" tabindex="-1">
 <p><a href="support#nas-tutorials">返回使用支援</a></p>
-<h1>如何在 iPhone 上使用 frp？用 frp STCP 存取 NAS</h1>
-<p><a href="https://apps.apple.com/us/app/ferryports/id6812227486">FerryPorts</a> 是內建 frpc 的 iOS 版 frp 用戶端。如果家中的 STCP 服務已註冊，可直接跳到<a href="#step-3">第 3 步，在 iPhone 上設定 FerryPorts</a>。</p>
-<p>家中的 frpc 和 iPhone 上的 FerryPorts 都主動連線到公網 VPS 上的 frps。STCP 以共用密鑰控制存取，NAS 網頁的連接埠無須對公網開放。範例使用 VPS 的 <code>vps.example.net:7000</code> 和 NAS 的 <code>192.168.1.50:8080</code>。</p>
+<h1>如何在手機上使用 frp？用 frp STCP 存取 NAS</h1>
+<p><a href="../zh-Hant/#download">FerryPorts</a> 是內建 frpc 的 frp 用戶端。如果家中的 STCP 服務已註冊，可直接跳到<a href="#step-3">第 3 步，在手機上設定 FerryPorts</a>。</p>
+<p>家中的 frpc 和手機上的 FerryPorts 都主動連線到公網 VPS 上的 frps。STCP 以共用密鑰控制存取，NAS 網頁的連接埠無須對公網開放。範例使用 VPS 的 <code>vps.example.net:7000</code> 和 NAS 的 <code>192.168.1.50:8080</code>。</p>
 <p>從 <a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a> 取得適用於 VPS 的 <code>frps</code> 和家中裝置的 <code>frpc</code>。後續指令在各自的程式目錄執行。請將範例的網域和 NAS 位址換成實際值。</p>
 
 <h2 id="step-1">1. 在 VPS 啟動 frps</h2>
@@ -83,7 +83,7 @@ localPort = 8080</code></pre>
 ./frpc -c ./frpc.toml</code></pre>
 <p>啟動 frpc 並保持執行。在記錄中確認 <code>nas-web</code> 註冊成功後再設定手機。</p>
 
-<h2 id="step-3">3. 在 iPhone 新增 STCP Visitor</h2>
+<h2 id="step-3">3. 在手機新增 STCP Visitor</h2>
 <p>在 FerryPorts 點「新增設定」，選擇 frp，設定名稱可填 <code>Home NAS</code>。依下表設定伺服器，新增並啟用一個 STCP Visitor。</p>
 <h3>frps 伺服器</h3>
 <table>
@@ -124,13 +124,13 @@ bindAddr = "127.0.0.1"
 bindPort = 18080</code></pre>
 </details>
 
-<h2 id="step-4">4. 用 Safari 驗證連線</h2>
-<p>儲存並啟用設定。在同一台 iPhone 的 Safari 開啟 <code>http://127.0.0.1:18080</code>。看到家中的 NAS 網頁或登入畫面即表示轉送成功。</p>
+<h2 id="step-4">4. 用瀏覽器驗證連線</h2>
+<p>儲存並啟用設定。在同一台手機的瀏覽器開啟 <code>http://127.0.0.1:18080</code>。看到家中的 NAS 網頁或登入畫面即表示轉送成功。</p>
 <ul>
 <li>手機無法登入 frps 時，核對 VPS 位址、<code>7000/TCP</code>、Token 和服務日誌。</li>
-<li>顯示已連線，但 Safari 無法開啟時，確認家中的 frpc 仍在執行、<code>nas-web</code> 已註冊，以及 <code>serverName</code> 和 <code>secretKey</code> 與代理一致。</li>
-<li>兩篇教學都用 <code>18080</code>。若同時啟用兩個設定，請將其中一個改用可用的本機連接埠，Safari 也改用對應的連接埠。</li>
-<li>切換至背景後斷線：iOS 可能暫停 App。回到 FerryPorts 查看狀態，必要時重新連線。</li>
+<li>顯示已連線，但瀏覽器無法開啟時，確認家中的 frpc 仍在執行、<code>nas-web</code> 已註冊，以及 <code>serverName</code> 和 <code>secretKey</code> 與代理一致。</li>
+<li>兩篇教學都用 <code>18080</code>。若同時啟用兩個設定，請將其中一個改用可用的本機連接埠，瀏覽器也改用對應的連接埠。</li>
+<li><a href="support#background">切到背景後斷線怎麼辦？</a></li>
 </ul>
 
 <h2 id="step-5">5. 設定開機自動啟動和憑證驗證</h2>
