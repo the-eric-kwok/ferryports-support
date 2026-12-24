@@ -16,22 +16,18 @@ function preferredLanguage(header) {
 }
 
 export function onRequest({ request, next }) {
-  const { pathname, search, searchParams } = new URL(request.url);
+  const { pathname, search } = new URL(request.url);
+  // A localized URL is an explicit choice and must remain stable for search and sharing.
+  // Only the bare root negotiates language; App and ordinary deep links pass through.
+  if (pathname !== '/') return next();
   const { headers } = request;
-  const page = pathname.match(/^\/(en|zh|zh-Hant|ko|ja)\/(?:(index|support|privacy|frp|frp-nas|ssh-nas|ssh-jump)(?:\.html)?\/?)?$/);
-  if (pathname !== '/' && !page) return next();
-
-  // Keep internal navigation usable even if the browser blocks preference cookies.
-  if (page && (searchParams.get('source') === 'app' || headers.get('Sec-Fetch-Site') === 'same-origin')) return next();
   const saved = headers.get('Cookie')?.match(/(?:^|;\s*)fp_lang=(en|zh|zh-Hant|ko|ja)(?:;|$)/)?.[1];
   const language = saved || preferredLanguage(headers.get('Accept-Language') || '');
-  if (page && (!language || page[1] === language)) return next();
 
-  const article = page?.[2] === 'index' ? '' : page?.[2] || '';
   return new Response(null, {
     status: 302,
     headers: {
-      Location: '/' + (language || 'en') + '/' + article + search,
+      Location: '/' + (language || 'en') + '/' + search,
       'Cache-Control': 'private, no-store',
       Vary: 'Accept-Language, Cookie'
     }

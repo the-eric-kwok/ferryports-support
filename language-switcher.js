@@ -39,20 +39,9 @@
       target.searchParams.set('source', 'app');
       location.assign(target);
     });
-  } else if (official) {
-    let saved;
-    try {
-      saved = localStorage.getItem('fp_lang');
-    } catch { /* The server can still use the preference cookie. */ }
-    if (['en', 'zh', 'zh-Hant', 'ja', 'ko'].includes(saved)) {
-      remember(saved);
-      const path = location.pathname.replace(/^\/(en|zh|zh-Hant|ja|ko)\//, '/' + saved + '/');
-      if (path !== location.pathname) {
-        location.replace(path + location.search + location.hash);
-        return;
-      }
-    }
   }
+  // Preferences affect future visits to the bare root only. Localized links
+  // always display their own language, even when a saved preference differs.
 
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
