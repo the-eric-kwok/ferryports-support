@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Learn how frpc and frps work together and how to use FerryPorts on iOS to connect to your home NAS.">
+<meta name="description" content="Learn how frpc and frps work together, and use FerryPorts, an iOS frp client, to access a private NAS via STCP.">
 <title>What is frp? How frpc and frps work together · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/en/frp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="What is frp? How frpc and frps work together · FerryPorts">
-<meta property="og:description" content="Learn how frpc and frps work together and how to use FerryPorts on iOS to connect to your home NAS.">
+<meta property="og:description" content="Learn how frpc and frps work together, and use FerryPorts, an iOS frp client, to access a private NAS via STCP.">
 <meta property="og:url" content="https://ferryports.erickk.app/en/frp">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp">
@@ -56,11 +56,12 @@
 <h2>How do I use frp on iOS?</h2>
 <p><a href="../en/">FerryPorts</a> runs frpc on your iPhone. For example, you can set up an STCP visitor to reach a NAS on your home network.</p>
 <p><a href="frp-nas">How do I use frp on iPhone? Access your NAS with frp STCP</a></p>
+<p>For STCP access, the frpc at home registers the service; FerryPorts on iPhone connects as a visitor. It forwards a local port on the phone to the remote service. If you already use SSH instead of frp, follow the <a href="ssh-nas">SSH reverse port forwarding guide for NAS access</a> or the <a href="ssh-jump">SSH jump host guide</a>.</p>
 <p>You need to prepare an authorized frps server and its configuration. Background operation depends on iOS, network conditions, and permissions. For setup and supported app features, see the FerryPorts support guide.</p>
 <h2>Explore the frp project</h2>
 <p>Read the source code, documentation, and examples in the official project.</p>
 <p><a href="https://github.com/fatedier/frp">Official frp project on GitHub</a></p>
-<p class="page-actions"><a class="button" href="../en/support">Get support</a><a href="../en/">Back to home</a></p>
+<p class="page-actions"><a href="https://apps.apple.com/us/app/ferryports/id6812227486">View FerryPorts on the App Store</a><a class="button" href="../en/support">Get support</a><a href="../en/">Back to home</a></p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../en/support">Contact & feedback</a></footer>
 </body>

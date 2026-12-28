@@ -103,6 +103,7 @@ sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS が応答しない状態が約 30 秒続くと自宅の SSH が終了し、5 秒後に systemd が再起動します。VPS では <code>ClientAliveInterval</code> と <code>ClientAliveCountMax</code> で古い接続を整理します。</p>
 <p>回線が復旧したらログを確認して VPS で手順 2 の <code>curl</code> を再実行し、Safari を再読み込みします。<code>remote port forwarding failed</code> が出たら古い接続が <code>18081</code> を使っていないか、<code>PermitListen</code> が <code>-R</code> の待ち受け先と一致するか確認します。</p>
 <div class="related"><a href="support?protocol=ssh#connection-troubleshooting">接続の問題</a> · <a href="frp-nas">frp STCP で自宅の NAS に接続する</a></div>
+<p class="page-actions"><a class="button" href="https://apps.apple.com/us/app/ferryports/id6812227486">App Store で FerryPorts を見る</a></p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ja/support?protocol=ssh#contact">お問い合わせとフィードバック</a></footer>
 </body>

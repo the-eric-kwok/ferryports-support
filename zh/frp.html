@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="了解 frp 客户端 frpc 和服务端 frps 如何配合，以及如何在 iOS 上使用 FerryPorts 访问家中 NAS。">
+<meta name="description" content="了解 frpc 与 frps 的工作方式，以及如何使用 iOS 版 frp 客户端 FerryPorts，通过 STCP 访问内网 NAS。">
 <title>什么是 frp？frpc 和 frps 如何配合？ · FerryPorts</title>
 <link rel="canonical" href="https://ferryports.erickk.app/zh/frp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FerryPorts">
 <meta property="og:title" content="什么是 frp？frpc 和 frps 如何配合？ · FerryPorts">
-<meta property="og:description" content="了解 frp 客户端 frpc 和服务端 frps 如何配合，以及如何在 iOS 上使用 FerryPorts 访问家中 NAS。">
+<meta property="og:description" content="了解 frpc 与 frps 的工作方式，以及如何使用 iOS 版 frp 客户端 FerryPorts，通过 STCP 访问内网 NAS。">
 <meta property="og:url" content="https://ferryports.erickk.app/zh/frp">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp">
@@ -56,11 +56,12 @@
 <h2>如何在 iOS 上使用 frp？</h2>
 <p><a href="../zh/">FerryPorts</a> 内置了 frp 客户端 frpc。以访问家中 NAS 为例，你可以在 iPhone 上添加 STCP Visitor，连接家中设备已注册的服务。</p>
 <p><a href="frp-nas">如何在 iPhone 上使用 frp？用 frp STCP 访问 NAS</a></p>
+<p>使用 STCP 时，家中的 frpc 注册服务，iPhone 上的 FerryPorts 作为 Visitor 连接，将手机的本地端口转发到远端服务。如果你已经使用 SSH 而非 frp，可参考<a href="ssh-nas">通过 SSH 反向端口转发访问 NAS</a>或<a href="ssh-jump">SSH 跳板机连接指南</a>。</p>
 <p>你需要自行准备有权访问的 frps 服务器及配置。后台运行受 iOS、网络状态和权限限制。设置方法和应用支持的功能，请参阅 FerryPorts 支持指南。</p>
 <h2>进一步了解 frp</h2>
 <p>在官方项目中查看源代码、文档和使用示例。</p>
 <p><a href="https://github.com/fatedier/frp">frp 官方 GitHub 项目</a></p>
-<p class="page-actions"><a class="button" href="../zh/support">获取支持</a><a href="../zh/">返回首页</a></p>
+<p class="page-actions"><a href="https://apps.apple.com/us/app/ferryports/id6812227486">在 App Store 查看 FerryPorts</a><a class="button" href="../zh/support">获取支持</a><a href="../zh/">返回首页</a></p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh/support">联系与反馈</a></footer>
 </body>

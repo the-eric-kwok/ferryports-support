@@ -103,6 +103,7 @@ sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
 <p>VPS 持續無回應時，家中 SSH 程序約 30 秒後結束，systemd 等待 5 秒再啟動。VPS 上的 <code>ClientAliveInterval</code> 和 <code>ClientAliveCountMax</code> 用於清除失聯的舊連線。</p>
 <p>網路恢復後查看服務記錄，在 VPS 重新執行步驟 2 的 <code>curl</code>，再重新整理 Safari。若出現 <code>remote port forwarding failed</code>，請檢查舊通道是否還占用 <code>18081</code>，以及 <code>PermitListen</code> 是否符合 <code>-R</code> 的監聽位址和連接埠。</p>
 <div class="related"><a href="support?protocol=ssh#connection-troubleshooting">連線疑難排解</a> · <a href="frp-nas">使用 frp STCP 存取家中 NAS</a></div>
+<p class="page-actions"><a class="button" href="https://apps.apple.com/us/app/ferryports/id6812227486">在 App Store 查看 FerryPorts</a></p>
 </main>
 <footer><span>FerryPorts © 2026 郭耀铭</span><a href="../zh-Hant/support?protocol=ssh#contact">聯絡與回饋</a></footer>
 </body>
