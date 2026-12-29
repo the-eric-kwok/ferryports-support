@@ -147,7 +147,7 @@ body:has(#help-ssh:checked) .support [data-protocol="frp"] { display: none; }
 .language-switcher.is-enhanced .language-options {
   position: absolute; top: 100%; right: 0; z-index: 10;
   display: block; width: max-content; min-width: 150px; max-width: calc(100vw - 44px);
-  max-height: min(320px, 60vh); overflow-y: auto;
+  max-height: min(520px, 60vh); overflow-y: auto; overscroll-behavior: contain;
   padding: 6px; border: 1px solid var(--line); border-radius: 10px;
   background: #f8f9fc; box-shadow: 0 8px 24px #0002;
 }
@@ -157,3 +157,6 @@ code { overflow-wrap: anywhere; }
 @media (prefers-color-scheme: dark) {
   .language-switcher.is-enhanced .language-options { background: #141b22; }
 }
+
+.language-trigger, .language-options, h1, h2, h3, summary, .page-actions { overflow-wrap: anywhere; }
+.language-trigger { max-width: 100%; white-space: normal; }

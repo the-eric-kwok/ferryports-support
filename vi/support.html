@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Thiết lập Visitor cho frp hoặc chuyển tiếp cổng qua SSH trên iPhone. Khắc phục lỗi đăng nhập frps, lỗi không tải được trang sau khi kết nối và tình trạng mất kết nối khi chuyển mạng." name="description"/>
+<title>Thiết lập và khắc phục sự cố frp và SSH · FerryPorts</title>
+<link href="https://ferryports.erickk.app/vi/support" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Thiết lập và khắc phục sự cố frp và SSH · FerryPorts" property="og:title"/>
+<meta content="Thiết lập Visitor cho frp hoặc chuyển tiếp cổng qua SSH trên iPhone. Khắc phục lỗi đăng nhập frps, lỗi không tải được trang sau khi kết nối và tình trạng mất kết nối khi chuyển mạng." property="og:description"/>
+<meta content="https://ferryports.erickk.app/vi/support" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<script defer="" src="../support.js?v=49a15d45a238"></script>
+<link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/support">
+<link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/support">
+<link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/support">
+<link rel="alternate" hreflang="ja" href="https://ferryports.erickk.app/ja/support">
+<link rel="alternate" hreflang="ko" href="https://ferryports.erickk.app/ko/support">
+<link rel="alternate" hreflang="de" href="https://ferryports.erickk.app/de/support">
+<link rel="alternate" hreflang="es" href="https://ferryports.erickk.app/es/support">
+<link rel="alternate" hreflang="es-419" href="https://ferryports.erickk.app/es-419/support">
+<link rel="alternate" hreflang="ru" href="https://ferryports.erickk.app/ru/support">
+<link rel="alternate" hreflang="pt-BR" href="https://ferryports.erickk.app/pt-BR/support">
+<link rel="alternate" hreflang="vi" href="https://ferryports.erickk.app/vi/support">
+<link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/support">
+</head>
+<body>
+<a class="skip-link" href="#content">Chuyển đến nội dung</a>
+<nav aria-label="Điều hướng chính" class="support-nav"><a class="brand" href="../vi/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../vi/privacy">Chính sách quyền riêng tư</a><a aria-current="page" href="../vi/support">Hỗ trợ</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Chọn ngôn ngữ · Tiếng Việt" class="language-trigger" hidden="" type="button"><span lang="vi">Tiếng Việt</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Chọn ngôn ngữ" class="language-options" id="language-options">
+<li><a href="../en/support" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/support" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/support" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/support" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/support" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../de/support" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="../es/support" lang="es" hreflang="es">Español (España)</a></li>
+<li><a href="../es-419/support" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a></li>
+<li><a href="../ru/support" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="../pt-BR/support" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><span lang="vi" aria-current="true">Tiếng Việt<span aria-hidden="true"> ✓</span></span></li>
+</ul>
+</div>
+<fieldset class="protocol-help">
+<legend>Giao thức cần trợ giúp</legend>
+<input aria-controls="content" checked="" class="protocol-choice" id="help-frp" name="help-protocol" type="radio" value="frp"/>
+<input aria-controls="content" class="protocol-choice" id="help-ssh" name="help-protocol" type="radio" value="ssh"/>
+<div class="protocol-segments">
+<label for="help-frp">frp</label>
+<label for="help-ssh">SSH</label>
+</div>
+</fieldset>
+</nav>
+<main class="support" id="content" tabindex="-1">
+<h1>Thiết lập và khắc phục sự cố frp và SSH</h1>
+<ul class="help-links">
+<li><a href="#start">Thêm kết nối</a></li>
+<li data-protocol="ssh"><a href="#ssh-jump">Máy chủ trung gian</a></li>
+<li><a href="#nas-tutorials">NAS tại nhà</a></li>
+<li><a href="#connection-troubleshooting">Khắc phục sự cố</a></li>
+<li><a href="#keys"><span data-protocol="frp">Chứng chỉ và khóa</span><span data-protocol="ssh">Khóa và thông tin xác thực</span></a></li>
+<li><a href="#contact">Liên hệ</a></li>
+</ul>
+<h2 id="start">Làm thế nào để kết nối với máy chủ có sẵn?</h2>
+<p>Trong FerryPorts, chạm vào Thêm cấu hình, nhập tên rồi chọn giao thức mà máy chủ sử dụng.</p>
+<p data-protocol="frp">Nhập địa chỉ máy chủ frps, cổng và thông tin xác thực. Thêm và bật ít nhất một Visitor.</p>
+<p data-protocol="frp"><a href="frp-nas#step-3">Thiết lập frp trên iPhone</a></p>
+<p data-protocol="ssh">Nhập thông tin đăng nhập, kiểm tra dấu vân tay của khóa máy chủ rồi thêm và bật một quy tắc chuyển tiếp cổng cục bộ.</p>
+<p>Lưu và bật cấu hình. Mở phần chi tiết cấu hình để xem trạng thái và nhật ký.</p>
+<section data-protocol="ssh">
+<h2 id="ssh-jump">Làm thế nào để đăng nhập vào máy chủ nội bộ qua máy chủ trung gian?</h2>
+<p>Kết nối FerryPorts với máy chủ trung gian, sau đó dùng ứng dụng SSH trên iPhone để đăng nhập vào máy chủ nội bộ. Chỉ máy chủ trung gian cần có quyền truy cập dịch vụ nội bộ.</p>
+<p><a href="ssh-jump">Xem cách thiết lập máy chủ trung gian</a></p>
+</section>
+<h2 id="nas-tutorials">Làm thế nào để truy cập NAS khi mạng ở nhà không có IP công cộng?</h2>
+<p>Bạn cần một VPS có IP công cộng và một thiết bị luôn bật có thể truy cập NAS. Cả thiết bị ở nhà và iPhone đều chủ động kết nối đến VPS nên bạn không cần mở cổng cho kết nối đến trên bộ định tuyến ở nhà.</p>
+<ul class="guide-links">
+<li data-protocol="frp"><a href="frp-nas">Hướng dẫn về STCP</a> Cài frps trên VPS và frpc trên thiết bị ở nhà.</li>
+<li data-protocol="ssh"><a href="ssh-nas">Hướng dẫn chuyển tiếp ngược</a> Nếu cả hai thiết bị đều có SSH, bạn không cần cài thêm phần mềm chuyển tiếp. Hướng dẫn này chỉ cách dùng systemd để tự động khởi động lại đường hầm.</li>
+</ul>
+<details class="faq-recovery">
+<summary>Mất bao lâu để kết nối lại sau khi mất mạng hoặc chuyển giữa Wi‑Fi và mạng di động?</summary>
+<dl>
+<dt>Mất mạng ở nhà</dt>
+<dd data-protocol="frp">Sau lần đăng nhập thành công đầu tiên, nếu phát hiện mất kết nối, frpc sẽ thử đăng nhập lại và đăng ký lại proxy.</dd>
+<dd data-protocol="ssh">Với các cài đặt này, tiến trình SSH ở nhà sẽ thoát nếu VPS không phản hồi trong khoảng 30 giây. systemd đợi thêm 5 giây rồi khởi động lại tiến trình.</dd>
+<dt>Chuyển mạng trên iPhone</dt>
+<dd data-protocol="frp">Nếu kết nối ở nhà vẫn hoạt động, chỉ iPhone cần kết nối lại. frpc tích hợp trong ứng dụng sẽ tự kết nối lại khi phát hiện mất kết nối.</dd>
+<dd data-protocol="ssh">Nếu kết nối ở nhà vẫn hoạt động, chỉ iPhone cần kết nối lại. FerryPorts tự động thử lại và tăng dần thời gian chờ sau nhiều lần thất bại. Nếu chỉ dựa vào các gói tin duy trì kết nối, riêng việc phát hiện mất kết nối có thể mất 45–60 giây.</dd>
+</dl>
+<p>Thời gian khôi phục còn tùy vào lúc có mạng trở lại và lúc iOS cho phép ứng dụng chạy. Hãy tải lại trang sau khi kết nối lại. Việc có thể tiếp tục tải tệp bị gián đoạn hay không tùy thuộc vào NAS và ứng dụng bạn dùng.</p>
+</details>
+<h2 id="connection-troubleshooting">Phải làm gì nếu không kết nối được?</h2>
+<p>Mở phần chi tiết cấu hình để xem trạng thái và lỗi gần nhất. Sau khi sửa lỗi, chạm vào Thử lại ngay.</p>
+<div data-protocol="frp" id="help-frp-content">
+<dl>
+<dt>Không thể kết nối với frps</dt>
+<dd>Kiểm tra địa chỉ, cổng và tường lửa. Đảm bảo frps đang chạy. Nếu xác thực thất bại, hãy đối chiếu token hoặc các cài đặt xác thực khác ở hai đầu.</dd>
+<dt>Đã kết nối nhưng không truy cập được dịch vụ STCP</dt>
+<dd>Kiểm tra xem frpc ở nhà đã đăng ký proxy chưa. Giá trị <code>serverName</code> của Visitor phải trùng với <code>name</code> của proxy và cả hai phải dùng cùng một <code>secretKey</code>.</dd>
+</dl>
+</div>
+<div data-protocol="ssh" id="help-ssh-content">
+<dl>
+<dt>Khóa máy chủ đã thay đổi</dt>
+<dd>Trước khi cập nhật khóa đã lưu, hãy kiểm tra dấu vân tay mới trong bảng điều khiển máy chủ hoặc xác nhận với quản trị viên.</dd>
+<dt>Đăng nhập thất bại</dt>
+<dd>Kiểm tra địa chỉ máy chủ, cổng và tên người dùng. Nếu xác thực bằng khóa công khai, hãy kiểm tra xem tệp <code>authorized_keys</code> của người dùng có chứa khóa công khai tương ứng không.</dd>
+<dt>Đã kết nối nhưng không mở được trang</dt>
+<dd>Kiểm tra xem cổng cục bộ có bị trùng không. Đảm bảo máy chủ cho phép chuyển tiếp TCP cục bộ và truy cập được máy chủ đích qua cổng đích.</dd>
+</dl>
+</div>
+<details>
+<summary>Phải làm gì nếu ứng dụng bị mất kết nối khi chạy nền?</summary>
+<p><strong>Bạn nên cho phép FerryPorts truy cập vị trí khi chạy nền.</strong> Trên iOS, vào Cài đặt → Quyền riêng tư &amp; Bảo mật (Quyền riêng tư trên các phiên bản iOS cũ) → Dịch vụ định vị → FerryPorts rồi chọn Luôn luôn. Nếu chưa thấy tùy chọn này, hãy cấp quyền truy cập vị trí khi ứng dụng yêu cầu rồi kiểm tra lại trong Cài đặt.</p>
+<p>Khi có quyền truy cập vị trí trong nền, ứng dụng có thể ghi vị trí gần đúng vào bản ghi của các kết nối đang hoạt động và có thể duy trì kết nối nền lâu hơn. Thời gian ứng dụng chạy nền vẫn tùy thuộc vào cách iOS phân bổ thời gian chạy và tình trạng mạng. Tránh buộc đóng ứng dụng từ trình chuyển đổi ứng dụng. Nếu mất kết nối, hãy mở lại ứng dụng, xem trạng thái và nhật ký rồi chạm vào Thử lại ngay.</p>
+</details>
+<h2 id="keys"><span data-protocol="frp">Chứng chỉ và khóa</span><span data-protocol="ssh">Khóa và thông tin xác thực</span></h2>
+<details data-protocol="frp">
+<summary>Làm thế nào để nhập và sử dụng chứng chỉ TLS và khóa riêng tư?</summary>
+<p>Vào Thêm → Chứng chỉ và khóa → Nhập tệp để chọn một hoặc nhiều chứng chỉ PEM, khóa riêng tư hoặc tệp CA. Bạn cũng có thể chọn FerryPorts nếu thấy ứng dụng này trong bảng chia sẻ của ứng dụng Tệp. Nếu iOS yêu cầu cài đặt cấu hình, mở Keynote hoặc không hiển thị FerryPorts, hãy nhập tệp ngay trong FerryPorts. Bạn không cần đổi tên tệp.</p>
+<p>Mỗi tệp có thể có dung lượng tối đa 1 MiB. Với tệp .p12, .pfx hoặc PEM được bảo vệ bằng mật khẩu, hãy nhập mật khẩu tệp. Nếu không có mật khẩu, để trống ô này rồi chạm vào Mở khóa. Nếu có nhiều chứng chỉ, hãy kiểm tra tên và thời hạn hiệu lực trước khi chọn.</p>
+<p>Chạm vào chứng chỉ hoặc khóa rồi chọn một cấu hình trong mục Áp dụng cho… để thay thế cài đặt TLS tương ứng. Chứng chỉ, khóa riêng tư và tệp CA lần lượt tương ứng với <code>certFile</code>, <code>keyFile</code> và <code>trustedCaFile</code>.</p>
+<p>Nếu một tệp chứa cả chứng chỉ và khóa, hãy dùng cùng một đường dẫn cho <code>certFile</code> và <code>keyFile</code>. Nhập riêng chứng chỉ CA dùng để xác minh máy chủ.</p>
+</details>
+<details data-protocol="frp">
+<summary>Quản lý chứng chỉ như thế nào và khóa riêng tư được lưu ở đâu?</summary>
+<p>Vuốt sang trái để đổi tên hoặc xóa. Khi đổi tên, ứng dụng giữ nguyên phần mở rộng của tệp và cập nhật các cấu hình tham chiếu đến tệp đó. Sau khi thay tệp, hãy khởi động lại các cấu hình có sử dụng tệp.</p>
+<p>Khóa riêng tư được lưu trong Chuỗi khóa trên thiết bị này và không có trong các bản sao lưu iCloud và Finder. Trước khi đổi thiết bị, hãy vuốt sang trái trên tệp rồi chạm vào Xuất. Nhập bản sao lưu trên thiết bị mới. Bạn có thể lưu trực tiếp chứng chỉ không kèm khóa riêng tư.</p>
+<p>Xác minh danh tính để xuất khóa riêng tư. Hãy giữ mật khẩu sao lưu ở nơi an toàn vì bạn không thể khôi phục mật khẩu này. Nếu tắt bảo vệ bằng mật khẩu, bất kỳ ai có tệp đều có thể dùng khóa của bạn.</p>
+</details>
+<details data-protocol="ssh">
+<summary>Làm thế nào để sao lưu hoặc nhập khóa riêng tư SSH?</summary>
+<p>Sửa cấu hình SSH, chọn xác thực bằng khóa công khai rồi nhập tệp hoặc dán khóa. Bạn có thể dùng khóa được bảo vệ bằng mật khẩu ở định dạng OpenSSH, PKCS#8 hoặc PEM truyền thống cho RSA hay EC. Giới hạn là 64 KiB.</p>
+<p>Lưu cấu hình rồi chạm vào “Xuất khóa riêng tư”. Trên thiết bị mới, nhập tệp và kiểm tra dấu vân tay của khóa công khai trước khi lưu.</p>
+<p>Xác minh danh tính để xuất khóa riêng tư. Hãy giữ mật khẩu sao lưu ở nơi an toàn vì bạn không thể khôi phục mật khẩu này. Nếu tắt bảo vệ bằng mật khẩu, bất kỳ ai có tệp đều có thể dùng khóa của bạn.</p>
+</details>
+<details data-protocol="ssh">
+<summary>Làm thế nào để thu hồi quyền truy cập sau khi chia sẻ cấu hình?</summary>
+<p>Xóa cấu hình trên điện thoại không ngăn người khác đăng nhập. Khi chia sẻ cấu hình SSH, bạn cũng chia sẻ mật khẩu hoặc khóa riêng tư.</p>
+<p>Nếu đã chia sẻ khóa riêng tư, hãy xóa khóa công khai tương ứng khỏi tệp <code>authorized_keys</code> của người dùng trên máy chủ. Nếu đã chia sẻ mật khẩu, hãy đổi mật khẩu trên máy chủ.</p>
+</details>
+<h2 id="contact">Phản hồi và câu hỏi về quyền riêng tư</h2>
+<p>Gửi phản hồi qua <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> hoặc gửi email đến <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a>. Mọi người đều có thể xem nội dung đăng trên GitHub Issues. Email được gửi trực tiếp cho tác giả và không hiển thị công khai. Hãy cho biết phiên bản ứng dụng và iOS, các bước tái hiện lỗi và thông báo lỗi đã loại bỏ dữ liệu nhạy cảm. Không đăng thông tin xác thực, cấu hình đầy đủ, khóa riêng tư, vị trí cá nhân hoặc nhật ký chứa dữ liệu nhạy cảm. Nếu có câu hỏi về quyền riêng tư, hãy gửi email cho tác giả. Xem <a href="../vi/privacy">Chính sách quyền riêng tư</a> để biết cách lưu trữ và xóa dữ liệu.</p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">Liên hệ và phản hồi</a></footer>
+</body>
+</html>

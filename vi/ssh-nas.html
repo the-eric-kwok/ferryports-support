@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Mạng ở nhà không có IP công cộng? Dùng OpenSSH để chuyển tiếp dịch vụ web của NAS đến VPS rồi kết nối bằng FerryPorts trên iPhone và kiểm tra trong Safari." name="description"/>
+<title>Truy cập NAS từ iPhone bằng chuyển tiếp cổng SSH ngược · FerryPorts</title>
+<link href="https://ferryports.erickk.app/vi/ssh-nas" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Truy cập NAS từ iPhone bằng chuyển tiếp cổng SSH ngược · FerryPorts" property="og:title"/>
+<meta content="Mạng ở nhà không có IP công cộng? Dùng OpenSSH để chuyển tiếp dịch vụ web của NAS đến VPS rồi kết nối bằng FerryPorts trên iPhone và kiểm tra trong Safari." property="og:description"/>
+<meta content="https://ferryports.erickk.app/vi/ssh-nas" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FerryPorts",
+      "item": "https://ferryports.erickk.app/vi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Hỗ trợ",
+      "item": "https://ferryports.erickk.app/vi/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Truy cập NAS từ iPhone bằng chuyển tiếp cổng SSH ngược"
+    }
+  ]
+}
+</script>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-nas">
+<link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/ssh-nas">
+<link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/ssh-nas">
+<link rel="alternate" hreflang="ja" href="https://ferryports.erickk.app/ja/ssh-nas">
+<link rel="alternate" hreflang="ko" href="https://ferryports.erickk.app/ko/ssh-nas">
+<link rel="alternate" hreflang="de" href="https://ferryports.erickk.app/de/ssh-nas">
+<link rel="alternate" hreflang="es" href="https://ferryports.erickk.app/es/ssh-nas">
+<link rel="alternate" hreflang="es-419" href="https://ferryports.erickk.app/es-419/ssh-nas">
+<link rel="alternate" hreflang="ru" href="https://ferryports.erickk.app/ru/ssh-nas">
+<link rel="alternate" hreflang="pt-BR" href="https://ferryports.erickk.app/pt-BR/ssh-nas">
+<link rel="alternate" hreflang="vi" href="https://ferryports.erickk.app/vi/ssh-nas">
+<link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/ssh-nas">
+</head>
+<body>
+<a class="skip-link" href="#content">Chuyển đến nội dung</a>
+<nav aria-label="Điều hướng chính"><a class="brand" href="../vi/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../vi/privacy">Chính sách quyền riêng tư</a><a href="../vi/support?protocol=ssh">Hỗ trợ</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Chọn ngôn ngữ · Tiếng Việt" class="language-trigger" hidden="" type="button"><span lang="vi">Tiếng Việt</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Chọn ngôn ngữ" class="language-options" id="language-options">
+<li><a href="../en/ssh-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-nas" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-nas" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-nas" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../de/ssh-nas" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="../es/ssh-nas" lang="es" hreflang="es">Español (España)</a></li>
+<li><a href="../es-419/ssh-nas" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a></li>
+<li><a href="../ru/ssh-nas" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="../pt-BR/ssh-nas" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><span lang="vi" aria-current="true">Tiếng Việt<span aria-hidden="true"> ✓</span></span></li>
+</ul>
+</div>
+</nav>
+<main class="tutorial" id="content" tabindex="-1">
+<p><a href="support?protocol=ssh#nas-tutorials">Quay lại trang hỗ trợ</a></p>
+<h1>Truy cập NAS từ iPhone bằng chuyển tiếp cổng SSH ngược</h1>
+<p>Một thiết bị ở nhà mở đường hầm SSH ngược đến VPS có IP công cộng. FerryPorts trên iPhone kết nối với cùng VPS đó. Bạn có thể để tính năng chuyển tiếp cổng đến trên bộ định tuyến ở nhà ở trạng thái tắt. Ví dụ này dùng <code>vps.example.net:22</code> cho VPS và <code>192.168.1.50:8080</code> cho giao diện web của NAS qua HTTP. Hãy thay bằng địa chỉ thực tế của bạn.</p>
+<details>
+<summary>Bạn đã có máy chủ SSH có thể kết nối trực tiếp?</summary>
+<p>Nếu iPhone có thể kết nối với một máy chủ SSH truy cập được NAS, hãy chuyển thẳng đến <a href="#step-3">bước 3</a>. Dùng thông tin đăng nhập của máy chủ đó, đặt máy chủ đích là NAS có địa chỉ <code>192.168.1.50</code> và cổng <code>8080</code>. Bỏ qua phần thiết lập đường hầm ngược và systemd.</p>
+</details>
+<h2 id="step-1">1. Thiết lập hai tài khoản SSH trên VPS</h2>
+<p>Tạo hai tài khoản người dùng thông thường trên VPS. Thiết bị ở nhà dùng <code>nas-reverse</code> để chuyển tiếp giao diện web của NAS đến <code>127.0.0.1:18081</code> trên VPS. iPhone dùng <code>nas-iphone</code> để truy cập cổng đó. Ở các bước sau, mỗi thiết bị sẽ tạo khóa riêng cho mình.</p>
+<p><a download="" href="../examples/nas-reverse-sshd.conf">Tải tệp cấu hình sshd mẫu cho VPS</a></p>
+<p>Thêm cả hai khối <code>Match User</code> trong tệp đã tải vào cuối tệp <code>/etc/ssh/sshd_config</code>. Khối đầu giới hạn địa chỉ và cổng mà thiết bị ở nhà có thể lắng nghe. Khối thứ hai giới hạn đích chuyển tiếp của iPhone. Cho phép kết nối đến qua <code>22/TCP</code>. Cổng <code>18081</code> chỉ lắng nghe trên địa chỉ loopback của VPS.</p>
+<p>Giữ phiên quản trị mở và chạy <code>sudo sshd -t</code>. Chỉ tải lại SSH sau khi kiểm tra thành công. Trên Debian hoặc Ubuntu, lệnh thường dùng là <code>sudo systemctl reload ssh</code>.</p>
+<h2 id="step-2">2. Khởi động đường hầm ngược tại nhà</h2>
+<p>Trên thiết bị Linux ở nhà, đăng nhập bằng tài khoản <code>homeuser</code>. Kiểm tra xem có mở được <code>http://192.168.1.50:8080</code> trên thiết bị đó không. Tạo một cặp khóa dành riêng cho đường hầm. Để trống cụm mật khẩu để dịch vụ systemd trong ví dụ bên dưới có thể tự đăng nhập.</p>
+<pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
+<p>Trên VPS, thêm nội dung của <code>nas_reverse.pub</code> vào cuối tệp <code>~/.ssh/authorized_keys</code> của tài khoản <code>nas-reverse</code>. Trên thiết bị ở nhà, dùng chính tài khoản <code>homeuser</code> để chạy lệnh sau. Khi kết nối lần đầu, hãy đối chiếu dấu vân tay với thông tin trong bảng điều khiển quản trị VPS trước khi chấp nhận. SSH lưu khóa trong <code>known_hosts</code>.</p>
+<pre><!--email_off--><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+  -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -R 127.0.0.1:18081:192.168.1.50:8080 \
+  nas-reverse@vps.example.net</code><!--/email_off--></pre>
+<p>Để lệnh tiếp tục chạy. Trong phiên quản trị VPS, chạy lệnh bên dưới. Khi nhận được trang NAS hoặc được chuyển hướng đến màn hình đăng nhập, hãy chuyển sang bước tiếp theo.</p>
+<pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
+<h2 id="step-3">3. Thêm chuyển tiếp cục bộ trên iPhone</h2>
+<ol>
+<li>Trong FerryPorts, chạm vào Thêm cấu hình rồi chọn SSH. Nhập địa chỉ máy chủ <code>vps.example.net</code>, cổng <code>22</code> và tên người dùng <code>nas-iphone</code>. Đặt tên cấu hình là <code>Home NAS</code>.</li>
+<li>Chọn Khóa công khai. Chạm vào Tạo khóa mới rồi chọn Sao chép khóa công khai. Trên VPS, dán khóa vào cuối tệp <code>~/.ssh/authorized_keys</code> của tài khoản <code>nas-iphone</code>.</li>
+<li>Chạm vào Lấy khóa máy chủ. Đối chiếu dấu vân tay với thông tin trong bảng điều khiển quản trị VPS. Nếu trùng khớp, hãy chạm vào Tin cậy.</li>
+<li>Chạm vào Thêm chuyển tiếp. Địa chỉ cục bộ trỏ đến iPhone, còn máy chủ đích là VPS. Cả hai đều dùng địa chỉ <code>127.0.0.1</code> nhưng khác cổng.</li>
+</ol>
+<table>
+<tr><th scope="row">Tên chuyển tiếp</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">Địa chỉ cục bộ</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Cổng cục bộ</th><td><code>18080</code></td></tr>
+<tr><th scope="row">Máy chủ đích</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Cổng đích</th><td><code>18081</code></td></tr>
+</table>
+<h2 id="step-4">4. Kiểm tra trong Safari</h2>
+<p>Lưu và bật cấu hình. Trên cùng iPhone đó, mở <code>http://127.0.0.1:18080</code> trong Safari. Nếu thấy giao diện web hoặc trang đăng nhập của NAS, bạn đã chuyển tiếp thành công.</p>
+<p>Nếu Safari không tải được trang, hãy kiểm tra cổng cục bộ <code>18080</code>. Đối với đường hầm ngược qua VPS, đích là <code>127.0.0.1:18081</code>. Nếu bạn kết nối trực tiếp với máy chủ SSH có thể truy cập NAS, hãy dùng địa chỉ và cổng của NAS, chẳng hạn như <code>192.168.1.50:8080</code>, rồi bỏ qua bước 5.</p>
+<p>Nếu cấu hình khác đang dùng cổng <code>18080</code>, hãy chọn một cổng cục bộ còn trống và sửa URL trong Safari cho khớp.</p>
+<h2 id="step-5">5. Tự chạy khi khởi động máy và tự động kết nối lại</h2>
+<p>Trên thiết bị ở nhà, nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd> trong cửa sổ dòng lệnh đang chạy <code>ssh -NT</code> để giải phóng cổng <code>18081</code> cho systemd.</p>
+<p><a download="" href="../examples/nas-reverse-ssh.service">Tải tệp dịch vụ systemd mẫu</a></p>
+<p>Trên thiết bị Linux ở nhà, lưu tệp mẫu vào <code>/etc/systemd/system/nas-reverse-ssh.service</code>. Thay giá trị <code>User</code>, đường dẫn đến khóa và tệp <code>known_hosts</code> cùng địa chỉ và cổng của VPS và NAS. Để tự khởi động, dịch vụ cần truy cập được một khóa riêng dành cho dịch vụ mà không cần hỏi mật khẩu. Ví dụ này dùng khóa riêng tư không có cụm mật khẩu và đặt quyền truy cập tệp là <code>600</code>.</p>
+<pre><code>sudo systemd-analyze verify /etc/systemd/system/nas-reverse-ssh.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now nas-reverse-ssh.service
+sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
+<p>Nếu VPS ngừng phản hồi, tiến trình SSH ở nhà sẽ thoát sau khoảng 30 giây. systemd đợi 5 giây rồi khởi động lại tiến trình. Trên VPS, hai tùy chọn <code>ClientAliveInterval</code> và <code>ClientAliveCountMax</code> giúp dọn các phiên không còn hoạt động.</p>
+<p>Khi có mạng trở lại, hãy kiểm tra nhật ký, chạy lại lệnh <code>curl</code> ở bước 2 trên VPS rồi tải lại trang trong Safari. Nếu gặp lỗi <code>remote port forwarding failed</code>, hãy kiểm tra xem đường hầm cũ có còn chiếm cổng <code>18081</code> không và <code>PermitListen</code> có khớp với địa chỉ và cổng lắng nghe trong <code>-R</code> không.</p>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">Khắc phục sự cố</a> · <a href="frp-nas">Truy cập NAS tại nhà bằng frp STCP</a></div>
+<p class="page-actions"><a class="button" href="https://apps.apple.com/app/ferryports/id6812227486">Xem FerryPorts trên App Store</a></p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../vi/support?protocol=ssh#contact">Liên hệ và phản hồi</a></footer>
+</body>
+</html>

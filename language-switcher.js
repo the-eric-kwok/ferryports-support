@@ -17,7 +17,7 @@
   if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
     for (const link of document.querySelectorAll('a[href]')) {
       const href = link.getAttribute('href');
-      if (!/^(?:\.\.\/[a-zA-Z-]+\/[a-z-]*|[a-z-]+)(?:[?#]|$)/.test(href)) continue;
+      if (!/^(?:\.\.\/[a-zA-Z0-9-]+\/[a-z-]*|[a-z-]+)(?:[?#]|$)/.test(href)) continue;
       link.pathname += link.pathname.endsWith('/') ? 'index.html' : '.html';
     }
   }
@@ -34,7 +34,7 @@
       const link = event.target.closest('a[href]');
       if (!link || link.target || link.hasAttribute('download') || link.getAttribute('href').startsWith('#')) return;
       const target = new URL(link.href);
-      if (target.origin !== location.origin || !/^\/(en|zh|zh-Hant|ja|ko)\//.test(target.pathname)) return;
+      if (target.origin !== location.origin || !/^\/(en|zh|zh-Hant|ja|ko|de|es|es-419|ru|pt-BR|vi)\//.test(target.pathname)) return;
       event.preventDefault();
       target.searchParams.set('source', 'app');
       location.assign(target);
@@ -52,11 +52,11 @@
 
     options.addEventListener('click', event => {
       const link = event.target.closest('a[hreflang]');
-      if (!link || !official) return;
+      if (!link) return;
       const language = link.hreflang === 'zh-Hans' ? 'zh' : link.hreflang;
       link.search = location.search;
       link.hash = location.hash;
-      if (fromApp) return;
+      if (!official || fromApp) return;
       try {
         localStorage.setItem('fp_lang', language);
       } catch { /* Keep the link usable in restricted browsers. */ }

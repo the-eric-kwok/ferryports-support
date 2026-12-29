@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Kết nối FerryPorts với máy chủ trung gian, sau đó dùng ứng dụng SSH trên iPhone để đăng nhập vào máy chủ nội bộ. Chỉ máy chủ trung gian cần có quyền truy cập dịch vụ nội bộ." name="description"/>
+<title>Kết nối từ iPhone đến máy chủ nội bộ qua máy chủ trung gian SSH · FerryPorts</title>
+<link href="https://ferryports.erickk.app/vi/ssh-jump" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Kết nối từ iPhone đến máy chủ nội bộ qua máy chủ trung gian SSH · FerryPorts" property="og:title"/>
+<meta content="Kết nối FerryPorts với máy chủ trung gian, sau đó dùng ứng dụng SSH trên iPhone để đăng nhập vào máy chủ nội bộ. Chỉ máy chủ trung gian cần có quyền truy cập dịch vụ nội bộ." property="og:description"/>
+<meta content="https://ferryports.erickk.app/vi/ssh-jump" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FerryPorts",
+      "item": "https://ferryports.erickk.app/vi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Hỗ trợ",
+      "item": "https://ferryports.erickk.app/vi/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Kết nối từ iPhone đến máy chủ nội bộ qua máy chủ trung gian SSH"
+    }
+  ]
+}
+</script>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-jump">
+<link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/ssh-jump">
+<link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/ssh-jump">
+<link rel="alternate" hreflang="ja" href="https://ferryports.erickk.app/ja/ssh-jump">
+<link rel="alternate" hreflang="ko" href="https://ferryports.erickk.app/ko/ssh-jump">
+<link rel="alternate" hreflang="de" href="https://ferryports.erickk.app/de/ssh-jump">
+<link rel="alternate" hreflang="es" href="https://ferryports.erickk.app/es/ssh-jump">
+<link rel="alternate" hreflang="es-419" href="https://ferryports.erickk.app/es-419/ssh-jump">
+<link rel="alternate" hreflang="ru" href="https://ferryports.erickk.app/ru/ssh-jump">
+<link rel="alternate" hreflang="pt-BR" href="https://ferryports.erickk.app/pt-BR/ssh-jump">
+<link rel="alternate" hreflang="vi" href="https://ferryports.erickk.app/vi/ssh-jump">
+<link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/ssh-jump">
+</head>
+<body>
+<a class="skip-link" href="#content">Chuyển đến nội dung</a>
+<nav aria-label="Điều hướng chính"><a class="brand" href="../vi/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../vi/privacy">Chính sách quyền riêng tư</a><a href="../vi/support?protocol=ssh">Hỗ trợ</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Chọn ngôn ngữ · Tiếng Việt" class="language-trigger" hidden="" type="button"><span lang="vi">Tiếng Việt</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Chọn ngôn ngữ" class="language-options" id="language-options">
+<li><a href="../en/ssh-jump" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-jump" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-jump" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-jump" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-jump" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../de/ssh-jump" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="../es/ssh-jump" lang="es" hreflang="es">Español (España)</a></li>
+<li><a href="../es-419/ssh-jump" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a></li>
+<li><a href="../ru/ssh-jump" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="../pt-BR/ssh-jump" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><span lang="vi" aria-current="true">Tiếng Việt<span aria-hidden="true"> ✓</span></span></li>
+</ul>
+</div>
+</nav>
+<main class="tutorial" id="content" tabindex="-1">
+<p><a href="support?protocol=ssh#ssh-jump">Quay lại trang hỗ trợ</a></p>
+<h1>Kết nối từ iPhone đến máy chủ nội bộ qua máy chủ trung gian SSH</h1>
+<p>Kết nối FerryPorts với máy chủ trung gian, sau đó dùng ứng dụng SSH trên iPhone để đăng nhập vào máy chủ nội bộ. Chỉ máy chủ trung gian cần có quyền truy cập dịch vụ nội bộ.</p>
+<h2 id="step-1">1. Kết nối với máy chủ trung gian</h2>
+<p>Ví dụ này dùng hai tài khoản. Bạn dùng <!--email_off--><code>relay@jump.example.net</code><!--/email_off--> để đăng nhập vào máy chủ trung gian và <!--email_off--><code>alice@10.0.0.20</code><!--/email_off--> để đăng nhập vào máy chủ nội bộ. Thay bằng tài khoản và địa chỉ của bạn. Hãy kiểm tra xem tài khoản trên máy chủ trung gian có cho phép chuyển tiếp TCP cục bộ đến máy chủ đích không.</p>
+<ol>
+<li>Trong FerryPorts, chạm vào Thêm cấu hình rồi chọn SSH. Đặt tên cấu hình là <code>Jump</code>. Nhập địa chỉ máy chủ <code>jump.example.net</code>, cổng <code>22</code> và tên người dùng <code>relay</code>. Dùng mật khẩu hoặc khóa của tài khoản trên máy chủ trung gian.</li>
+<li>Trước khi chạm vào Tin cậy, hãy xác nhận dấu vân tay của máy chủ trung gian với quản trị viên qua một kênh liên lạc đáng tin cậy.</li>
+</ol>
+<h2 id="step-2">2. Chuyển tiếp cổng SSH nội bộ đến iPhone</h2>
+<p>Chạm vào Thêm chuyển tiếp rồi nhập các giá trị bên dưới. Dùng địa chỉ nội bộ mà máy chủ trung gian có thể truy cập. Nếu đặt Máy chủ đích là <code>127.0.0.1</code>, bạn sẽ trỏ về chính máy chủ trung gian.</p>
+<table>
+<tr><th scope="row">Tên chuyển tiếp</th><td><code>private-ssh</code></td></tr>
+<tr><th scope="row">Địa chỉ cục bộ</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Cổng cục bộ</th><td><code>2222</code></td></tr>
+<tr><th scope="row">Máy chủ đích</th><td><code>10.0.0.20</code></td></tr>
+<tr><th scope="row">Cổng đích</th><td><code>22</code></td></tr>
+</table>
+<p>Bật chuyển tiếp, lưu rồi khởi động cấu hình. Duy trì kết nối trong FerryPorts khi chuyển sang ứng dụng SSH.</p>
+<h2 id="step-3">3. Đăng nhập vào máy chủ nội bộ</h2>
+<p>Trong ứng dụng SSH trên cùng iPhone đó, thêm kết nối đến máy chủ <code>127.0.0.1</code> qua cổng <code>2222</code> với tên người dùng <code>alice</code>. Dùng mật khẩu hoặc khóa của máy chủ nội bộ. Nếu ứng dụng SSH hỗ trợ dòng lệnh, bạn cũng có thể chạy lệnh sau.</p>
+<pre><!--email_off--><code>ssh -p 2222 alice@127.0.0.1</code><!--/email_off--></pre>
+<p>Khi đăng nhập lần đầu, hãy kiểm tra dấu vân tay riêng của máy chủ nội bộ. Sau khi đăng nhập, chạy <code>hostname</code> để kiểm tra tên máy. FerryPorts đã đảm nhiệm việc chuyển tiếp nên hãy để trống ProxyJump trong ứng dụng SSH.</p>
+<h2 id="troubleshooting">Tại sao tôi không đăng nhập được dù FerryPorts đã kết nối?</h2>
+<p>Nếu cổng cục bộ đang được sử dụng, hãy thay <code>2222</code> bằng cùng một cổng còn trống trong cả quy tắc chuyển tiếp và ứng dụng SSH. Nếu kết nối hết thời gian chờ hoặc bị từ chối, hãy kiểm tra xem máy chủ trung gian có truy cập được <code>10.0.0.20:22</code> và cho phép chuyển tiếp không. Khi được hỏi mật khẩu, hãy dùng thông tin đăng nhập của <code>alice</code> trên máy chủ nội bộ.</p>
+<h2 id="web">Nếu tôi chỉ cần truy cập một trang web nội bộ thì sao?</h2>
+<p>Với dịch vụ HTTP tại <code>10.0.0.20:8080</code>, hãy thêm một quy tắc chuyển tiếp vào cùng cấu hình. Đặt Địa chỉ cục bộ là <code>127.0.0.1</code>, Cổng cục bộ là <code>18080</code>, Máy chủ đích là <code>10.0.0.20</code> và Cổng đích là <code>8080</code>. Lưu và bật quy tắc chuyển tiếp, sau đó mở <code>http://127.0.0.1:18080</code> trong Safari.</p>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">Khắc phục sự cố</a> · <a href="support?protocol=ssh#ssh-jump">Làm thế nào để đăng nhập vào máy chủ nội bộ qua máy chủ trung gian SSH?</a></div>
+<p>FerryPorts tạo đường hầm SSH. Để dùng trình dòng lệnh tương tác, bạn cần một ứng dụng SSH riêng.</p>
+<p class="page-actions"><a class="button" href="https://apps.apple.com/app/ferryports/id6812227486">Xem FerryPorts trên App Store</a></p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../vi/support?protocol=ssh#contact">Liên hệ và phản hồi</a></footer>
+</body>
+</html>

@@ -37,4 +37,5 @@
   restore();
   window.addEventListener('pageshow', restore);
   window.addEventListener('hashchange', restore);
+  window.addEventListener('popstate', restore);
 })();

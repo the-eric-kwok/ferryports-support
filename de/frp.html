@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Erfahre, wie frpc und frps zusammenarbeiten und wie du mit dem frp-Client FerryPorts unter iOS per STCP auf dein NAS zugreifst." name="description"/>
+<title>Was ist frp? So arbeiten frpc und frps zusammen · FerryPorts</title>
+<link href="https://ferryports.erickk.app/de/frp" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Was ist frp? So arbeiten frpc und frps zusammen · FerryPorts" property="og:title"/>
+<meta content="Erfahre, wie frpc und frps zusammenarbeiten und wie du mit dem frp-Client FerryPorts unter iOS per STCP auf dein NAS zugreifst." property="og:description"/>
+<meta content="https://ferryports.erickk.app/de/frp" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp">
+<link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/frp">
+<link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/frp">
+<link rel="alternate" hreflang="ja" href="https://ferryports.erickk.app/ja/frp">
+<link rel="alternate" hreflang="ko" href="https://ferryports.erickk.app/ko/frp">
+<link rel="alternate" hreflang="de" href="https://ferryports.erickk.app/de/frp">
+<link rel="alternate" hreflang="es" href="https://ferryports.erickk.app/es/frp">
+<link rel="alternate" hreflang="es-419" href="https://ferryports.erickk.app/es-419/frp">
+<link rel="alternate" hreflang="ru" href="https://ferryports.erickk.app/ru/frp">
+<link rel="alternate" hreflang="pt-BR" href="https://ferryports.erickk.app/pt-BR/frp">
+<link rel="alternate" hreflang="vi" href="https://ferryports.erickk.app/vi/frp">
+<link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/frp">
+</head>
+<body>
+<a class="skip-link" href="#content">Zum Inhalt</a>
+<nav aria-label="Hauptnavigation"><a class="brand" href="../de/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../de/privacy">Datenschutzerklärung</a><a href="../de/support">Support</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Sprache wählen · Deutsch" class="language-trigger" hidden="" type="button"><span lang="de">Deutsch</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Sprache wählen" class="language-options" id="language-options">
+<li><a href="../en/frp" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/frp" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/frp" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/frp" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/frp" lang="ko" hreflang="ko">한국어</a></li>
+<li><span lang="de" aria-current="true">Deutsch<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../es/frp" lang="es" hreflang="es">Español (España)</a></li>
+<li><a href="../es-419/frp" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a></li>
+<li><a href="../ru/frp" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="../pt-BR/frp" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><a href="../vi/frp" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+</ul>
+</div>
+</nav>
+<main id="content" tabindex="-1">
+<p class="eyebrow">ÜBER frp</p>
+<h1>Was ist frp? So arbeiten frpc und frps zusammen</h1>
+<p class="lead">frp ist ein quelloffener Reverse-Proxy. Über einen öffentlich erreichbaren Server kannst du damit auf lokale Dienste hinter NAT oder einer Firewall zugreifen.</p>
+<p>Dienste in deinem Heim- oder Büronetz sind oft nicht direkt aus dem Internet erreichbar. frp verbindet sie mit einem Server, den du kontrollierst. Dieser leitet die Anfragen an die Dienste weiter.</p>
+<h2>Wie funktioniert das?</h2>
+<ul>
+<li><code>frps</code> ist die Serverkomponente und läuft meist auf einem Rechner mit öffentlicher IP-Adresse.</li>
+<li><code>frpc</code> ist die Clientkomponente. Sie verbindet sich mit <code>frps</code> und hat Zugriff auf den Dienst, den du erreichbar machen möchtest.</li>
+</ul>
+<p>Bei einem typischen Reverse-Proxy geht eine Anfrage zuerst an frps. Über die Verbindung zu frpc gelangt sie dann zum eingerichteten Dienst.</p>
+<h2>Wofür kannst du frp nutzen?</h2>
+<ul>
+<li>Greife auf Webdienste im lokalen Netzwerk zu. So kannst du von zu Hause aus etwa kimi code web oder deepseek harness auf deinem Bürorechner nutzen.</li>
+<li>Verbinde dich per SSH, VNC oder RDP mit einem Rechner in deinem lokalen Netzwerk. So kannst du zu Hause das Terminal oder den Remote-Desktop deines Bürorechners nutzen.</li>
+<li>Greife per FTP oder SMB auf Dateien auf deinem NAS zu. So kannst du auf Geschäftsreisen Dokumente von deinem NAS zu Hause lesen oder Fotos darauf sichern.</li>
+</ul>
+<p>frp unterstützt unter anderem TCP, UDP, HTTP und HTTPS. Wie du frp einrichtest, hängt vom Dienst ab und davon, wie du darauf zugreifen möchtest.</p>
+<h2>Wie verwende ich frp unter iOS?</h2>
+<p><a href="../de/">FerryPorts</a> führt frpc auf deinem iPhone aus. Mit einem STCP-Visitor kannst du zum Beispiel auf ein NAS in deinem Heimnetz zugreifen.</p>
+<p><a href="frp-nas">frp auf dem iPhone nutzen und mit frp STCP aufs NAS zugreifen</a></p>
+<p>Bei STCP registriert frpc zu Hause den Dienst. FerryPorts auf dem iPhone verbindet sich als Visitor und leitet einen lokalen Port an den entfernten Dienst weiter. Wenn du bereits SSH nutzt, helfen dir die Anleitungen zum <a href="ssh-nas">NAS-Zugriff per umgekehrter SSH-Portweiterleitung</a> und zum <a href="ssh-jump">SSH-Sprungserver</a>.</p>
+<p>Du brauchst einen frps-Server, den du nutzen darfst, und die passende Konfiguration. Ob die Verbindung im Hintergrund bestehen bleibt, hängt von iOS, dem Netzwerk und den erteilten Berechtigungen ab. Hinweise zur Einrichtung und den unterstützten Funktionen findest du in der FerryPorts-Hilfe.</p>
+<h2>Mehr über das frp-Projekt</h2>
+<p>Im offiziellen Projekt findest du den Quellcode, die Dokumentation und Beispiele.</p>
+<p><a href="https://github.com/fatedier/frp">Offizielles frp-Projekt auf GitHub</a></p>
+<p class="page-actions"><a href="https://apps.apple.com/app/ferryports/id6812227486">FerryPorts im App Store ansehen</a><a class="button" href="../de/support">Hilfe erhalten</a><a href="../de/">Zur Startseite</a></p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../de/support">Kontakt und Feedback</a></footer>
+</body>
+</html>

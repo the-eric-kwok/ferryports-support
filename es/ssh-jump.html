@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Conecta FerryPorts al servidor de salto. Después, inicia sesión en el host privado con un cliente SSH en tu iPhone. Solo el servidor de salto necesita acceso al servicio privado." name="description"/>
+<title>Conéctate a un host privado desde el iPhone mediante un servidor de salto SSH · FerryPorts</title>
+<link href="https://ferryports.erickk.app/es/ssh-jump" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Conéctate a un host privado desde el iPhone mediante un servidor de salto SSH · FerryPorts" property="og:title"/>
+<meta content="Conecta FerryPorts al servidor de salto. Después, inicia sesión en el host privado con un cliente SSH en tu iPhone. Solo el servidor de salto necesita acceso al servicio privado." property="og:description"/>
+<meta content="https://ferryports.erickk.app/es/ssh-jump" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FerryPorts",
+      "item": "https://ferryports.erickk.app/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Soporte",
+      "item": "https://ferryports.erickk.app/es/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Conéctate a un host privado desde el iPhone mediante un servidor de salto SSH"
+    }
+  ]
+}
+</script>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-jump">
+<link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/ssh-jump">
+<link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/ssh-jump">
+<link rel="alternate" hreflang="ja" href="https://ferryports.erickk.app/ja/ssh-jump">
+<link rel="alternate" hreflang="ko" href="https://ferryports.erickk.app/ko/ssh-jump">
+<link rel="alternate" hreflang="de" href="https://ferryports.erickk.app/de/ssh-jump">
+<link rel="alternate" hreflang="es" href="https://ferryports.erickk.app/es/ssh-jump">
+<link rel="alternate" hreflang="es-419" href="https://ferryports.erickk.app/es-419/ssh-jump">
+<link rel="alternate" hreflang="ru" href="https://ferryports.erickk.app/ru/ssh-jump">
+<link rel="alternate" hreflang="pt-BR" href="https://ferryports.erickk.app/pt-BR/ssh-jump">
+<link rel="alternate" hreflang="vi" href="https://ferryports.erickk.app/vi/ssh-jump">
+<link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/ssh-jump">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<nav aria-label="Navegación principal"><a class="brand" href="../es/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../es/privacy">Política de privacidad</a><a href="../es/support?protocol=ssh">Soporte</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Elegir idioma · Español (España)" class="language-trigger" hidden="" type="button"><span lang="es">Español (España)</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Elegir idioma" class="language-options" id="language-options">
+<li><a href="../en/ssh-jump" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-jump" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-jump" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-jump" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-jump" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../de/ssh-jump" lang="de" hreflang="de">Deutsch</a></li>
+<li><span lang="es" aria-current="true">Español (España)<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../es-419/ssh-jump" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a></li>
+<li><a href="../ru/ssh-jump" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="../pt-BR/ssh-jump" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><a href="../vi/ssh-jump" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+</ul>
+</div>
+</nav>
+<main class="tutorial" id="content" tabindex="-1">
+<p><a href="support?protocol=ssh#ssh-jump">Volver a soporte</a></p>
+<h1>Conéctate a un host privado desde el iPhone mediante un servidor de salto SSH</h1>
+<p>Conecta FerryPorts al servidor de salto. Después, inicia sesión en el host privado con un cliente SSH en tu iPhone. Solo el servidor de salto necesita acceso al servicio privado.</p>
+<h2 id="step-1">1. Conéctate al servidor de salto</h2>
+<p>Este ejemplo usa dos cuentas. Con <!--email_off--><code>relay@jump.example.net</code><!--/email_off--> accedes al servidor de salto y con <!--email_off--><code>alice@10.0.0.20</code><!--/email_off--> al host privado. Sustituye las cuentas y direcciones por las tuyas. Comprueba que la cuenta del servidor de salto permita el reenvío TCP local al destino.</p>
+<ol>
+<li>En FerryPorts, pulsa «Añadir configuración» y selecciona SSH. Ponle el nombre <code>Jump</code>. Introduce <code>jump.example.net</code> como host, <code>22</code> como puerto y <code>relay</code> como nombre de usuario. Usa la contraseña o la clave de la cuenta del servidor de salto.</li>
+<li>Antes de pulsar «Confiar», verifica la huella de la clave del servidor de salto con el administrador por un canal de confianza.</li>
+</ol>
+<h2 id="step-2">2. Reenvía el puerto SSH del host privado a tu iPhone</h2>
+<p>Pulsa «Añadir reenvío» e introduce los valores siguientes. Usa la dirección privada accesible desde el servidor de salto. Si escribes <code>127.0.0.1</code> en «Host de destino», el reenvío apuntará al propio servidor de salto.</p>
+<table>
+<tr><th scope="row">Nombre del reenvío</th><td><code>private-ssh</code></td></tr>
+<tr><th scope="row">Dirección local</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Puerto local</th><td><code>2222</code></td></tr>
+<tr><th scope="row">Host de destino</th><td><code>10.0.0.20</code></td></tr>
+<tr><th scope="row">Puerto de destino</th><td><code>22</code></td></tr>
+</table>
+<p>Activa el reenvío, guarda la configuración e iníciala. Mantén la conexión de FerryPorts al pasar al cliente SSH.</p>
+<h2 id="step-3">3. Inicia sesión en el host privado</h2>
+<p>En un cliente SSH del mismo iPhone, añade una conexión al host <code>127.0.0.1</code>, con el puerto <code>2222</code> y el usuario <code>alice</code>. Usa la contraseña o la clave del host privado. Si el cliente tiene línea de comandos, también puedes ejecutar lo siguiente.</p>
+<pre><!--email_off--><code>ssh -p 2222 alice@127.0.0.1</code><!--/email_off--></pre>
+<p>La primera vez que inicies sesión, verifica la huella de la clave del propio host privado. Después, ejecuta <code>hostname</code> para comprobar el nombre del equipo. FerryPorts se encarga del reenvío, así que deja ProxyJump sin configurar en el cliente.</p>
+<h2 id="troubleshooting">¿Por qué no puedo iniciar sesión si FerryPorts ya está conectado?</h2>
+<p>Si el puerto local está ocupado, sustituye <code>2222</code> por el mismo puerto libre en el reenvío y en el cliente. Si se agota el tiempo de espera o se rechaza la conexión, comprueba que el servidor de salto tenga acceso a <code>10.0.0.20:22</code> y permita el reenvío. Si se te pide una contraseña, usa las credenciales de <code>alice</code> en el host privado.</p>
+<h2 id="web">¿Y si solo necesito acceder a una página web privada?</h2>
+<p>Para acceder a un servicio HTTP en <code>10.0.0.20:8080</code>, añade otro reenvío en la misma configuración. Introduce <code>127.0.0.1</code> en «Dirección local», <code>18080</code> en «Puerto local», <code>10.0.0.20</code> en «Host de destino» y <code>8080</code> en «Puerto de destino». Guarda y activa el reenvío y abre <code>http://127.0.0.1:18080</code> en Safari.</p>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">Solución de problemas</a> · <a href="support?protocol=ssh#ssh-jump">¿Cómo inicio sesión en un host privado a través de un servidor de salto SSH?</a></div>
+<p>FerryPorts establece el túnel SSH. Para usar un terminal interactivo, necesitas un cliente SSH independiente.</p>
+<p class="page-actions"><a class="button" href="https://apps.apple.com/app/ferryports/id6812227486">Ver FerryPorts en la App Store</a></p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../es/support?protocol=ssh#contact">Contacto y comentarios</a></footer>
+</body>
+</html>

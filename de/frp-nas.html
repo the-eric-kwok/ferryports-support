@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Richte frp mit FerryPorts unter iOS ein. Starte frps, registriere zu Hause einen STCP-Proxy, konfiguriere frpc auf dem iPhone per Formular oder TOML und teste den Zugriff in Safari." name="description"/>
+<title>frp auf dem iPhone nutzen und mit frp STCP aufs NAS zugreifen · FerryPorts</title>
+<link href="https://ferryports.erickk.app/de/frp-nas" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="frp auf dem iPhone nutzen und mit frp STCP aufs NAS zugreifen · FerryPorts" property="og:title"/>
+<meta content="Richte frp mit FerryPorts unter iOS ein. Starte frps, registriere zu Hause einen STCP-Proxy, konfiguriere frpc auf dem iPhone per Formular oder TOML und teste den Zugriff in Safari." property="og:description"/>
+<meta content="https://ferryports.erickk.app/de/frp-nas" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FerryPorts",
+      "item": "https://ferryports.erickk.app/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Support",
+      "item": "https://ferryports.erickk.app/de/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "frp auf dem iPhone nutzen und mit frp STCP aufs NAS zugreifen"
+    }
+  ]
+}
+</script>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/frp-nas">
+<link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/frp-nas">
+<link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/frp-nas">
+<link rel="alternate" hreflang="ja" href="https://ferryports.erickk.app/ja/frp-nas">
+<link rel="alternate" hreflang="ko" href="https://ferryports.erickk.app/ko/frp-nas">
+<link rel="alternate" hreflang="de" href="https://ferryports.erickk.app/de/frp-nas">
+<link rel="alternate" hreflang="es" href="https://ferryports.erickk.app/es/frp-nas">
+<link rel="alternate" hreflang="es-419" href="https://ferryports.erickk.app/es-419/frp-nas">
+<link rel="alternate" hreflang="ru" href="https://ferryports.erickk.app/ru/frp-nas">
+<link rel="alternate" hreflang="pt-BR" href="https://ferryports.erickk.app/pt-BR/frp-nas">
+<link rel="alternate" hreflang="vi" href="https://ferryports.erickk.app/vi/frp-nas">
+<link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/frp-nas">
+</head>
+<body>
+<a class="skip-link" href="#content">Zum Inhalt</a>
+<nav aria-label="Hauptnavigation"><a class="brand" href="../de/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../de/privacy">Datenschutzerklärung</a><a href="../de/support">Support</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Sprache wählen · Deutsch" class="language-trigger" hidden="" type="button"><span lang="de">Deutsch</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Sprache wählen" class="language-options" id="language-options">
+<li><a href="../en/frp-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/frp-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/frp-nas" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/frp-nas" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/frp-nas" lang="ko" hreflang="ko">한국어</a></li>
+<li><span lang="de" aria-current="true">Deutsch<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../es/frp-nas" lang="es" hreflang="es">Español (España)</a></li>
+<li><a href="../es-419/frp-nas" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a></li>
+<li><a href="../ru/frp-nas" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="../pt-BR/frp-nas" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><a href="../vi/frp-nas" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+</ul>
+</div>
+</nav>
+<main class="tutorial" id="content" tabindex="-1">
+<p><a href="support#nas-tutorials">Zurück zur Hilfe</a></p>
+<h1>frp auf dem iPhone nutzen und mit frp STCP aufs NAS zugreifen</h1>
+<p><a href="https://apps.apple.com/app/ferryports/id6812227486">FerryPorts</a> führt frpc auf deinem iPhone aus. Du hast zu Hause schon einen STCP-Proxy registriert? Dann kannst du gleich mit <a href="#step-3">Schritt 3 zur Einrichtung von FerryPorts</a> beginnen.</p>
+<p>Sowohl frpc zu Hause als auch FerryPorts auf dem iPhone bauen eine ausgehende Verbindung zu frps auf einem öffentlich erreichbaren virtuellen Server (VPS) auf. STCP regelt den Zugriff über einen gemeinsamen geheimen Schlüssel. Der Webport des NAS bleibt privat. Im Beispiel hat der VPS die Adresse <code>vps.example.net:7000</code> und das NAS die Adresse <code>192.168.1.50:8080</code>.</p>
+<p>Lade <code>frps</code> für den VPS und <code>frpc</code> für das Gerät zu Hause von der Downloadseite für <a href="https://github.com/fatedier/frp/releases/tag/v0.71.1">frp v0.71.1</a> herunter. Führe die Befehle im jeweiligen Programmverzeichnis aus. Setze deine eigene Domain und die Adresse deines NAS ein.</p>
+<h2 id="step-1">1. frps auf dem VPS starten</h2>
+<p>Speichere die folgende Konfiguration auf dem VPS als <code>frps.toml</code>. Ersetze <code>REPLACE_WITH_FRPS_TOKEN</code> durch ein langes, zufällig erzeugtes Token. Gib <code>7000/TCP</code> sowohl in der Sicherheitsgruppe deines Cloud-Anbieters als auch in der Firewall des VPS frei.</p>
+<pre><code>bindPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.tls.force = true</code></pre>
+<p>Starte frps nach erfolgreicher Prüfung. Vergewissere dich, dass frps auf Port <code>7000</code> lauscht, und lass es weiterlaufen.</p>
+<pre><code>./frps verify -c ./frps.toml
+./frps -c ./frps.toml</code></pre>
+<h2 id="step-2">2. Das NAS zu Hause als STCP-Dienst registrieren</h2>
+<p>Öffne <code>http://192.168.1.50:8080</code> auf einem Gerät zu Hause, das immer eingeschaltet bleibt. Sobald die NAS-Seite geladen ist, speichere die folgende Konfiguration als <code>frpc.toml</code>.</p>
+<p>Trage für <code>auth.token</code> das Token aus Schritt 1 ein, um dich bei frps anzumelden. Erzeuge für <code>secretKey</code> einen anderen Zufallswert. Verwende ihn ausschließlich für den Proxy zu Hause und den Visitor auf dem iPhone.</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[proxies]]
+name = "nas-web"
+type = "stcp"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+localIP = "192.168.1.50"
+localPort = 8080</code></pre>
+<pre><code>./frpc verify -c ./frpc.toml
+./frpc -c ./frpc.toml</code></pre>
+<p>Lass frpc weiterlaufen. Prüfe in den Protokollen, ob die Registrierung von <code>nas-web</code> erfolgreich war, bevor du dein Smartphone einrichtest.</p>
+<h2 id="step-3">3. Einen STCP-Visitor auf dem iPhone hinzufügen</h2>
+<p>Tippe in FerryPorts auf „Konfiguration hinzufügen“, wähle „frp“ und gib einen Namen wie <code>Home NAS</code> ein. Richte den Server mit den folgenden Einstellungen ein und füge einen aktivierten STCP-Visitor hinzu.</p>
+<h3>frps-Server</h3>
+<table>
+<tr><th scope="row">Adresse</th><td><code>vps.example.net</code></td></tr>
+<tr><th scope="row">Port</th><td><code>7000</code></td></tr>
+<tr><th scope="row">Authentifizierung</th><td>Token</td></tr>
+<tr><th scope="row">Token</th><td>Token aus Schritt 1</td></tr>
+<tr><th scope="row">Transportprotokoll</th><td>TCP</td></tr>
+<tr><th scope="row">TLS</th><td>Ein</td></tr>
+</table>
+<h3>Visitor hinzufügen</h3>
+<table>
+<tr><th scope="row">Name</th><td><code>nas-visitor</code></td></tr>
+<tr><th scope="row">Aktiviert</th><td>Ein</td></tr>
+<tr><th scope="row">Typ</th><td>STCP</td></tr>
+<tr><th scope="row">serverName</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">secretKey</th><td>Geheimer Schlüssel aus Schritt 2</td></tr>
+<tr><th scope="row">bindAddr</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">bindPort</th><td><code>18080</code></td></tr>
+</table>
+<p>Verwende für <code>serverName</code> den Wert von <code>name</code> aus der Proxy-Konfiguration zu Hause. Trage hier nicht den Wert von <code>name</code> aus der Visitor-Konfiguration ein. Trage für <code>secretKey</code> denselben geheimen Schlüssel wie beim Proxy ein. Das separate Token <code>auth.token</code> dient zur Anmeldung bei frps.</p>
+<details>
+<summary>Alternativ über „Erweitert“ → „TOML-Konfiguration bearbeiten“ einrichten</summary>
+<p>Ersetze Domain, Token und geheimen Schlüssel durch die Werte aus den ersten beiden Schritten. Eine der beiden Einrichtungsmethoden genügt.</p>
+<pre><code>serverAddr = "vps.example.net"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRPS_TOKEN"
+transport.protocol = "tcp"
+transport.tls.enable = true
+
+[[visitors]]
+name = "nas-visitor"
+type = "stcp"
+serverName = "nas-web"
+secretKey = "REPLACE_WITH_STCP_SECRET"
+bindAddr = "127.0.0.1"
+bindPort = 18080</code></pre>
+</details>
+<h2 id="step-4">4. Zugriff in Safari testen</h2>
+<p>Speichere und aktiviere die Konfiguration. Öffne auf demselben iPhone in Safari die Adresse <code>http://127.0.0.1:18080</code>. Wenn du die Weboberfläche oder die Anmeldeseite des NAS siehst, funktioniert die Weiterleitung.</p>
+<ul>
+<li>Falls sich das iPhone nicht bei frps anmelden kann, prüfe die VPS-Adresse, <code>7000/TCP</code>, das Token und die frps-Protokolle.</li>
+<li>Die App ist verbunden, aber Safari lädt die Seite nicht? Prüfe, ob frpc zu Hause läuft und <code>nas-web</code> registriert ist. Vergleiche <code>serverName</code> und <code>secretKey</code> des Visitors mit den Werten des Proxys.</li>
+<li>Beide Anleitungen verwenden Port <code>18080</code>. Wenn du beide Konfigurationen gleichzeitig nutzen möchtest, wähle für eine davon einen anderen freien lokalen Port und verwende diesen auch in Safari.</li>
+<li>Bricht die Verbindung im Hintergrund ab? iOS kann die App anhalten. Öffne FerryPorts, prüfe den Status und verbinde dich bei Bedarf erneut.</li>
+</ul>
+<h2 id="step-5">5. Automatischen Start und Zertifikatsprüfung einrichten</h2>
+<p>Folge nach dem Test der <a href="https://gofrp.org/en/docs/setup/systemd/">Anleitung für systemd</a>, damit frps auf dem VPS und frpc zu Hause beim Hochfahren automatisch starten.</p>
+<p>In diesem Beispiel ist die TLS-Verschlüsselung aktiviert. Um die Identität von frps zu prüfen, richte auf dem VPS ein Serverzertifikat ein. Hinterlege das zugehörige CA-Zertifikat in frpc zu Hause und in FerryPorts. <a href="https://gofrp.org/en/docs/features/common/network/network-tls/">TLS-Zertifikate einrichten</a></p>
+<p><a href="https://gofrp.org/en/docs/examples/stcp/">Offizielles STCP-Beispiel</a></p>
+<div class="related"><a href="support#connection-troubleshooting">Fehlerbehebung</a> · <a href="ssh-nas">Per SSH-Rückwärtstunnel aufs NAS zu Hause zugreifen</a></div>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../de/support#contact">Kontakt und Feedback</a></footer>
+</body>
+</html>

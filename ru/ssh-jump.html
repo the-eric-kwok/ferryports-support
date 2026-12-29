@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Подключите FerryPorts к промежуточному серверу. Затем войдите на нужный узел через SSH-клиент на iPhone. Прямой доступ к сервису в частной сети нужен только промежуточному серверу." name="description"/>
+<title>Подключение с iPhone к узлу в частной сети через промежуточный сервер SSH · FerryPorts</title>
+<link href="https://ferryports.erickk.app/ru/ssh-jump" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Подключение с iPhone к узлу в частной сети через промежуточный сервер SSH · FerryPorts" property="og:title"/>
+<meta content="Подключите FerryPorts к промежуточному серверу. Затем войдите на нужный узел через SSH-клиент на iPhone. Прямой доступ к сервису в частной сети нужен только промежуточному серверу." property="og:description"/>
+<meta content="https://ferryports.erickk.app/ru/ssh-jump" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FerryPorts",
+      "item": "https://ferryports.erickk.app/ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Поддержка",
+      "item": "https://ferryports.erickk.app/ru/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Подключение с iPhone к узлу в частной сети через промежуточный сервер SSH"
+    }
+  ]
+}
+</script>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<link href="https://ferryports.erickk.app/en/ssh-jump" hreflang="en" rel="alternate"/>
+<link href="https://ferryports.erickk.app/zh/ssh-jump" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://ferryports.erickk.app/zh-Hant/ssh-jump" hreflang="zh-Hant" rel="alternate"/>
+<link href="https://ferryports.erickk.app/ja/ssh-jump" hreflang="ja" rel="alternate"/>
+<link href="https://ferryports.erickk.app/ko/ssh-jump" hreflang="ko" rel="alternate"/>
+<link href="https://ferryports.erickk.app/de/ssh-jump" hreflang="de" rel="alternate"/>
+<link href="https://ferryports.erickk.app/es/ssh-jump" hreflang="es" rel="alternate"/>
+<link href="https://ferryports.erickk.app/es-419/ssh-jump" hreflang="es-419" rel="alternate"/>
+<link href="https://ferryports.erickk.app/ru/ssh-jump" hreflang="ru" rel="alternate"/>
+<link href="https://ferryports.erickk.app/pt-BR/ssh-jump" hreflang="pt-BR" rel="alternate"/>
+<link href="https://ferryports.erickk.app/vi/ssh-jump" hreflang="vi" rel="alternate"/>
+<link href="https://ferryports.erickk.app/en/ssh-jump" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<nav aria-label="Основная навигация"><a class="brand" href="../ru/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../ru/privacy">Политика конфиденциальности</a><a href="../ru/support?protocol=ssh">Поддержка</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Выбрать язык · Русский" class="language-trigger" hidden="" type="button"><span lang="ru">Русский</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Выбрать язык" class="language-options" id="language-options">
+<li><a href="../en/ssh-jump" hreflang="en" lang="en">English</a></li>
+<li><a href="../zh/ssh-jump" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-jump" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-jump" hreflang="ja" lang="ja">日本語</a></li>
+<li><a href="../ko/ssh-jump" hreflang="ko" lang="ko">한국어</a></li>
+<li><a href="../de/ssh-jump" hreflang="de" lang="de">Deutsch</a></li>
+<li><a href="../es/ssh-jump" hreflang="es" lang="es">Español (España)</a></li>
+<li><a href="../es-419/ssh-jump" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a></li>
+<li><span aria-current="true" lang="ru">Русский<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../pt-BR/ssh-jump" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li><a href="../vi/ssh-jump" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+</ul>
+</div>
+</nav>
+<main class="tutorial" id="content" tabindex="-1">
+<p><a href="support?protocol=ssh#ssh-jump">Вернуться в раздел поддержки</a></p>
+<h1>Подключение с iPhone к узлу в частной сети через промежуточный сервер SSH</h1>
+<p>Подключите FerryPorts к промежуточному серверу. Затем войдите на нужный узел через SSH-клиент на iPhone. Прямой доступ к сервису в частной сети нужен только промежуточному серверу.</p>
+<h2 id="step-1">1. Подключитесь к промежуточному серверу</h2>
+<p>В примере используются две учётные записи. Для входа на промежуточный сервер используется <!--email_off--><code>relay@jump.example.net</code><!--/email_off-->, а для входа на узел в частной сети — <!--email_off--><code>alice@10.0.0.20</code><!--/email_off-->. Подставьте свои имена пользователей и адреса. Убедитесь, что вашей учётной записи на промежуточном сервере разрешено локальное перенаправление TCP на целевой узел.</p>
+<ol>
+<li>В FerryPorts нажмите «Добавить конфигурацию» и выберите SSH. Назовите конфигурацию <code>Jump</code>. Укажите узел <code>jump.example.net</code>, порт <code>22</code> и имя пользователя <code>relay</code>. Используйте пароль или ключ учётной записи на промежуточном сервере.</li>
+<li>Прежде чем нажать «Доверять», свяжитесь с администратором по проверенному каналу и сверьте отпечаток ключа промежуточного сервера.</li>
+</ol>
+<h2 id="step-2">2. Перенаправьте порт SSH из частной сети на iPhone</h2>
+<p>Нажмите «Добавить перенаправление» и введите значения из таблицы. Используйте адрес в частной сети, доступный с промежуточного сервера. Если в поле «Целевой узел» указать <code>127.0.0.1</code>, соединение вернётся на сам промежуточный сервер.</p>
+<table>
+<tr><th scope="row">Имя перенаправления</th><td><code>private-ssh</code></td></tr>
+<tr><th scope="row">Локальный адрес</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Локальный порт</th><td><code>2222</code></td></tr>
+<tr><th scope="row">Целевой узел</th><td><code>10.0.0.20</code></td></tr>
+<tr><th scope="row">Целевой порт</th><td><code>22</code></td></tr>
+</table>
+<p>Включите перенаправление, сохраните и запустите конфигурацию. Перейдите в SSH-клиент, оставив соединение в FerryPorts активным.</p>
+<h2 id="step-3">3. Войдите на узел в частной сети</h2>
+<p>В SSH-клиенте на том же iPhone добавьте подключение к узлу <code>127.0.0.1</code> по порту <code>2222</code> с именем пользователя <code>alice</code>. Используйте пароль или ключ для входа на узел в частной сети. Если клиент поддерживает командную строку, можно вместо этого выполнить следующую команду.</p>
+<pre><!--email_off--><code>ssh -p 2222 alice@127.0.0.1</code><!--/email_off--></pre>
+<p>При первом входе сверьте отпечаток ключа самого узла в частной сети. После входа выполните <code>hostname</code>, чтобы проверить имя узла. Перенаправление выполняет FerryPorts, поэтому не задавайте ProxyJump в клиенте.</p>
+<h2 id="troubleshooting">Почему не удаётся войти, хотя FerryPorts подключён?</h2>
+<p>Если локальный порт занят, замените <code>2222</code> в настройках перенаправления и в клиенте на один и тот же свободный порт. Если время ожидания истекло или соединение отклонено, проверьте, что с промежуточного сервера доступен адрес <code>10.0.0.20:22</code> и на сервере разрешено перенаправление. При запросе пароля используйте данные пользователя <code>alice</code> на узле в частной сети.</p>
+<h2 id="web">Что делать, если нужна только веб-страница в частной сети?</h2>
+<p>Для сервиса HTTP по адресу <code>10.0.0.20:8080</code> добавьте ещё одно перенаправление в той же конфигурации. В поле «Локальный адрес» укажите <code>127.0.0.1</code>, «Локальный порт» — <code>18080</code>, «Целевой узел» — <code>10.0.0.20</code>, «Целевой порт» — <code>8080</code>. Сохраните и включите перенаправление, затем откройте <code>http://127.0.0.1:18080</code> в Safari.</p>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">Решение проблем</a> · <a href="support?protocol=ssh#ssh-jump">Как войти на узел в частной сети через промежуточный сервер SSH?</a></div>
+<p>FerryPorts создаёт SSH-туннель. Для работы в интерактивной оболочке нужен отдельный SSH-клиент.</p>
+<p class="page-actions"><a class="button" href="https://apps.apple.com/app/ferryports/id6812227486">Открыть FerryPorts в App Store</a></p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../ru/support?protocol=ssh#contact">Обратная связь</a></footer>
+</body>
+</html>

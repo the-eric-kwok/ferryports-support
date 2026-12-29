@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Настройте Visitor для frp или перенаправление портов SSH на iPhone. Узнайте, что делать, если не удаётся войти на frps, страница не открывается или соединение прерывается при смене сети." name="description"/>
+<title>Настройка и устранение неполадок frp и SSH · FerryPorts</title>
+<link href="https://ferryports.erickk.app/ru/support" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Настройка и устранение неполадок frp и SSH · FerryPorts" property="og:title"/>
+<meta content="Настройте Visitor для frp или перенаправление портов SSH на iPhone. Узнайте, что делать, если не удаётся войти на frps, страница не открывается или соединение прерывается при смене сети." property="og:description"/>
+<meta content="https://ferryports.erickk.app/ru/support" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<script defer="" src="../support.js?v=49a15d45a238"></script>
+<link href="https://ferryports.erickk.app/en/support" hreflang="en" rel="alternate"/>
+<link href="https://ferryports.erickk.app/zh/support" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://ferryports.erickk.app/zh-Hant/support" hreflang="zh-Hant" rel="alternate"/>
+<link href="https://ferryports.erickk.app/ja/support" hreflang="ja" rel="alternate"/>
+<link href="https://ferryports.erickk.app/ko/support" hreflang="ko" rel="alternate"/>
+<link href="https://ferryports.erickk.app/de/support" hreflang="de" rel="alternate"/>
+<link href="https://ferryports.erickk.app/es/support" hreflang="es" rel="alternate"/>
+<link href="https://ferryports.erickk.app/es-419/support" hreflang="es-419" rel="alternate"/>
+<link href="https://ferryports.erickk.app/ru/support" hreflang="ru" rel="alternate"/>
+<link href="https://ferryports.erickk.app/pt-BR/support" hreflang="pt-BR" rel="alternate"/>
+<link href="https://ferryports.erickk.app/vi/support" hreflang="vi" rel="alternate"/>
+<link href="https://ferryports.erickk.app/en/support" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<a class="skip-link" href="#content">Перейти к содержимому</a>
+<nav aria-label="Основная навигация" class="support-nav"><a class="brand" href="../ru/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../ru/privacy">Политика конфиденциальности</a><a aria-current="page" href="../ru/support">Поддержка</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Выбрать язык · Русский" class="language-trigger" hidden="" type="button"><span lang="ru">Русский</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Выбрать язык" class="language-options" id="language-options">
+<li><a href="../en/support" hreflang="en" lang="en">English</a></li>
+<li><a href="../zh/support" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/support" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/support" hreflang="ja" lang="ja">日本語</a></li>
+<li><a href="../ko/support" hreflang="ko" lang="ko">한국어</a></li>
+<li><a href="../de/support" hreflang="de" lang="de">Deutsch</a></li>
+<li><a href="../es/support" hreflang="es" lang="es">Español (España)</a></li>
+<li><a href="../es-419/support" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a></li>
+<li><span aria-current="true" lang="ru">Русский<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../pt-BR/support" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li><a href="../vi/support" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+</ul>
+</div>
+<fieldset class="protocol-help">
+<legend>Выберите протокол</legend>
+<input aria-controls="content" checked="" class="protocol-choice" id="help-frp" name="help-protocol" type="radio" value="frp"/>
+<input aria-controls="content" class="protocol-choice" id="help-ssh" name="help-protocol" type="radio" value="ssh"/>
+<div class="protocol-segments">
+<label for="help-frp">frp</label>
+<label for="help-ssh">SSH</label>
+</div>
+</fieldset>
+</nav>
+<main class="support" id="content" tabindex="-1">
+<h1>Настройка и устранение неполадок frp и SSH</h1>
+<ul class="help-links">
+<li><a href="#start">Добавление подключения</a></li>
+<li data-protocol="ssh"><a href="#ssh-jump">Промежуточный сервер</a></li>
+<li><a href="#nas-tutorials">Домашний NAS</a></li>
+<li><a href="#connection-troubleshooting">Решение проблем</a></li>
+<li><a href="#keys"><span data-protocol="frp">Сертификаты и ключи</span><span data-protocol="ssh">Ключи и учётные данные</span></a></li>
+<li><a href="#contact">Контакты</a></li>
+</ul>
+<h2 id="start">Как подключиться к существующему серверу?</h2>
+<p>В FerryPorts нажмите «Добавить конфигурацию», введите имя и выберите протокол, который использует ваш сервер.</p>
+<p data-protocol="frp">Укажите адрес и порт frps, а также данные для аутентификации. Добавьте и включите хотя бы один Visitor.</p>
+<p data-protocol="frp"><a href="frp-nas#step-3">Настройка frp на iPhone</a></p>
+<p data-protocol="ssh">Введите данные для входа, сверьте отпечаток ключа сервера и добавьте хотя бы одно локальное перенаправление портов. Убедитесь, что оно включено.</p>
+<p>Сохраните и включите конфигурацию. Откройте её, чтобы проверить состояние подключения и просмотреть журналы.</p>
+<section data-protocol="ssh">
+<h2 id="ssh-jump">Как войти на узел в частной сети через промежуточный сервер?</h2>
+<p>Подключите FerryPorts к промежуточному серверу. Затем войдите на нужный узел через SSH-клиент на iPhone. Прямой доступ к сервису в частной сети нужен только промежуточному серверу.</p>
+<p><a href="ssh-jump">Настройка подключения через промежуточный сервер</a></p>
+</section>
+<h2 id="nas-tutorials">Как подключиться к NAS, если дома нет публичного IP-адреса?</h2>
+<p>Вам понадобятся VPS с публичным IP-адресом и постоянно включённое домашнее устройство с доступом к NAS. И это устройство, и iPhone сами подключаются к VPS, поэтому на домашнем роутере можно оставить входящие порты закрытыми.</p>
+<ul class="guide-links">
+<li data-protocol="frp"><a href="frp-nas">Настройка STCP.</a> Установите frps на VPS, а frpc — на домашнее устройство.</li>
+<li data-protocol="ssh"><a href="ssh-nas">Настройка обратного перенаправления портов.</a> Если на обоих устройствах уже есть SSH, устанавливать дополнительные программы для перенаправления не придётся. В инструкции показано, как настроить автоматический перезапуск туннеля с помощью systemd.</li>
+</ul>
+<details class="faq-recovery">
+<summary>Сколько времени занимает восстановление подключения после сбоя или переключения между Wi-Fi и мобильной сетью?</summary>
+<dl>
+<dt>Дома пропал интернет</dt>
+<dd data-protocol="frp">Если frpc уже успешно вошёл на сервер, то при обнаружении разрыва связи он попытается войти снова и заново зарегистрировать прокси.</dd>
+<dd data-protocol="ssh">При указанных настройках домашний процесс SSH завершится, если VPS не отвечает около 30 секунд. Ещё через 5 секунд systemd перезапустит процесс.</dd>
+<dt>Смена сети на iPhone</dt>
+<dd data-protocol="frp">Если домашнее соединение не прервалось, заново подключиться нужно только на iPhone. Встроенный клиент frpc обнаружит разрыв и подключится повторно.</dd>
+<dd data-protocol="ssh">Если домашнее соединение не прервалось, заново подключиться нужно только на iPhone. FerryPorts делает это автоматически и при повторных сбоях увеличивает интервал между попытками. Если разрыв можно обнаружить только по контрольным сообщениям keepalive, на это может уйти 45–60 секунд.</dd>
+</dl>
+<p>Срок восстановления также зависит от того, когда появится сеть и когда iOS разрешит приложению работать. После восстановления соединения обновите страницу. Возможность продолжить прерванную загрузку зависит от NAS и клиентского приложения.</p>
+</details>
+<h2 id="connection-troubleshooting">Что делать, если не удаётся подключиться?</h2>
+<p>Откройте конфигурацию и проверьте состояние подключения и последнюю ошибку. Исправьте настройки и нажмите «Повторить сейчас».</p>
+<div data-protocol="frp" id="help-frp-content">
+<dl>
+<dt>Нет связи с frps</dt>
+<dd>Проверьте адрес, порт и настройки межсетевого экрана. Убедитесь, что frps запущен. При ошибке аутентификации сверьте токен или другие параметры аутентификации на обеих сторонах.</dd>
+<dt>Соединение установлено, но сервис STCP недоступен</dt>
+<dd>Убедитесь, что домашний клиент frpc зарегистрировал прокси. Значение <code>serverName</code> у Visitor должно совпадать со значением <code>name</code> у прокси. У обоих должно быть одинаковое значение <code>secretKey</code>.</dd>
+</dl>
+</div>
+<div data-protocol="ssh" id="help-ssh-content">
+<dl>
+<dt>Ключ сервера изменился</dt>
+<dd>Прежде чем обновить сохранённый ключ, сверьте новый отпечаток в консоли сервера или уточните его у администратора.</dd>
+<dt>Не удалось войти</dt>
+<dd>Проверьте адрес сервера, порт и имя пользователя. Если вы входите по открытому ключу, убедитесь, что в файле <code>authorized_keys</code> этого пользователя есть соответствующий открытый ключ.</dd>
+<dt>Соединение установлено, но страница не открывается</dt>
+<dd>Убедитесь, что локальный порт свободен, а сервер разрешает локальное перенаправление TCP и может подключиться к целевому узлу по указанному порту.</dd>
+</dl>
+</div>
+<details>
+<summary>Что делать, если соединение прерывается в фоне?</summary>
+<p><strong>Рекомендуем разрешить FerryPorts доступ к геопозиции в фоновом режиме.</strong> В iOS откройте «Настройки» → «Конфиденциальность и безопасность» (в старых версиях iOS — «Конфиденциальность») → «Службы геолокации» → FerryPorts и выберите «Всегда». Если такого варианта пока нет, разрешите доступ к геопозиции по запросу приложения и снова откройте настройки.</p>
+<p>В фоновом режиме приложение добавляет примерную геопозицию к записям об активных подключениях. Доступ к геопозиции также может продлить работу соединения в фоне. Это по-прежнему зависит от того, когда iOS разрешает приложению работать, и от состояния сети. Не закрывайте приложение принудительно через переключатель приложений. Если связь прервётся, вернитесь в FerryPorts, проверьте состояние подключения и журналы, затем нажмите «Повторить сейчас».</p>
+</details>
+<h2 id="keys"><span data-protocol="frp">Сертификаты и ключи</span><span data-protocol="ssh">Ключи и учётные данные</span></h2>
+<details data-protocol="frp">
+<summary>Как импортировать и использовать сертификаты TLS и закрытые ключи?</summary>
+<p>Откройте «Ещё» → «Сертификаты и ключи» → «Импортировать файлы» и выберите один или несколько файлов с сертификатами PEM, закрытыми ключами или сертификатами центра сертификации (CA). Можно также выбрать FerryPorts в меню «Поделиться» приложения «Файлы». Если iOS предлагает установить профиль, открывает Keynote или не показывает FerryPorts в списке, импортируйте файл из самого FerryPorts. Переименовывать файл не нужно.</p>
+<p>Размер каждого файла — до 1 МиБ. Для файлов .p12, .pfx и защищённых файлов PEM введите пароль файла. Если пароля нет, оставьте поле пустым и нажмите «Разблокировать». Если появится несколько сертификатов, перед выбором проверьте их имена и сроки действия.</p>
+<p>Нажмите на сертификат или ключ и в меню «Применить к…» выберите конфигурацию, чтобы заменить соответствующий параметр TLS. Сертификат задаёт <code>certFile</code>, закрытый ключ — <code>keyFile</code>, а сертификат CA — <code>trustedCaFile</code>.</p>
+<p>Если сертификат и ключ находятся в одном файле, укажите один и тот же путь для <code>certFile</code> и <code>keyFile</code>. Сертификат CA для проверки сервера импортируйте отдельно.</p>
+</details>
+<details data-protocol="frp">
+<summary>Как управлять сертификатами и где хранятся закрытые ключи?</summary>
+<p>Чтобы переименовать или удалить файл, смахните по нему влево. При переименовании расширение сохранится, а ссылки на файл в конфигурациях обновятся. После замены файла перезапустите все конфигурации, которые его используют.</p>
+<p>Закрытые ключи хранятся в связке ключей на этом устройстве и не попадают в резервные копии iCloud и Finder. Перед сменой устройства смахните по файлу влево и нажмите «Экспорт». Импортируйте копию на новом устройстве. Сертификат без закрытого ключа можно сохранить сразу.</p>
+<p>Для экспорта закрытого ключа подтвердите свою личность. Храните пароль резервной копии в надёжном месте. Восстановить его нельзя. Если отключить защиту паролем, ключом сможет воспользоваться любой, у кого есть файл.</p>
+</details>
+<details data-protocol="ssh">
+<summary>Как создать резервную копию закрытого ключа SSH или импортировать его?</summary>
+<p>Откройте конфигурацию SSH для редактирования, выберите аутентификацию по открытому ключу и импортируйте файл или вставьте ключ. Поддерживаются ключи OpenSSH, PKCS#8 и традиционные ключи RSA или EC в формате PEM, в том числе защищённые паролем. Максимальный размер — 64 КиБ.</p>
+<p>Сохраните конфигурацию и нажмите «Экспорт закрытого ключа». На новом устройстве импортируйте файл и перед сохранением сверьте отпечаток открытого ключа.</p>
+<p>Для экспорта закрытого ключа подтвердите свою личность. Храните пароль резервной копии в надёжном месте. Восстановить его нельзя. Если отключить защиту паролем, ключом сможет воспользоваться любой, у кого есть файл.</p>
+</details>
+<details data-protocol="ssh">
+<summary>Как отозвать доступ, если я поделился конфигурацией?</summary>
+<p>Удаление конфигурации с вашего телефона не помешает другому человеку войти на сервер. Вместе с конфигурацией SSH вы передаёте пароль или закрытый ключ.</p>
+<p>Если вы передали закрытый ключ, удалите соответствующий открытый ключ из файла <code>authorized_keys</code> этого пользователя на сервере. Если вы передали пароль, смените его на сервере.</p>
+</details>
+<h2 id="contact">Обратная связь и вопросы о конфиденциальности</h2>
+<p>Оставьте отзыв в <a href="https://github.com/the-eric-kwok/ferryports-support/issues">GitHub Issues</a> или напишите на <a href="mailto:eric_kwoc@icloud.com">eric_kwoc@icloud.com</a>. Сообщения в GitHub Issues видны всем. Письма получает непосредственно автор, они не публикуются. Укажите версии приложения и iOS, опишите шаги для воспроизведения проблемы и приложите тексты ошибок без конфиденциальных данных. Никогда не публикуйте данные для входа, полные конфигурации, закрытые ключи, сведения о своём местоположении или журналы с конфиденциальными данными. По вопросам конфиденциальности пишите автору по электронной почте. О хранении и удалении данных читайте в <a href="../ru/privacy">политике конфиденциальности</a>.</p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="#contact">Обратная связь</a></footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Não tem IP público em casa? Encaminhe o serviço web do NAS para um VPS com o OpenSSH, conecte-se pelo FerryPorts no iPhone e teste a conexão no Safari." name="description"/>
+<title>Acesse o NAS pelo iPhone com encaminhamento reverso de portas SSH · FerryPorts</title>
+<link href="https://ferryports.erickk.app/pt-BR/ssh-nas" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FerryPorts" property="og:site_name"/>
+<meta content="Acesse o NAS pelo iPhone com encaminhamento reverso de portas SSH · FerryPorts" property="og:title"/>
+<meta content="Não tem IP público em casa? Encaminhe o serviço web do NAS para um VPS com o OpenSSH, conecte-se pelo FerryPorts no iPhone e teste a conexão no Safari." property="og:description"/>
+<meta content="https://ferryports.erickk.app/pt-BR/ssh-nas" property="og:url"/>
+<link href="../style.css?v=34f7c99ca1b7" rel="stylesheet"/>
+<link href="../favicon.png" rel="icon" sizes="128x128" type="image/png"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FerryPorts",
+      "item": "https://ferryports.erickk.app/pt-BR/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Suporte",
+      "item": "https://ferryports.erickk.app/pt-BR/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Acesse o NAS pelo iPhone com encaminhamento reverso de portas SSH"
+    }
+  ]
+}
+</script>
+<script defer="" src="../language-switcher.js?v=dafd518f1e9d"></script>
+<link rel="alternate" hreflang="en" href="https://ferryports.erickk.app/en/ssh-nas">
+<link rel="alternate" hreflang="zh-Hans" href="https://ferryports.erickk.app/zh/ssh-nas">
+<link rel="alternate" hreflang="zh-Hant" href="https://ferryports.erickk.app/zh-Hant/ssh-nas">
+<link rel="alternate" hreflang="ja" href="https://ferryports.erickk.app/ja/ssh-nas">
+<link rel="alternate" hreflang="ko" href="https://ferryports.erickk.app/ko/ssh-nas">
+<link rel="alternate" hreflang="de" href="https://ferryports.erickk.app/de/ssh-nas">
+<link rel="alternate" hreflang="es" href="https://ferryports.erickk.app/es/ssh-nas">
+<link rel="alternate" hreflang="es-419" href="https://ferryports.erickk.app/es-419/ssh-nas">
+<link rel="alternate" hreflang="ru" href="https://ferryports.erickk.app/ru/ssh-nas">
+<link rel="alternate" hreflang="pt-BR" href="https://ferryports.erickk.app/pt-BR/ssh-nas">
+<link rel="alternate" hreflang="vi" href="https://ferryports.erickk.app/vi/ssh-nas">
+<link rel="alternate" hreflang="x-default" href="https://ferryports.erickk.app/en/ssh-nas">
+</head>
+<body>
+<a class="skip-link" href="#content">Ir para o conteúdo</a>
+<nav aria-label="Navegação principal"><a class="brand" href="../pt-BR/"><img alt="" class="app-icon" height="32" src="../app-icon.svg" width="32"/>FerryPorts</a><a href="../pt-BR/privacy">Política de privacidade</a><a href="../pt-BR/support?protocol=ssh">Suporte</a>
+<div class="language-switcher">
+<button aria-controls="language-options" aria-expanded="false" aria-label="Escolher idioma · Português (Brasil)" class="language-trigger" hidden="" type="button"><span lang="pt-BR">Português (Brasil)</span><svg aria-hidden="true" class="language-chevron" fill="none" focusable="false" height="12" viewbox="0 0 12 12" width="12"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<ul aria-label="Escolher idioma" class="language-options" id="language-options">
+<li><a href="../en/ssh-nas" lang="en" hreflang="en">English</a></li>
+<li><a href="../zh/ssh-nas" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="../zh-Hant/ssh-nas" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+<li><a href="../ja/ssh-nas" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="../ko/ssh-nas" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="../de/ssh-nas" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="../es/ssh-nas" lang="es" hreflang="es">Español (España)</a></li>
+<li><a href="../es-419/ssh-nas" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a></li>
+<li><a href="../ru/ssh-nas" lang="ru" hreflang="ru">Русский</a></li>
+<li><span lang="pt-BR" aria-current="true">Português (Brasil)<span aria-hidden="true"> ✓</span></span></li>
+<li><a href="../vi/ssh-nas" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+</ul>
+</div>
+</nav>
+<main class="tutorial" id="content" tabindex="-1">
+<p><a href="support?protocol=ssh#nas-tutorials">Voltar ao suporte</a></p>
+<h1>Acesse o NAS pelo iPhone com encaminhamento reverso de portas SSH</h1>
+<p>Um dispositivo de casa abre um túnel SSH reverso para um VPS público. O FerryPorts no iPhone se conecta ao mesmo VPS. Você pode manter desativado o encaminhamento de portas de entrada no roteador de casa. O exemplo usa <code>vps.example.net:22</code> para o VPS e <code>192.168.1.50:8080</code> para a interface web do NAS via HTTP. Substitua esses valores pelos endereços reais.</p>
+<details>
+<summary>Você já tem acesso direto a um servidor SSH?</summary>
+<p>Se o iPhone puder se conectar a um servidor SSH com acesso ao NAS, vá direto para a <a href="#step-3">etapa 3</a>. Use os dados de acesso desse servidor e, como destino, o endereço do NAS <code>192.168.1.50</code> e a porta <code>8080</code>. Pule a configuração do túnel reverso e do systemd.</p>
+</details>
+<h2 id="step-1">1. Configure duas contas SSH no VPS</h2>
+<p>Crie duas contas de usuário sem privilégios de administrador no VPS. O dispositivo de casa usa <code>nas-reverse</code> para encaminhar a interface web do NAS para <code>127.0.0.1:18081</code> no VPS. O iPhone usa <code>nas-iphone</code> para acessar essa porta. Nas próximas etapas, cada dispositivo vai gerar sua própria chave.</p>
+<p><a download="" href="../examples/nas-reverse-sshd.conf">Baixar o exemplo de configuração do sshd para o VPS</a></p>
+<p>Adicione os dois blocos <code>Match User</code> do arquivo baixado ao final de <code>/etc/ssh/sshd_config</code>. O primeiro limita os endereços e portas de escuta do dispositivo de casa. O segundo restringe o destino do encaminhamento do iPhone. Libere o tráfego de entrada em <code>22/TCP</code>. A porta <code>18081</code> escuta apenas na interface de loopback do VPS.</p>
+<p>Mantenha a sessão de administrador aberta e execute <code>sudo sshd -t</code>. Recarregue o SSH somente se a validação terminar sem erros. No Debian ou Ubuntu, o comando habitual é <code>sudo systemctl reload ssh</code>.</p>
+<h2 id="step-2">2. Inicie o túnel reverso em casa</h2>
+<p>Entre como <code>homeuser</code> no dispositivo Linux de casa. Verifique se consegue abrir <code>http://192.168.1.50:8080</code> nesse dispositivo. Gere um par de chaves exclusivo para o túnel. Deixe a frase secreta em branco para que o exemplo do systemd possa iniciar a sessão sem intervenção.</p>
+<pre><code>ssh-keygen -t ed25519 -f ~/.ssh/nas_reverse</code></pre>
+<p>Acrescente o conteúdo de <code>nas_reverse.pub</code> ao final de <code>~/.ssh/authorized_keys</code> da conta <code>nas-reverse</code> no VPS. No dispositivo de casa, execute o comando abaixo com o mesmo usuário <code>homeuser</code>. Na primeira conexão, compare a impressão digital com a exibida no console de administração do VPS antes de aceitá-la. O SSH salva a chave em <code>known_hosts</code>.</p>
+<pre><!--email_off--><code>ssh -NT -p 22 -i ~/.ssh/nas_reverse \
+  -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -R 127.0.0.1:18081:192.168.1.50:8080 \
+  nas-reverse@vps.example.net</code><!--/email_off--></pre>
+<p>Deixe o comando em execução. Execute o comando abaixo na sessão de administrador do VPS. Prossiga quando receber a página do NAS ou um redirecionamento para a tela de login.</p>
+<pre><code>curl -i --max-time 5 http://127.0.0.1:18081/</code></pre>
+<h2 id="step-3">3. Adicione um encaminhamento local no iPhone</h2>
+<ol>
+<li>No FerryPorts, toque em “Adicionar configuração” e escolha SSH. Informe <code>vps.example.net</code> como host, <code>22</code> como porta e <code>nas-iphone</code> como nome de usuário. Dê à configuração o nome <code>Home NAS</code>.</li>
+<li>Selecione “Chave pública”. Toque em “Gerar nova chave” e depois em “Copiar chave pública”. Acrescente a chave ao final do arquivo <code>~/.ssh/authorized_keys</code> do usuário <code>nas-iphone</code> no VPS.</li>
+<li>Toque em “Obter chave do servidor”. Compare a impressão digital com a do console de administração do VPS e toque em “Confiar” apenas se forem iguais.</li>
+<li>Toque em “Adicionar encaminhamento”. O endereço local se refere ao iPhone e o host de destino ao VPS. Ambos usam <code>127.0.0.1</code> com portas diferentes.</li>
+</ol>
+<table>
+<tr><th scope="row">Nome do encaminhamento</th><td><code>nas-web</code></td></tr>
+<tr><th scope="row">Endereço local</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Porta local</th><td><code>18080</code></td></tr>
+<tr><th scope="row">Host de destino</th><td><code>127.0.0.1</code></td></tr>
+<tr><th scope="row">Porta de destino</th><td><code>18081</code></td></tr>
+</table>
+<h2 id="step-4">4. Teste a conexão no Safari</h2>
+<p>Salve e ative a configuração. No Safari do mesmo iPhone, abra <code>http://127.0.0.1:18080</code>. Se a interface web do NAS ou a página de login aparecer, o encaminhamento está funcionando.</p>
+<p>Se o Safari não carregar a página, confira a porta local, <code>18080</code>. Para um túnel reverso pelo VPS, o destino é <code>127.0.0.1:18081</code>. Se você se conectar diretamente a um servidor SSH com acesso ao NAS, use o endereço e a porta do NAS, por exemplo <code>192.168.1.50:8080</code>, e pule a etapa 5.</p>
+<p>Se outra configuração já usar <code>18080</code>, escolha uma porta local livre e ajuste a porta na URL do Safari.</p>
+<h2 id="step-5">5. Configure o início automático e a reconexão</h2>
+<p>No dispositivo de casa, pressione <kbd>Ctrl</kbd>+<kbd>C</kbd> no terminal que executa <code>ssh -NT</code> para liberar a porta <code>18081</code> para o systemd.</p>
+<p><a download="" href="../examples/nas-reverse-ssh.service">Baixar o exemplo de serviço do systemd</a></p>
+<p>No dispositivo Linux de casa, salve o exemplo como <code>/etc/systemd/system/nas-reverse-ssh.service</code>. Substitua <code>User</code>, os caminhos da chave e de <code>known_hosts</code> e os endereços e portas do VPS e do NAS. Para iniciar sem intervenção, o serviço precisa de acesso a uma chave exclusiva que possa usar sem pedir uma senha. O exemplo usa uma chave privada sem frase secreta e com permissões <code>600</code>.</p>
+<pre><code>sudo systemd-analyze verify /etc/systemd/system/nas-reverse-ssh.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now nas-reverse-ssh.service
+sudo journalctl -u nas-reverse-ssh.service -f</code></pre>
+<p>Se o VPS parar de responder, o processo SSH em casa será encerrado após cerca de 30 segundos. O systemd aguarda 5 segundos antes de reiniciá-lo. No VPS, <code>ClientAliveInterval</code> e <code>ClientAliveCountMax</code> permitem encerrar sessões que deixaram de responder.</p>
+<p>Quando a conexão voltar, confira os registros, repita no VPS o teste com <code>curl</code> da etapa 2 e recarregue a página no Safari. Se aparecer <code>remote port forwarding failed</code>, verifique se um túnel anterior ainda ocupa a porta <code>18081</code> e se <code>PermitListen</code> corresponde ao endereço e à porta de escuta de <code>-R</code>.</p>
+<div class="related"><a href="support?protocol=ssh#connection-troubleshooting">Solução de problemas</a> · <a href="frp-nas">Acesse o NAS de casa com frp STCP</a></div>
+<p class="page-actions"><a class="button" href="https://apps.apple.com/app/ferryports/id6812227486">Ver o FerryPorts na App Store</a></p>
+</main>
+<footer><span>FerryPorts © 2026 郭耀铭</span><a href="../pt-BR/support?protocol=ssh#contact">Contato e comentários</a></footer>
+</body>
+</html>
